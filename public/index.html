@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hệ thống đánh giá & xếp loại | Trung tâm Dịch vụ tài chính công Hà Tĩnh · V5.1</title>
+<title>Hệ thống đánh giá & xếp loại | Trung tâm Dịch vụ tài chính công Hà Tĩnh · V6.0</title>
 <style>
 .demo-lab{border:1px solid #b8d9f2;border-radius:14px;background:linear-gradient(160deg,#ffffff,#f0f8ff);padding:18px 21px;margin:0 0 21px;box-shadow:0 5px 18px rgba(23,92,149,.06)}
 .demo-lab h3{font-size:17px;margin:0 0 3px;color:#205b8c}.demo-lab .lab-sub{font-size:12px;color:#647f98;margin:0 0 15px}
@@ -178,9 +178,9 @@ table{border-collapse:separate;border-spacing:0}table:not(.xlsx-table):not(.pl3-
 @media(max-width:540px){.topbar h1{font-size:15px}.period-row{width:100%;justify-content:space-between}.role-picker{width:100%}.role-picker select{width:100%;max-width:100%}.file-toolbar .btn{font-size:10px;flex:1}.operational-strip{flex-direction:column}.strip-right{width:100%;justify-content:flex-start}.hero{padding:21px;flex-direction:column}.hero-side{min-width:0;width:100%;padding:10px 13px}.hero-side strong{font-size:22px;margin:1px 0}.hero h2{font-size:24px}.dept-grid{grid-template-columns:1fr}.dept-card{min-height:0}.metric-grid{grid-template-columns:1fr 1fr}.metric{padding:15px;min-height:122px}.metric .num{font-size:25px}.form-grid,.form-grid.cols2,.form-grid.cols4{grid-template-columns:1fr}.mini-help{grid-template-columns:1fr}.pagehead{flex-direction:column}.pagehead .actions{justify-content:flex-start}.task-meta{grid-template-columns:1fr 1fr}.choose .field{min-width:100%}.criteria-row{grid-template-columns:1fr 45px 80px}}
 @media print{.operational-strip,.hero,.hero-cta{display:none!important}}
 
-</style>
-</head><body><div class="app">
-<aside class="sidebar"><div class="identity"><div class="logo">HT</div><div><strong>SỞ TÀI CHÍNH HÀ TĨNH<br>TRUNG TÂM DỊCH VỤ<br>TÀI CHÍNH CÔNG</strong><span>Cổng quản lý đánh giá · Phiên bản 5.1</span></div></div><div class="nav-label">QUẢN LÝ ĐÁNH GIÁ</div><nav class="nav" id="nav">
+[hidden]{display:none!important}.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(125deg,#10283f,#225f76)}.login-card{width:min(430px,100%);padding:32px;background:white;border-radius:18px;box-shadow:0 20px 60px #081d3f55}.login-card .logo{background:#173f60;margin-bottom:18px}.login-card h1{font-size:23px;margin:12px 0 4px}.login-card .field{margin-top:16px}.login-card button{width:100%;margin-top:22px}.login-card p{color:#607d91}.session-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.session-toolbar b{font-size:12px}.sync-error{color:#a73737}.login-error{color:#a73737;min-height:20px;font-size:12px}.login-card input{width:100%}@media print{.login-screen{display:none!important}}</style>
+</head><body><section id="login-screen" class="login-screen"><form id="login-form" class="login-card"><div class="logo">HT</div><p>TRUNG TÂM DỊCH VỤ TÀI CHÍNH CÔNG HÀ TĨNH</p><h1>Đăng nhập hệ thống</h1><p>Quản lý đánh giá và xếp loại</p><div class="field"><label for="login-name">Email hoặc tên đăng nhập</label><input id="login-name" autocomplete="username" required></div><div class="field"><label for="login-pass">Mật khẩu</label><input id="login-pass" type="password" autocomplete="current-password" required></div><button id="login-button" class="btn primary" type="submit">Đăng nhập</button><p id="login-error" class="login-error" role="alert"></p></form><form id="password-form" class="login-card" hidden><h1>Đổi mật khẩu</h1><p id="password-info">Đặt mật khẩu mới tối thiểu 10 ký tự.</p><div class="field"><label>Mật khẩu hiện tại</label><input id="old-password" type="password" autocomplete="current-password" required></div><div class="field"><label>Mật khẩu mới</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required></div><button class="btn primary" type="submit">Lưu mật khẩu</button><p id="password-error" class="login-error" role="alert"></p><button class="btn" id="password-cancel" type="button">Quay lại / Đăng xuất</button></form></section><div class="app" hidden>
+<aside class="sidebar"><div class="identity"><div class="logo">HT</div><div><strong>SỞ TÀI CHÍNH HÀ TĨNH<br>TRUNG TÂM DỊCH VỤ<br>TÀI CHÍNH CÔNG</strong><span>Cổng quản lý đánh giá · Phiên bản 6.0</span></div></div><div class="nav-label">QUẢN LÝ ĐÁNH GIÁ</div><nav class="nav" id="nav">
 <button data-page="dashboard" class="nav-button active"><span class="nav-icon">▦</span>Tổng quan Trung tâm</button>
 <div class="nav-label nav-section-label">CÁC PHÒNG CHUYÊN MÔN</div>
 <button data-room-nav="0" class="nav-button"><span class="nav-icon">01</span>Hành chính – Tổng hợp</button>
@@ -193,19 +193,15 @@ table{border-collapse:separate;border-spacing:0}table:not(.xlsx-table):not(.pl3-
 <button data-page="queue" class="nav-button"><span class="nav-icon">✓</span>Hồ sơ chờ xác nhận</button>
 <button data-page="access" class="nav-button"><span class="nav-icon">⚙</span>Tài khoản &amp; phân quyền</button>
 <button data-page="rules" class="nav-button"><span class="nav-icon">ⓘ</span>Quy chế &amp; dữ liệu</button>
-</nav><div class="sidebar-foot">Phiên bản 5.1 · Quản lý đánh giá, xếp loại<br><b>Chạy cục bộ trên thiết bị</b><br>Chưa có xác thực và đồng bộ máy chủ.</div></aside>
-<main class="main"><header class="topbar"><div class="breadcrumbs"><div class="eyebrow">QUẢN LÝ · ĐÁNH GIÁ · XẾP LOẠI</div><h1 id="top-title">Tổng quan Trung tâm</h1></div><div class="period-row"><label for="data-mode">Chế độ</label><select id="data-mode" aria-label="Chế độ dữ liệu"><option value="demo">Xem ví dụ minh họa</option><option value="real">Dữ liệu nhân sự thực</option></select><label for="period">Kỳ đánh giá</label><input id="period" type="month" value="2026-11"><button id="today" class="btn tiny" title="Chọn tháng hiện tại">Hiện tại</button></div><div class="role-picker"><label for="account-picker">VAI TRÒ TRÊN MÁY NÀY (MÔ PHỎNG)</label><select id="account-picker" aria-label="Chọn tài khoản mô phỏng"></select></div><div class="file-toolbar"><button class="btn file-save" id="save-file" title="Sao lưu toàn bộ dữ liệu ra JSON để phục hồi">💾 Lưu dữ liệu</button><button class="btn file-excel" id="save-xlsx" title="Xuất file Excel cho cá nhân hoặc báo cáo toàn Trung tâm">↓ Xuất Excel</button><button class="btn file-print" id="print-form" title="In biểu mẫu hoặc lưu bản PDF qua hộp thoại in">⎙ In / PDF</button></div></header><div id="content" class="content"></div></main>
+</nav><div class="sidebar-foot">Phiên bản 6.0 · Quản lý đánh giá, xếp loại<br><b>Dữ liệu tập trung · Google Drive</b><br>Đăng nhập và phân quyền máy chủ.</div></aside>
+<main class="main"><header class="topbar"><div class="breadcrumbs"><div class="eyebrow">QUẢN LÝ · ĐÁNH GIÁ · XẾP LOẠI</div><h1 id="top-title">Tổng quan Trung tâm</h1></div><div class="period-row"><label for="period">Kỳ đánh giá</label><input id="period" type="month" value="2026-11"><button id="today" class="btn tiny" title="Chọn tháng hiện tại">Hiện tại</button></div><div class="session-toolbar"><b id="account-label"></b><button class="btn tiny" id="change-password">Đổi mật khẩu</button><button class="btn tiny" id="logout">Đăng xuất</button></div><div class="file-toolbar"><button class="btn file-save" id="save-file" title="Sao lưu toàn bộ dữ liệu ra JSON để phục hồi">💾 Lưu dữ liệu</button><button class="btn file-excel" id="save-xlsx" title="Xuất file Excel cho cá nhân hoặc báo cáo toàn Trung tâm">↓ Xuất Excel</button><button class="btn file-print" id="print-form" title="In biểu mẫu hoặc lưu bản PDF qua hộp thoại in">⎙ In / PDF</button></div></header><div id="content" class="content"></div></main>
 </div><div id="toast" class="toast" role="status"></div><div id="print-root" aria-hidden="true"></div>
 <script>
 'use strict';
 const CRITERIA = [{"id": "I", "title": "Phẩm chất chính trị, phẩm chất đạo đức và ý thức kỷ luật, kỷ cương trong thực thi nhiệm vụ", "items": [{"id": "11", "ref": "a", "text": "Chấp hành đường lối, chủ trương của Đảng, chính sách, pháp luật của Nhà nước và quy định của cơ quan, tổ chức, đơn vị;", "max": 1.0}, {"id": "12", "ref": "b", "text": "Có lập trường chính trị vững vàng; giữ gìn phẩm chất đạo đức, lối sống lành mạnh; không có biểu hiện suy thoái về tư tưởng chính trị, đạo đức, lối sống;", "max": 1.0}, {"id": "13", "ref": "c", "text": "Thực hiện đúng chuẩn mực đạo đức nghề nghiệp; trung thực, khách quan, công bằng trong thực hiện nhiệm vụ chuyên môn;", "max": 1.0}, {"id": "14", "ref": "d", "text": "Không tham nhũng, tiêu cực, lãng phí; không lợi dụng vị trí công tác để vụ lợi; không để người thân, người quen lợi dụng vị trí công tác của mình để trục lợi;", "max": 1.0}, {"id": "15", "ref": "đ", "text": "Có tinh thần đoàn kết, hợp tác trong công tác; tích cực tham gia các hoạt động tập thể, xây dựng môi trường làm việc chuyên nghiệp;", "max": 1.0}, {"id": "16", "ref": "e", "text": "Có tinh thần tự phê bình và phê bình; chủ động nhận diện hạn chế, khuyết điểm của bản thân và có biện pháp khắc phục;", "max": 1.0}, {"id": "17", "ref": "g", "text": "Chấp hành sự phân công của tổ chức; thực hiện đầy đủ chức trách, nhiệm vụ được giao;", "max": 1.0}, {"id": "18", "ref": "h", "text": "Thực hiện các quy định, quy chế, nội quy của cơ quan, tổ chức, đơn vị nơi công tác, phát huy trách nhiệm của cá nhân trong xây dựng tập thể cơ quan, tổ chức, đơn vị;", "max": 1.0}, {"id": "19", "ref": "i", "text": "Thực hiện việc kê khai và công khai tài sản, thu nhập theo quy định;", "max": 1.0}, {"id": "20", "ref": "k", "text": "Báo cáo đầy đủ, trung thực, cung cấp thông tin chính xác, khách quan về những nội dung liên quan đến việc thực hiện chức trách, nhiệm vụ được giao và hoạt động của cơ quan, tổ chức, đơn vị với cấp trên khi được yêu cầu.", "max": 1.0}]}, {"id": "II", "title": "Năng lực chuyên môn, nghiệp vụ theo yêu cầu của vị trí việc làm; tinh thần trách nhiệm trong thực thi nhiệm vụ; thái độ phục vụ Nhân dân, doanh nghiệp; khả năng phối hợp trong công tác", "items": [{"id": "23", "ref": "1.1", "text": "Có kiến thức chuyên sâu, toàn diện về lĩnh vực công tác được phân công; hiểu biết đầy đủ về quy định pháp luật, quy trình nghiệp vụ có liên quan đến vị trí việc làm.", "max": 1.0}, {"id": "24", "ref": "1.2", "text": "Thường xuyên cập nhật kiến thức mới, có khả năng nghiên cứu, phân tích, tổng hợp và vận dụng sáng tạo vào công việc; đáp ứng yêu cầu đổi mới, cải cách hành chính.", "max": 1.0}, {"id": "25", "ref": "1.3", "text": "Có kỹ năng xử lý công việc độc lập, làm việc nhóm hiệu quả; sử dụng thành thạo công nghệ thông tin và các công cụ hỗ trợ phục vụ chuyên môn, nghiệp vụ.", "max": 0.5}, {"id": "27", "ref": "2.1", "text": "Nhiệm vụ thường xuyên: Có khả năng vận dụng thành thạo kiến thức chuyên môn, nghiệp vụ để xử lý công việc chuyên môn theo kế hoạch định kỳ; duy trì ổn định chất lượng chuyên môn.", "max": 1.25}, {"id": "28", "ref": "2.2", "text": "Nhiệm vụ đột xuất: Chủ động đề xuất giải pháp, thực hiện hiệu quả các công việc phát sinh có tính chất chuyên môn cao; có khả năng phản ứng nhanh, chính xác với yêu cầu mới.", "max": 1.25}, {"id": "30", "ref": "3.1", "text": "Có tinh thần trách nhiệm trong việc nghiên cứu, đề xuất, tham mưu nội dung chuyên môn; chủ động tiếp cận thông tin, kịp thời điều chỉnh cách làm để phù hợp với yêu cầu mới.", "max": 1.25}, {"id": "31", "ref": "3.2", "text": "Tích cực cập nhật, ứng dụng kiến thức, công nghệ mới trong công việc chuyên môn; có tinh thần cầu thị, phối hợp tốt trong các hoạt động liên quan đến chuyên môn.", "max": 1.25}, {"id": "33", "ref": "4.1", "text": "Có thái độ chuẩn mực, chuyên nghiệp trong cung cấp dịch vụ sự nghiệp công; bảo đảm công bằng, minh bạch, đúng quy định trong quá trình thực hiện nhiệm vụ.", "max": 1.25}, {"id": "34", "ref": "4.2", "text": "Có tinh thần hợp tác, phối hợp với đồng nghiệp và các đơn vị có liên quan trong thực hiện nhiệm vụ.", "max": 1.25}]}, {"id": "III", "title": "Năng lực đổi mới, sáng tạo; dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung trong thực hiện nhiệm vụ.", "items": [{"id": "36", "ref": "1", "text": "Có sản phẩm, giải pháp đột phá, sáng tạo đem lại giá trị, hiệu quả thiết thực, tác động tích cực đến kết quả thực hiện nhiệm vụ của tổ chức, đơn vị;", "max": 4.0}, {"id": "37", "ref": "2", "text": "Có tinh thần chịu trách nhiệm trước kết quả công việc; chủ động nhận trách nhiệm khi có sai sót và có biện pháp khắc phục rõ ràng, cụ thể;", "max": 3.0}, {"id": "38", "ref": "3", "text": "Chủ động đưa ra quyết định trong phạm vi thẩm quyền, không né tránh; có tinh thần tiên phong trong thực hiện những nhiệm vụ mới.", "max": 3.0}]}];
 const ROOMS=['Phòng Hành chính – Tổng hợp','Phòng Dịch vụ công','Phòng Dịch vụ tổng hợp'];
 const STAGES=[['self','Cá nhân tự chấm'],['review','Lãnh đạo phòng đánh giá'],['approved','Lãnh đạo Trung tâm phê duyệt']];
-const ROSTER_GROUPS=[
- ['Phòng Hành chính – Tổng hợp',['Trần Xuân Sơn','Nguyễn Việt Hà','Dương Kim Tuấn Đăng','Nguyễn Trần Khánh Như','Vũ Thị Ngọc Mẫn','Từ Thị Diệu']],
- ['Phòng Dịch vụ công',['Trần Đình Danh','Lê Thị Tố Nga','Phạm Quang Diệu','Bùi Sơn','Nguyễn Thị Hương Giang','Nguyễn Thị Hiền','Nguyễn Thị Khánh Huyền']],
- ['Phòng Dịch vụ tổng hợp',['Ngô Tuấn Vũ','Trịnh Công Vũ','Lê Hoàng Phúc','Hà Quỳnh Diệp','Phạm Thị Huyền My','Nguyễn Thị Quyên','Hà Thị Tùng Lâm','Trần Đình Hoan','Nguyễn Hồng Quân']]
-];
+
 const TEMPLATE_META={
  pl4:{num:4,title:'PL4 · Viên chức quản lý · Hành chính – Tổng hợp',brief:'Áp dụng đối với viên chức quản lý lĩnh vực Hành chính - Tổng hợp',manager:true,admin:true,max:[35,15,20]},
  pl5:{num:5,title:'PL5 · Viên chức quản lý · Dịch vụ',brief:'Áp dụng đối với viên chức quản lý lĩnh vực dịch vụ tài chính',manager:true,admin:false,max:[40,10,20]},
@@ -215,108 +211,28 @@ const TEMPLATE_META={
 const G3_ITEMS=[['outcome','Kết quả hoạt động của phòng hoặc lĩnh vực được giao quản lý, phụ trách',10],['execute','Khả năng tổ chức triển khai thực hiện nhiệm vụ',6],['unity','Năng lực tập hợp, đoàn kết viên chức, người lao động thuộc thẩm quyền quản lý',4]];
 const appendixFor=p=>!p||p.role==='unknown'?null:(p.role==='manager'?(p.room===ROOMS[0]?'pl4':'pl5'):(p.room===ROOMS[0]?'pl6':'pl7'));
 const matchingAppendix=(p,key)=>appendixFor(p)===key;
-const rosterPersons=()=>ROSTER_GROUPS.flatMap(([room,names],ri)=>names.map((name,pi)=>({id:`roster-${ri}-${pi}`,name,room,role:'unknown'})));
-
-const REAL_KEY='trungtam-hatinh-danhgia-v1';
-const DEMO_KEY='trungtam-hatinh-danhgia-demo-v44';
-const MODE_KEY='trungtam-hatinh-danhgia-view-v1';
-// File minh họa mở sẵn ở chế độ mẫu; hồ sơ thật vẫn giữ ở khóa lưu trữ cũ.
-let appMode='real',KEY=REAL_KEY;
+let appMode='real';
 const todayMonth=()=>new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
-const defaultRealData=()=>({version:5,persons:rosterPersons(),records:{},qualityPolicy:'standard',accounts:startingAccounts('real')});
-function defaultDemoData(){
- const per='2026-10', persons=[],records={};
- // Sáu nhân sự giả định, KHÔNG phải thành viên thật, để kiểm thử tự tính PL4–PL7 ở cả ba phòng, gồm cả ngưỡng số lỗi.
- const examples=[
-  {code:'hcth-staff',room:ROOMS[0],role:'staff',name:'Nhân viên ví dụ HCTH · Không quản lý',pl3Level:0,
-   tasks:[[1,'Tổng hợp lịch công tác và nhiệm vụ tháng','Bảng theo dõi nhiệm vụ tháng',1,'07','07',6,0],[1,'Dự thảo báo cáo công tác định kỳ','Dự thảo báo cáo',1,'15','15',1,1],[1,'Rà soát, lưu trữ hồ sơ hành chính','Danh mục hồ sơ',1,'22','23',0,0],[2,'Phối hợp chuẩn bị nội dung cuộc họp','Bộ tài liệu phục vụ họp',1,'26','26',0,0]]},
-  {code:'hcth-manager',room:ROOMS[0],role:'manager',name:'Quản lý ví dụ HCTH · PL4',pl3Level:1,
-   tasks:[[1,'Rà soát kế hoạch công tác các bộ phận','Bảng tổng hợp kế hoạch',1,'12','12',0,0],[1,'Kiểm tra dự thảo báo cáo của phòng','Phiếu rà soát nội dung',1,'22','22',6,0],[2,'Phối hợp triển khai nhiệm vụ đột xuất','Báo cáo phối hợp',1,'27','27',0,0]],g3:[8,5,3]},
-  {code:'dvc-staff',room:ROOMS[1],role:'staff',name:'Nhân viên ví dụ Dịch vụ công · PL7',pl3Level:2,
-   tasks:[[1,'Tiếp nhận và rà soát hồ sơ dịch vụ công','Danh sách hồ sơ đã rà soát',10,'08','08',6,0],[1,'Tổng hợp kết quả xử lý hồ sơ trong tháng','Bảng tổng hợp kết quả',1,'16','21',0,0],[1,'Lập báo cáo tình hình giải quyết hồ sơ','Báo cáo tháng',1,'26','26',0,4],[2,'Phối hợp cung cấp số liệu theo yêu cầu','Bảng số liệu phục vụ phối hợp',1,'27','27',0,0]]},
-  {code:'dvc-manager',room:ROOMS[1],role:'manager',name:'Quản lý ví dụ Dịch vụ công · PL5',pl3Level:1,
-   tasks:[[1,'Kiểm tra tiến độ giải quyết hồ sơ của phòng','Bảng theo dõi tiến độ',1,'14','14',5,0],[1,'Rà soát chất lượng báo cáo chuyên môn','Báo cáo đã rà soát',1,'25','27',1,1],[2,'Chủ trì phối hợp với đơn vị liên quan','Biên bản phối hợp',1,'28','28',0,0]],g3:[8,5,3]},
-  {code:'dvth-staff',room:ROOMS[2],role:'staff',name:'Nhân viên ví dụ Dịch vụ tổng hợp · PL7',pl3Level:0,
-   tasks:[[1,'Tổng hợp kết quả hoạt động dịch vụ','Báo cáo kết quả',1,'11','11',1,1],[1,'Đối chiếu danh sách và số liệu hồ sơ','Bảng đối chiếu số liệu',1,'21','21',6,0],[2,'Hỗ trợ tổng hợp thông tin liên phòng','Bảng thông tin phối hợp',1,'27','28',1,0]]},
-  {code:'dvth-manager',room:ROOMS[2],role:'manager',name:'Quản lý ví dụ Dịch vụ tổng hợp · PL5',pl3Level:2,
-   tasks:[[1,'Theo dõi tiến độ triển khai nhiệm vụ chuyên môn','Bảng kiểm soát tiến độ',1,'12','12',0,4],[1,'Tổng hợp, kiểm tra kết quả thực hiện của phòng','Báo cáo đánh giá tháng',1,'25','25',0,0],[2,'Phối hợp xử lý nhiệm vụ phát sinh','Phiếu phối hợp giải quyết việc',1,'27','29',0,0]],g3:[7,4.5,3]},
- ];
- for(const ex of examples){
-  const person={id:'sample-'+ex.code,name:ex.name,room:ex.room,role:ex.role,example:true};persons.push(person);
-  const pl3={};const deduct={
-    0:{'16':.5,'28':.5,'24':.5,'36':4,'38':1},
-    1:{'16':.5,'28':.25,'36':4,'38':.5},
-    2:{'16':.5,'24':.5,'36':4,'37':.5,'38':.5}
-  }[ex.pl3Level];
-  for(const sec of CRITERIA)for(const c of sec.items){
-   pl3[c.id]={self:Math.max(0,Math.round((c.max-(deduct[c.id]||0))*1000)/1000)};
-  }
-  const tasks=ex.tasks.map((q,i)=>({id:'task-'+ex.code+'-'+i,group:q[0],name:q[1]+' (ví dụ)',product:q[2],qty:String(q[3]),due:per+'-'+q[4],actualQty:String(q[3]),actualDate:per+'-'+q[5],basicErrors:String(q[6]),majorErrors:String(q[7]),reason:'Dữ liệu giả định để minh họa cách tính điểm',scores:{self:{}},finalScores:{}}));
-  const cap=ex.role==='manager'?(ex.room===ROOMS[0]?[35,15]:[40,10]):(ex.room===ROOMS[0]?[55,15]:[60,10]);
-  for(const t of tasks){
-   const count=tasks.filter(x=>x.group===t.group).length, max=cap[t.group-1]/count;
-   const late=Math.max(0,Number(t.actualDate.slice(-2))-Number(t.due.slice(-2)));
-   const q=max*.3,quality=Number(t.basicErrors)>5?0:Math.max(0,max*.4*(1-.1*Number(t.basicErrors)-.25*Number(t.majorErrors))),time=max*.3*Math.max(0,1-.2*late);
-   const rnd=x=>Math.round(x*10000)/10000;
-   t.scores.self=late>=10?{q:0,quality:0,time:0}:{q:rnd(q),quality:rnd(quality),time:rnd(time)};
-  }
-  const group3=ex.g3?{self:{outcome:ex.g3[0],execute:ex.g3[1],unity:ex.g3[2]}}:{};
-  records[person.id+'|'+per]={pl3,tasks,group3,notes:'DỮ LIỆU MINH HỌA – Kế hoạch và kết quả giả định; không sử dụng làm hồ sơ đánh giá chính thức.',pl3Notes:{'36':'Minh họa chưa có minh chứng sản phẩm sáng tạo nên tự chấm 0.'}};
- }
- return {version:3,isDemo:true,persons,records};
-}
-const defaultData=()=>appMode==='demo'?defaultDemoData():defaultRealData();
-function loadModeData(){
- const fallback=defaultData();let parsed;try{parsed=JSON.parse(localStorage.getItem(KEY))||fallback;if(!Array.isArray(parsed.persons)||!parsed.records)throw Error('invalid')}catch(_){parsed=fallback}
-  // Chỉ tạo danh sách mặc định khi mở lần đầu; KHÔNG tự thêm lại nhân sự đã bị xóa có chủ đích.
-  if(appMode==='real'&&!['standard','custom5'].includes(parsed.qualityPolicy)) parsed.qualityPolicy=parsed.version>=5?'standard':'custom5';
- if(!Array.isArray(parsed.accounts))parsed.accounts=startingAccounts(appMode);
- if(!parsed.accounts.some(x=>x.role==='admin'&&x.active!==false))parsed.accounts.unshift(startingAccounts(appMode)[0]);
- try{localStorage.setItem(KEY,JSON.stringify(parsed))}catch(_){}return parsed;
-}
-function startingAccounts(mode){
- const users=[{id:'adm-local',name:mode==='demo'?'Quản trị hệ thống · Mẫu':'Quản trị viên · Thiết bị này',role:'admin',room:'all',personId:'',active:true,rights:{review:false,approve:false}}];
- if(mode==='demo')users.push(
- {id:'u-staff-hcth',name:'Nhân viên HCTH · Mẫu',role:'staff',room:ROOMS[0],personId:'sample-hcth-staff',active:true,rights:{review:false,approve:false}},
- {id:'u-hcth-grade',name:'Tổng hợp xếp loại HCTH · Mẫu',role:'staff',room:ROOMS[0],personId:'sample-hcth-staff',active:true,rights:{review:false,approve:false,classifyHcth:true}},
- {id:'u-manager-hcth',name:'Trưởng phòng HCTH · Mẫu',role:'manager',room:ROOMS[0],personId:'sample-hcth-manager',active:true,rights:{review:true,approve:false,classifyRoom:true,classifyHcth:true}},
- {id:'u-manager-dvc',name:'Trưởng phòng DVC · Mẫu',role:'manager',room:ROOMS[1],personId:'sample-dvc-manager',active:true,rights:{review:true,approve:false,classifyRoom:true}},
- {id:'u-deputy',name:'Phó Giám đốc phụ trách HCTH · Mẫu',role:'leadership',room:ROOMS[0],personId:'',active:true,rights:{review:true,approve:false,classifyRoom:true}},
- {id:'u-leader',name:'Lãnh đạo Trung tâm · Mẫu',role:'leadership',room:'all',personId:'',active:true,rights:{review:false,approve:true}}
- );
- return users;
-}
-let data=loadModeData();
-let activeAccountId='adm-local';
-
+let data={persons:[],records:{},qualityPolicy:'standard',accounts:[]};
+let signedUser=null;
 let page='dashboard',activeRoom=ROOMS[0],selectedPerson='',stage='self',searchTerm='',openTask='',personEditing='',taskEditing='',previewMonth='',demoLabPerson='sample-hcth-staff',demoLabTask='',demoLabCriterion='36';
 const $=id=>document.getElementById(id);
 const h=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const v=n=>Number.isFinite(Number(n))&&n!==''&&n!==null&&n!==undefined?Number(n):null;
 const fmt=n=>n===null||!Number.isFinite(n)?'—':(Math.round(n*100)/100).toLocaleString('vi-VN',{maximumFractionDigits:2});
 const id=()=>String(Date.now())+Math.random().toString(36).slice(2,7);
-const SNAP_PREFIX='trungtam-hatinh-snapshots-v5-';
-function snapshotKey(){return SNAP_PREFIX+appMode;}
-function snapshots(){try{const xs=JSON.parse(localStorage.getItem(snapshotKey())||'[]');return Array.isArray(xs)?xs:[]}catch(_){return []}}
-function saveSnapshot(reason='Điểm khôi phục tự động',force=false){
- try{
-  const last=snapshots(),now=Date.now(),before=localStorage.getItem(KEY);
-  if(!before||(!force&&last.length&&now-last[0].timestamp<5*60*1000))return;
-  if(last.length&&last[0].json===before)return;
-  last.unshift({timestamp:now,at:new Date(now).toLocaleString('vi-VN'),reason,json:before});
-  localStorage.setItem(snapshotKey(),JSON.stringify(last.slice(0,5)));
- }catch(e){/* Vẫn bảo toàn dữ liệu chính khi hết dung lượng lưu trữ */}
-}
-const save=()=>{try{saveSnapshot();localStorage.setItem(KEY,JSON.stringify(data));updateSaveIndicator()}catch(e){toast('Không thể lưu trên thiết bị. Hãy xuất bản sao JSON và kiểm tra dung lượng!')}};
-function updateSaveIndicator(){const el=document.getElementById('save-indicator');if(el)el.innerHTML='<span class="dot ok"></span>Đã lưu trên trình duyệt';}
-
+const snapshots=()=>[];
+const saveSnapshot=()=>{};
+const save=()=>scheduleSave();
+function updateSaveIndicator(){const el=$('save-indicator');if(el)el.textContent=syncLabel;}
 const currentPeriod=()=> $('period').value||todayMonth();
 const getPerson=()=>data.persons.find(p=>p.id===selectedPerson);
 function record(pid,per,create=true){const k=pid+'|'+per;if(!data.records[k]&&create)data.records[k]={pl3:{},tasks:[],group3:{},notes:''};return data.records[k]||{pl3:{},tasks:[],group3:{},notes:''};}
 function weights(person,rec){const manager=person.role==='manager',adm=person.room===ROOMS[0];if(person.role!=='manager'&&person.role!=='staff')return {g1:0,g2:0,g3:0,n1:rec.tasks.filter(t=>t.group===1).length,n2:rec.tasks.filter(t=>t.group===2).length};let g1=manager?(adm?35:40):(adm?55:60),g2=manager?(adm?15:10):(adm?15:10);const n1=rec.tasks.filter(t=>t.group===1).length,n2=rec.tasks.filter(t=>t.group===2).length;if(n1===0&&n2>0){g2+=g1;g1=0}if(n2===0&&n1>0){g1+=g2;g2=0}return {g1,g2,g3:manager?20:0,n1,n2};}
 function taskMax(t,rec,person){const w=weights(person,rec);return t.group===1?(w.n1?w.g1/w.n1:0):(w.n2?w.g2/w.n2:0)}
 function rank(score,complete){if(!complete)return {label:'Chưa đủ dữ liệu',css:'warn'};if(score>=90)return {label:'Ngưỡng điểm xuất sắc*',css:'blue'};if(score>=70)return {label:'Ngưỡng hoàn thành tốt',css:'ok'};if(score>=50)return {label:'Ngưỡng hoàn thành',css:'warn'};return {label:'Dưới ngưỡng hoàn thành',css:'red'}}
-// PL4–PL7: tự cộng từ điểm thành phần nhập tay, có kiểm soát trần điểm; PL4/PL5 thêm Nhóm 3.
+// PL4–PL7: Nhập KẾT QUẢ THỰC TẾ, máy tự tính 30% số lượng, 40% chất lượng, 30% tiến độ.
+// PL4/PL5 Nhóm 3 được nhập điểm bởi người chấm và tự cộng, không tự đặt điểm tối đa.
 // Không tự nội suy điểm cho phần khối lượng hoàn thành một phần, do Quy chế không quy định công thức.
 const autoRound=x=>Math.round((x+Number.EPSILON)*10000)/10000;
 // CẤU HÌNH THỬ NGHIỆM THEO YÊU CẦU LÃNH ĐẠO (khác Quy chế gốc): >5 lỗi cơ bản => điểm chất lượng = 0.
@@ -349,45 +265,18 @@ function autoScoreStaff(t,max){
  return {ready:true,q:autoRound(q),quality:autoRound(quality),time:autoRound(time),total:autoRound(q+quality+time),late,
   reason:late?'Chậm '+late+' ngày; trừ tiến độ tự động':'Đã tự tính theo kết quả thực tế'};
 }
-// V5.1: số điểm thành phần do người có quyền nhập; phần mềm chỉ tổng hợp,
-// đối chiếu trần điểm và giữ tương thích với điểm tự suy ra của hồ sơ V5.0 cũ.
-const TASK_PARTS=[['q',.30],['quality',.40],['time',.30]];
-function manualTaskParts(t,max){
- const legacy=autoScoreStaff(t,max),raw=t.scores?.self||{};
- const provided=TASK_PARTS.some(([k])=>raw[k]!==undefined&&raw[k]!==null&&raw[k]!=='');
- if(t.entryMode!=='manual'&&!provided){return {...legacy,source:legacy.ready?'legacy':'missing'};}
- const vals={},caps={q:max*.30,quality:max*.40,time:max*.30};
- const late=daysLate(t.due,t.actualDate),qty=v(t.qty),done=v(t.actualQty),bas=v(t.basicErrors),maj=v(t.majorErrors);
- if(late!==null){caps.time=Math.max(0,caps.time*(1-.20*late));if(late>=10)caps.q=caps.quality=caps.time=0;}
- if(done!==null&&done===0){caps.q=0;caps.quality=0;caps.time=0;}
- if(bas!==null&&Number.isInteger(bas)&&bas>=0||maj!==null&&Number.isInteger(maj)&&maj>=0){caps.quality=Math.min(caps.quality,qualityFromErrors(max,bas??0,maj??0).score);}
- if(!(Number.isFinite(max)&&max>0))return {ready:false,total:null,q:null,quality:null,time:null,late,source:'manual',reason:'Chưa có điểm tối đa'};
- if(qty===null||qty<=0||!t.due||done===null||done<0||!t.actualDate||late===null||bas===null||maj===null||!Number.isInteger(bas)||!Number.isInteger(maj)||bas<0||maj<0)return {ready:false,total:null,q:null,quality:null,time:null,late,source:'manual',reason:'Cần nhập đủ SL thực tế, ngày hoàn thành và cả 2 loại lỗi (ghi 0 nếu không có)'};
- for(const [k] of TASK_PARTS){
-   const n=v(raw[k]);
-   if(n===null)return {ready:false,total:null,q:null,quality:null,time:null,late,source:'manual',reason:'Chưa nhập đủ 3 thành phần 30%–40%–30%'};
-   if(!Number.isFinite(n)||n<0||n>caps[k]+1e-6)return {ready:false,total:null,q:null,quality:null,time:null,late,source:'manual',reason:'Điểm '+({q:'số lượng',quality:'chất lượng',time:'tiến độ'}[k])+' vượt trần cho phép '+fmt(caps[k])};
-   vals[k]=n;
- }
- const total=TASK_PARTS.reduce((sum,[k])=>sum+vals[k],0);
- if(total>max+1e-6)return {ready:false,total:null,...vals,late,source:'manual',reason:'Tổng vượt điểm tối đa'};
- return {ready:true,q:vals.q,quality:vals.quality,time:vals.time,total:autoRound(total),late,source:'manual',reason:'Điểm nhập thủ công – tổng cộng tự động'};
+// V5.2: tự tính PL4–PL7 từ SL hoàn thành, ngày thực tế và số lỗi.
+// Cố ý KHÔNG xóa t.scores.self hay entryMode thuộc bản V5.1 để giữ dữ liệu cũ.
+// Điểm thành phần tự chấm luôn lấy kết quả công thức, không lấy điểm nhập tay cũ.
+function selfTaskParts(t,rec,p){
+ const max=taskMax(t,rec,p);
+ return ['staff','manager'].includes(p?.role)?autoScoreStaff(t,max):null;
 }
-function taskPartCeiling(t,max,k){
- let ceiling=max*(k==='quality'?.4:.3);
- const late=daysLate(t.due,t.actualDate),done=v(t.actualQty),bas=v(t.basicErrors),maj=v(t.majorErrors);
- if(late!==null){if(late>=10)return 0;if(k==='time')ceiling*=Math.max(0,1-.2*late);}
- if(done===0)return 0;
- if(k==='quality'&&(bas!==null&&Number.isInteger(bas)&&bas>=0||maj!==null&&Number.isInteger(maj)&&maj>=0))ceiling=Math.min(ceiling,qualityFromErrors(max,bas??0,maj??0).score);
- return Math.max(0,ceiling);
-}
-
-function selfTaskParts(t,rec,p){const max=taskMax(t,rec,p);return ['staff','manager'].includes(p?.role)?manualTaskParts(t,max):null;}
 function scorePerson(person,per,st){const rec=record(person.id,per,false),tasks=rec.tasks||[],w=weights(person,rec);let pl3=0,n3=0,taskPoints=0,nT=0,over=false;
  for(const sec of CRITERIA)for(const c of sec.items){const x=v((rec.pl3?.[c.id]||{})[st]);if(x!==null&&x>=0&&x<=c.max+1e-6){pl3+=x;n3++}}
  for(const t of tasks){let filled=true,pts=0;const max=taskMax(t,rec,person);
    const manual=v(t.finalScores?.[st]);
-   const auto=manualTaskParts(t,max);
+   const auto=autoScoreStaff(t,max);
    if(st==='self'){
      filled=auto.ready;pts=auto.ready?auto.total:0;
    }else{
@@ -405,21 +294,16 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('sho
 
 const STATUS_LABELS={draft:'Đang soạn / nhập điểm',submitted:'Đã gửi, chờ người đánh giá',reviewed:'Trưởng phòng đã xác nhận',approved:'Lãnh đạo đã phê duyệt',returned:'Trả lại để chỉnh sửa'};
 const STATUS_ORDER=['draft','submitted','reviewed','approved'];
-function account(){let a=(data.accounts||[]).find(x=>x.id===activeAccountId&&x.active!==false);if(!a){a=(data.accounts||[]).find(x=>x.role==='admin'&&x.active!==false)||data.accounts?.find(x=>x.active!==false);activeAccountId=a?.id||''}return a||{id:'',role:'none',name:'Không có quyền',room:'',rights:{}};}
-function allowedPeople(){const a=account();if(a.role==='admin')return data.persons;if(a.role==='leadership')return a.room==='all'?data.persons:data.persons.filter(p=>p.room===a.room); if(a.role==='manager')return data.persons.filter(p=>p.room===a.room);return data.persons.filter(p=>p.id===a.personId)}
+function account(){return signedUser||{id:'',role:'none',name:'',room:'',rights:{}};}
+const privileged=()=>['admin','manager'].includes(account().role);
+function allowedPeople(){return privileged()?data.persons:data.persons.filter(p=>p.id===account().personId&&p.room===account().room);}
 function canSee(p){return !!p&&allowedPeople().some(x=>x.id===p.id)}
 // HCTH chỉ được xem bảng xếp loại toàn Trung tâm khi Admin cấp quyền tổng hợp riêng;
 // quyền này KHÔNG mở quyền xem/sửa PL2–PL7 của phòng khác.
-function isHcthReviewer(a=account()){return !!(a.active!==false&&a.personId&&a.rights?.classifyHcth&&a.room===ROOMS[0]&&(a.role==='staff'||a.role==='manager'))}
-function classificationPeople(){return isHcthReviewer()?data.persons:allowedPeople()}
-function canClassifyRoom(p,per=currentPeriod()){
- const a=account(),f=flow(p,per);if(!p||p.id===a.personId||!a.rights?.classifyRoom||a.active===false||!['reviewed','approved'].includes(f.state))return false;
- if(a.role==='manager')return !!a.personId&&p.role==='staff'&&a.room===p.room;
- // Với hồ sơ người quản lý PL4/PL5, người phụ trách có quyền rà soát được xác nhận phần tổng hợp phòng.
- if(a.role==='leadership')return p.role==='manager'&&a.rights?.review&&(a.room==='all'||a.room===p.room);
- return false;
-}
-function canClassifyHcth(p,per=currentPeriod()){return !!p&&p.id!==account().personId&&isHcthReviewer()&&classifyRecord(p,per).room?.by!==account().id&&['reviewed','approved'].includes(flow(p,per).state)}
+function isHcthReviewer(){return privileged();}
+function classificationPeople(){return allowedPeople();}
+function canClassifyRoom(p,per=currentPeriod()){return privileged()&&!!p&&['reviewed','approved'].includes(flow(p,per).state);}
+function canClassifyHcth(p,per=currentPeriod()){return privileged()&&!!p&&classifyRecord(p,per).room?.by!==account().id&&['reviewed','approved'].includes(flow(p,per).state);}
 function classifyRecord(p,per=currentPeriod()){return record(p.id,per,false).classification||{history:[]}}
 function classBasis(p,per=currentPeriod()){
  const f=flow(p,per),st=['reviewed','approved'].includes(f.state)?'review':'self',s=scorePerson(p,per,st);
@@ -451,19 +335,19 @@ function classificationAction(pid,kind){
 
 function flow(p,per=currentPeriod()){const rec=record(p.id,per,false);return rec.workflow||{state:'draft',history:[]}}
 function flowState(p){return flow(p).state||'draft'}
-function permittedStage(st,p){if(!canSee(p))return false;const a=account(),state=flowState(p),own=p.id===a.personId;
- if(st==='self')return (own||a.role==='admin')&&['draft','returned'].includes(state);
- if(st==='review')return !!a.rights?.review&&!own&&state==='submitted'&&((a.role==='manager'&&p.role!=='manager'&&a.room===p.room)||(a.role==='leadership'&&p.role==='manager'&&(a.room==='all'||a.room===p.room)));
- if(st==='approved')return a.role==='leadership'&&!!a.rights?.approve&&(a.room==='all'||a.room===p.room)&&!own&&state==='reviewed'&&flow(p).reviewedBy!==a.id;
- return false;
-}
-function demoCanEdit(p){return appMode==='demo'&&!!p?.example&&canSee(p)}
-function canPlan(p){if(demoCanEdit(p))return true;return canSee(p)&&(account().role==='admin'||permittedStage('self',p))&&flowState(p)!=='approved'&&flowState(p)!=='reviewed'&&flowState(p)!=='submitted'}
-function canSetReallocation(p){return demoCanEdit(p)||!!p&&((permittedStage('review',p))||account().role==='admin'&&flowState(p)!=='approved')}
-function roleTitle(a){return ({admin:'Quản trị viên',manager:'Người quản lý phòng',leadership:'Lãnh đạo Trung tâm',staff:'Viên chức / NLĐ'})[a.role]||'Chưa xác định'}
-function canAccessPage(p){if(p==='access'||p==='people')return account().role==='admin';if(p==='queue')return ['admin','manager','leadership'].includes(account().role);if(p==='classification')return true;return true}
-function accountPicker(){const el=$('account-picker');if(!el)return;el.innerHTML=(data.accounts||[]).filter(a=>a.active!==false).map(a=>`<option value="${h(a.id)}" ${a.id===account().id?'selected':''}>${h(a.name)} · ${roleTitle(a)}</option>`).join('');}
-function restrictControls(){const p=getPerson();for(const code of ['backup','backup2','load-json','json-file','clear']){const el=$(code);if(el)el.disabled=account().role!=='admin';}const ok=canSee(p);document.querySelectorAll('[data-pl3-all],[data-pl-final],[data-pl-self],[data-pl-g3],[data-tscore],[data-g3],[data-criterion],[data-detail],[data-pl-info],[data-pl3-note],[data-pl-suggest],[data-suggest],[data-pl3-note]').forEach(el=>{
+function permittedStage(st,p){if(!canSee(p))return false;const state=flowState(p),own=p.id===account().personId;
+ if(st==='self')return (privileged()||own)&&['draft','returned'].includes(state);
+ if(st==='review')return privileged()&&state==='submitted';
+ if(st==='approved')return privileged()&&state==='reviewed'&&flow(p).reviewedBy!==account().id;
+ return false;}
+function demoCanEdit(){return false;}
+function canPlan(p){return permittedStage('self',p);}
+function canSetReallocation(p){return canSee(p)&&privileged()&&['draft','returned','submitted'].includes(flowState(p));}
+function roleTitle(a){return ({admin:'Admin',manager:'Trưởng phòng',staff:'Chuyên viên'})[a.role]||'Chưa đăng nhập';}
+function canAccessPage(p){const a=account();if(!signedUser||!['dashboard','people','reports','classification','queue','access','rules',...DEPT_PAGES].includes(p))return false;if(a.role==='admin')return true;if(a.role==='manager')return p!=='access';return activeRoom===a.room&&['plan','pl3',a.room===ROOMS[0]?'pl6':'pl7'].includes(p);}
+function accountPicker(){ $('account-label').textContent=account().name+' · '+roleTitle(account());}
+
+function restrictControls(){const p=getPerson();for(const code of ['backup','backup2','load-json','json-file','clear']){const el=$(code);if(el)el.disabled=!privileged();}const ok=canSee(p);document.querySelectorAll('[data-pl3-all],[data-pl-final],[data-pl-self],[data-pl-g3],[data-tscore],[data-g3],[data-criterion],[data-detail],[data-pl-info],[data-pl3-note],[data-pl-suggest],[data-suggest],[data-pl3-note]').forEach(el=>{
  let st='self';if(el.dataset.stageCol)st=el.dataset.stageCol;
  else if(el.dataset.plFinal)st=el.dataset.plFinal;
  else if(el.dataset.stageRow)st=el.dataset.stageRow;
@@ -475,14 +359,13 @@ function restrictControls(){const p=getPerson();for(const code of ['backup','bac
  const check=$('confirm-realloc');if(check)check.disabled=!canSetReallocation(p);
  document.querySelectorAll('[data-pl-suggest],[data-suggest]').forEach(el=>el.disabled=!(permittedStage('self',p)||demoCanEdit(p)));
 }
-function accessWarning(){return `<div class="operational-strip"><div class="strip-left"><span class="strip-icon">●</span><div><b id="save-indicator"><span class="dot ok"></span> Dữ liệu trên thiết bị này</b><small>Phiên bản V5.1 · Phân quyền chỉ mô phỏng · Không đồng bộ giữa các máy</small></div></div><div class="strip-right">${account().role==='admin'?'<button class="btn tiny" id="quick-backup">Sao lưu dữ liệu</button>':''}<button class="btn tiny" id="quick-help">Hướng dẫn sử dụng</button></div></div>`}
-
+function accessWarning(){return `<div class="operational-strip"><div><b id="save-indicator">${h(syncLabel)}</b><small style="display:block">Google Drive · Đồng bộ tự động</small></div><button class="btn tiny" id="sync-now">Đồng bộ ngay</button></div>`;}
 function flowPanel(p){if(!canSee(p))return '';const f=flow(p),state=f.state||'draft',scs={self:scorePerson(p,currentPeriod(),'self'),review:scorePerson(p,currentPeriod(),'review'),approved:scorePerson(p,currentPeriod(),'approved')};const a=account();
  let controls='';
  if(permittedStage('self',p))controls+=`<button class="btn primary" data-flow-action="submit" data-flow-person="${h(p.id)}">Gửi phiếu tự chấm</button>`;
  if(permittedStage('review',p))controls+=`<button class="btn" data-flow-action="copy-review" data-flow-person="${h(p.id)}">Lấy điểm tự chấm để rà soát</button><button class="btn primary" data-flow-action="review" data-flow-person="${h(p.id)}">Xác nhận điểm phòng</button><button class="btn danger" data-flow-action="return" data-flow-person="${h(p.id)}">Trả lại hồ sơ</button>`;
  if(permittedStage('approved',p))controls+=`<button class="btn" data-flow-action="copy-approved" data-flow-person="${h(p.id)}">Lấy điểm đã rà soát</button><button class="btn primary" data-flow-action="approve" data-flow-person="${h(p.id)}">Phê duyệt & chốt kết quả</button><button class="btn danger" data-flow-action="return" data-flow-person="${h(p.id)}">Trả lại hồ sơ</button>`;
- if(state==='approved'&&a.role==='leadership'&&a.rights?.approve&&(a.room==='all'||a.room===p.room)&&p.id!==a.personId)controls+=`<button class="btn danger" data-flow-action="reopen" data-flow-person="${h(p.id)}">Mở khóa (có lý do)</button>`;
+ if(state==='approved'&&privileged())controls+=`<button class="btn danger" data-flow-action="reopen" data-flow-person="${h(p.id)}">Mở khóa (có lý do)</button>`;
  const label=STATUS_LABELS[state]||STATUS_LABELS.draft;const trail=(f.history||[]).slice().reverse().map(ev=>`<li>${h(ev.at||'')} · <b>${h(ev.name||ev.actor||'')}</b>: ${h(ev.label||ev.action||'')}${ev.note?' – '+h(ev.note):''}</li>`).join('');
  return `<div class="workflow-card"><div class="workflow-head"><div><h3>Quy trình xét duyệt · ${h(p.name)}</h3><p>Tháng ${h(currentPeriod())} · ${h(p.room)} · ${h(roleTitle(a))} đang xem</p></div><span class="status-pill ${h(state)}">${h(label)}</span></div>`+
  `<div class="workflow-steps">${['draft','submitted','reviewed','approved'].map((k,i)=>`<span class="workflow-step ${state==='returned'?(i===0?'current':''):(STATUS_ORDER.indexOf(state)>i?'done':STATUS_ORDER.indexOf(state)===i?'current':'')}">${i+1}. ${['Tự chấm','Gửi đánh giá','Xác nhận kết quả','Phê duyệt'][i]}</span>`).join('')}</div>`+
@@ -515,54 +398,32 @@ function flowAction(pid,kind){const p=data.persons.find(x=>x.id===pid);if(!p||!c
   const reason=prompt('Lý do trả lại để cá nhân sửa (bắt buộc):');if(!reason?.trim())return;
   f.state='returned';clearPostSelf(r);if(r.classification){delete r.classification.room;delete r.classification.hcth;}delete f.reviewedBy;delete f.approvedBy;delete f.finalScore;flowAudit(p,kind,'Trả lại hồ sơ',reason.trim());
  }else if(kind==='reopen'){
-  if(!(state==='approved'&&account().role==='leadership'&&account().rights?.approve&&(account().room==='all'||account().room===p.room)&&p.id!==account().personId)){toast('Chỉ lãnh đạo có quyền phê duyệt mới được mở khóa');return}
+  if(!(state==='approved'&&privileged())){toast('Chỉ lãnh đạo có quyền phê duyệt mới được mở khóa');return}
   const reason=prompt('Nêu lý do mở khóa kết quả đã phê duyệt (bắt buộc):');if(!reason?.trim())return;
   if(!confirm('Mở khóa hồ sơ đã phê duyệt để cá nhân cập nhật lại? Lịch sử sẽ được giữ.'))return;
   f.state='returned';clearPostSelf(r);if(r.classification){delete r.classification.room;delete r.classification.hcth;}delete f.reviewedBy;delete f.approvedBy;delete f.finalScore;flowAudit(p,kind,'Mở khóa kết quả đã phê duyệt',reason.trim());
  }else return;
- save();render();toast('Đã cập nhật trạng thái hồ sơ · '+STATUS_LABELS[f.state]);
+ save();render();toast('Đang lưu trạng thái hồ sơ · '+STATUS_LABELS[f.state]);
 }
 function renderQueue(){const a=account(),per=currentPeriod();const people=allowedPeople(),rows=people.filter(p=>a.role==='admin'||permittedStage('review',p)||permittedStage('approved',p)||['submitted','reviewed','approved'].includes(flowState(p)));return heading('Danh sách hồ sơ và trạng thái duyệt','Chỉ hiển thị hồ sơ thuộc phạm vi tài khoản; chọn một người để mở biểu mẫu.')+
  `<div class="card"><div class="table-wrap"><table><thead><tr><th>Họ và tên</th><th>Phòng</th><th>Trạng thái</th><th>Tự chấm</th><th>Rà soát</th><th>Chốt</th><th>Thao tác</th></tr></thead><tbody>${rows.map(p=>{const sc=['self','review','approved'].map(st=>scorePerson(p,per,st));return `<tr><td class="name">${h(p.name)}</td><td>${h(p.room.replace('Phòng ',''))}</td><td><span class="status-pill ${flowState(p)}">${h(STATUS_LABELS[flowState(p)]||'Chưa rõ')}</span></td>${sc.map(s=>`<td>${s.complete?fmt(s.total)+'/100':'—'}</td>`).join('')}<td><button class="btn tiny" data-flow-open="${h(p.id)}">Mở xét duyệt</button></td></tr>`}).join('')||'<tr><td colspan="7">Chưa có hồ sơ ở trạng thái chờ xử lý trong phạm vi tài khoản.</td></tr>'}</tbody></table></div></div>`+
- `<p class="role-note">Luồng: cá nhân gửi → Trưởng phòng rà soát nhân viên / Phó Giám đốc phụ trách rà soát viên chức quản lý → lãnh đạo có quyền phê duyệt chốt kết quả (khác người rà soát). Kết quả đã duyệt được khóa tại giao diện.</p>`;
+ `<p class="role-note">Luồng: cá nhân gửi → Admin hoặc Trưởng phòng rà soát → Admin hoặc Trưởng phòng khác phê duyệt và chốt kết quả. Kết quả đã duyệt được khóa tại máy chủ.</p>`;
 }
 let editingAccountId='';
-function renderAccess(){if(account().role!=='admin')return `<div class="no-access">Chỉ Quản trị viên được sửa phân quyền.</div>`;const edit=(data.accounts||[]).find(x=>x.id===editingAccountId)||{};
- return heading('Quản lý tài khoản & phân quyền','Admin khai báo tài khoản, phạm vi phòng, quyền xác nhận bảng xếp loại và quyền phê duyệt cuối. Chưa gán tên thật cho người quản lý.')+
-   `<div class="access-top"><b>Quyền mô phỏng trên máy này:</b> Chọn vai trò phía trên để thử quy trình. Chưa có mật khẩu, đăng nhập hoặc quyền máy chủ nên <b>không dùng làm cơ sở ký duyệt chính thức</b>.</div><div class="actions" style="margin-bottom:14px"><button class="btn primary" id="bulk-accounts">+ Tạo tài khoản mô phỏng cho toàn bộ nhân sự</button><span class="muted sm">Quản trị viên có thể nhập PL2, PL3, kết quả tự chấm cho hồ sơ đang soạn; các bước rà soát và phê duyệt phải dùng vai trò được giao.</span></div>`+
- `<div class="card card-pad role-form"><h3>${edit.id?'Chỉnh sửa tài khoản':'Tạo tài khoản phân quyền'}</h3><div class="form-grid">
- <div class="field"><label>Tên tài khoản *</label><input id="account-name" placeholder="Tên / chức danh dùng thử" value="${h(edit.name||'')}"></div>
- <div class="field"><label>Vai trò hệ thống</label><select id="account-role">${[['staff','Viên chức / người lao động'],['manager','Người giữ chức vụ quản lý'],['leadership','Lãnh đạo Trung tâm'],['admin','Quản trị viên']].map(([key,label])=>`<option value="${key}" ${edit.role===key?'selected':''}>${label}</option>`).join('')}</select></div>
- <div class="field"><label>Phạm vi phòng</label><select id="account-room"><option value="all" ${edit.room==='all'?'selected':''}>Toàn Trung tâm</option>${ROOMS.map(room=>`<option value="${h(room)}" ${edit.room===room?'selected':''}>${h(room)}</option>`).join('')}</select></div>
- <div class="field"><label>Liên kết hồ sơ cá nhân (nếu có)</label><select id="account-person"><option value="">— Không gán —</option>${data.persons.map(p=>`<option value="${h(p.id)}" ${edit.personId===p.id?'selected':''}>${h(p.name)} · ${h(p.room)}</option>`).join('')}</select></div>
- <label class="checkboxrow"><input id="right-review" type="checkbox" ${edit.rights?.review?'checked':''}> Quyền xác nhận của phòng</label>
- <label class="checkboxrow"><input id="right-approve" type="checkbox" ${edit.rights?.approve?'checked':''}> Quyền phê duyệt cuối</label>
- <label class="checkboxrow"><input id="right-class-room" type="checkbox" ${edit.rights?.classifyRoom?'checked':''}> Quyền xác nhận xếp loại tại phòng</label>
- <label class="checkboxrow"><input id="right-class-hcth" type="checkbox" ${edit.rights?.classifyHcth?'checked':''}> Quyền HCTH xác nhận tổng hợp toàn Trung tâm</label>
- </div><p class="role-note">Quyền rà soát hồ sơ <b>không quản lý</b> dành cho Trưởng phòng; hồ sơ <b>người quản lý</b> do lãnh đạo phụ trách được gán quyền rà soát. Quyền phê duyệt cuối chỉ có hiệu lực với vai trò <b>lãnh đạo Trung tâm</b>. <b>Xác nhận xếp loại tại phòng</b> chỉ cấp cho quản lý phòng, hoặc lãnh đạo phụ trách khi đánh giá người quản lý. <b>Xác nhận tổng hợp HCTH</b> chỉ cấp cho tài khoản thuộc Phòng Hành chính – Tổng hợp, <b>khác người đã xác nhận tại phòng</b>. Admin chỉ cấp quyền, không tự xác nhận hay ký duyệt.</p>
- <div class="actions"><button class="btn primary" id="account-save">${edit.id?'Cập nhật tài khoản':'Tạo tài khoản'}</button><button class="btn" id="account-cancel">Hủy</button></div></div>`+
- `<div class="card"><div class="card-pad"><h3>Danh sách tài khoản đã phân quyền</h3><p class="muted sm">${data.accounts.length} tài khoản • Quyền không đồng nghĩa chức vụ nhân sự PL4/PL5; nhân sự cần được phân loại riêng khi đã xác nhận.</p></div><div class="table-wrap"><table class="role-table"><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Phạm vi</th><th>Liên kết nhân sự</th><th>Quyền</th><th></th></tr></thead><tbody>${data.accounts.map(a=>`<tr><td class="name">${h(a.name)}</td><td>${roleTitle(a)}</td><td class="role-scope">${h(a.room==='all'?'Toàn Trung tâm':a.room||'Chưa gán')}</td><td>${h(data.persons.find(p=>p.id===a.personId)?.name||'—')}</td><td>${a.rights?.review?'Rà soát phòng; ':''}${a.rights?.approve?'Phê duyệt cuối; ':''}${a.rights?.classifyRoom?'Xác nhận phòng; ':''}${a.rights?.classifyHcth?'Đối chiếu HCTH':'—'}</td><td><button class="btn tiny" data-edit-account="${h(a.id)}">Sửa</button> ${a.id!==account().id?`<button class="btn tiny danger" data-delete-account="${h(a.id)}">Xóa</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
-}
-function saveAccount(){if(account().role!=='admin')return;const name=$('account-name').value.trim(),role=$('account-role').value,scope=$('account-room').value,personId=$('account-person').value;if(!name){toast('Cần nhập tên tài khoản');return}
- if(role==='manager'&&!ROOMS.includes(scope)){toast('Người quản lý phải được gán đúng một phòng');return}
- if(role==='staff'&&!personId){toast('Tài khoản nhân viên phải liên kết với một hồ sơ cá nhân');return}
- if(personId&&role!=='admin'&&role!=='leadership'&&data.persons.find(p=>p.id===personId)?.room!==scope){toast('Phòng của tài khoản phải trùng phòng nhân sự');return}
- if(role==='admin'&&scope!=='all'){toast('Tài khoản quản trị phải có phạm vi toàn Trung tâm');return}
- const obj={name,role,room:scope,personId,active:true,rights:{review:(role==='manager'||role==='leadership')&&$('right-review').checked,approve:role==='leadership'&&$('right-approve').checked,classifyRoom:(role==='manager'||role==='leadership')&&$('right-class-room').checked,classifyHcth:(role==='staff'||role==='manager')&&scope===ROOMS[0]&&$('right-class-hcth').checked}};
- if(editingAccountId){const prev=data.accounts.find(a=>a.id===editingAccountId);if(prev&&prev.role==='admin'&&role!=='admin'&&!data.accounts.some(a=>a.id!==editingAccountId&&a.role==='admin'&&a.active!==false)){toast('Không được hủy vai trò của quản trị viên cuối cùng');return}Object.assign(prev,obj)}
- else data.accounts.push({id:id(),...obj});editingAccountId='';save();accountPicker();render();toast('Đã lưu phân quyền tài khoản');
-}
-function applySidebarRights(){const a=account();$('save-file').style.display=a.role==='admin'?'':'none';document.querySelectorAll('[data-page="people"],[data-page="access"],[data-page="queue"]').forEach(el=>{el.hidden=!canAccessPage(el.dataset.page)});document.querySelectorAll('[data-room-nav]').forEach(el=>{el.hidden=!allowedPeople().some(p=>p.room===ROOMS[Number(el.dataset.roomNav)])});}
+function renderAccess(){if(!signedUser||account().role!=='admin')return '';const edit=data.accounts.find(a=>a.id===editingAccountId)||{};
+return heading('Quản lý tài khoản & phân quyền','Chỉ Admin được tạo, chỉnh sửa, khóa tài khoản và phân vai trò.')+`<div class="card card-pad role-form"><h3>${edit.id?'Chỉnh sửa tài khoản':'Tạo tài khoản mới'}</h3><div class="form-grid"><div class="field"><label>Họ tên hiển thị</label><input id="account-name" value="${h(edit.name||'')}"></div><div class="field"><label>Username *</label><input id="account-username" autocomplete="off" value="${h(edit.username||'')}"></div><div class="field"><label>Email (không bắt buộc)</label><input id="account-email" type="email" value="${h(edit.email||'')}"></div><div class="field"><label>Mật khẩu ${edit.id?'mới (bỏ trống để giữ nguyên)':'* (tối thiểu 10 ký tự)'}</label><input type="password" id="account-password" autocomplete="new-password"></div><div class="field"><label>Vai trò</label><select id="account-role">${['staff','manager','admin'].map(r=>`<option value="${r}" ${edit.role===r?'selected':''}>${roleTitle({role:r})}</option>`).join('')}</select></div><div class="field"><label>Nhân sự liên kết (bắt buộc với chuyên viên)</label><select id="account-person"><option value="">Không liên kết</option>${data.persons.map(p=>`<option value="${h(p.id)}" ${edit.personId===p.id?'selected':''}>${h(p.name)} · ${h(p.room)}</option>`).join('')}</select></div><label><input id="account-active" type="checkbox" ${edit.active!==false?'checked':''}> Tài khoản hoạt động</label></div><div class="form-actions"><button class="btn primary" id="account-save">Lưu tài khoản</button><button class="btn" id="account-cancel">Hủy</button></div></div><div class="space12"></div><div class="card card-pad table-wrap"><table><thead><tr><th>Tên</th><th>Username / email</th><th>Vai trò</th><th>Phòng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${data.accounts.map(a=>`<tr><td>${h(a.name)}</td><td>${h(a.username)}<br>${h(a.email||'')}</td><td>${roleTitle(a)}</td><td>${h(a.room)}</td><td>${a.active?'Hoạt động':'Đã khóa'}</td><td><button class="btn tiny" data-edit-account="${h(a.id)}">Sửa</button></td></tr>`).join('')}</tbody></table></div>`;}
+async function saveAccount(){if(account().role!=='admin')return;const btn=$('account-save');btn.disabled=true;const payload={id:editingAccountId,name:$('account-name').value,username:$('account-username').value,email:$('account-email').value,password:$('account-password').value,role:$('account-role').value,personId:$('account-person').value,active:$('account-active').checked};try{await flushSave();const r=await api('userSave',payload);accept(r);editingAccountId='';render();toast('Đã lưu tài khoản trên máy chủ');}catch(e){toast(e.message);btn.disabled=false;}}
+function applySidebarRights(){document.querySelectorAll('.nav-button[data-page]').forEach(el=>el.hidden=!canAccessPage(el.dataset.page));document.querySelectorAll('[data-room-nav]').forEach(el=>el.hidden=!privileged()&&account().room!==ROOMS[Number(el.dataset.roomNav)]);$('save-file').hidden=!privileged();$('save-xlsx').hidden=!privileged();$('print-form').hidden=!privileged();}
 
 const DEPT_PAGES=['room','plan','pl3','score','pl4','pl5','pl6','pl7','grade'];
 const deptAppendices=room=>room===ROOMS[0]?['pl4','pl6']:['pl5','pl7'];
 const isDeptPage=()=>DEPT_PAGES.includes(page);
 function selectRoom(room){
- if(!ROOMS.includes(room)||!allowedPeople().some(p=>p.room===room)){toast('Không có quyền vào phòng này');return}
+ if(!ROOMS.includes(room)||(!privileged()&&account().room!==room)){toast('Không có quyền vào phòng này');return}
  activeRoom=room;
  const ps=data.persons.filter(p=>p.room===room);
  if(!ps.some(p=>p.id===selectedPerson))selectedPerson=ps[0]?.id||'';
- page='room';personEditing='';taskEditing='';openTask='';render();
+ page=privileged()?'room':'plan';personEditing='';taskEditing='';openTask='';render();
 }
 function setPage(p){
  if(!canAccessPage(p)){toast('Tài khoản không được mở mục này');return}
@@ -577,29 +438,21 @@ function titlePage(){return isDeptPage()?activeRoom:({dashboard:'Tổng quan Tru
 function heading(title,sub,buttons=''){return `<div class="pagehead"><div><h2>${title}</h2><p>${sub}</p></div><div class="actions">${buttons}</div></div>`}
 function renderDepartmentTabs(){
  const tabs=[['room','Tổng quan phòng'],['plan','PL2 · Kế hoạch tháng'],['pl3','PL3 · Tiêu chí chung'],['grade','Bảng xếp loại'],[deptAppendices(activeRoom)[0],`PL${activeRoom===ROOMS[0]?4:5} · Quản lý`],[deptAppendices(activeRoom)[1],`PL${activeRoom===ROOMS[0]?6:7} · Không quản lý`]];
- return `<div class="dept-shell"><div><strong>${h(activeRoom)}</strong><small>Không gian làm việc riêng · ${data.persons.filter(p=>p.room===activeRoom).length} nhân sự · Kỳ ${h(currentPeriod())}</small></div><button class="dept-back" data-jump="dashboard">← Về tổng quan</button></div>`+
- `<div class="dept-tabs" role="navigation" aria-label="Các mục làm việc của phòng">${tabs.map(([p,label])=>`<button class="dept-tab ${page===p?'active':''}" data-dept-tab="${p}">${h(label)}</button>`).join('')}</div>`;
+ return `<div class="dept-shell"><div><strong>${h(activeRoom)}</strong><small>Không gian làm việc riêng · ${data.persons.filter(p=>p.room===activeRoom).length} nhân sự · Kỳ ${h(currentPeriod())}</small></div>${privileged()?'<button class="dept-back" data-jump="dashboard">← Về tổng quan</button>':''}</div>`+
+ `<div class="dept-tabs" role="navigation" aria-label="Các mục làm việc của phòng">${tabs.filter(([p])=>canAccessPage(p)).map(([p,label])=>`<button class="dept-tab ${page===p?'active':''}" data-dept-tab="${p}">${h(label)}</button>`).join('')}</div>`;
 }
 function render(){
  if(allowedPeople().length&&(!getPerson()||!canSee(getPerson())))selectedPerson=allowedPeople()[0].id;
  if(isDeptPage()&&getPerson()?.room!==activeRoom)selectedPerson=allowedPeople().find(p=>p.room===activeRoom)?.id||'';
- if(!canAccessPage(page))page='dashboard';
+ if(!signedUser)return;if(!privileged()){activeRoom=account().room;selectedPerson=account().personId;stage='self';}if(!canAccessPage(page))page=privileged()?'dashboard':'plan';
  document.querySelectorAll('.nav-button').forEach(b=>b.classList.toggle('active',b.dataset.page===page||(isDeptPage()&&b.dataset.roomNav!==undefined&&ROOMS[Number(b.dataset.roomNav)]===activeRoom)));
  $('top-title').textContent=titlePage();
  const body=({dashboard:renderDashboard,room:renderRoomHome,people:renderPeople,plan:renderPlan,pl3:renderPL3,score:renderScore,pl4:()=>renderAppendix('pl4'),pl5:()=>renderAppendix('pl5'),pl6:()=>renderAppendix('pl6'),pl7:()=>renderAppendix('pl7'),grade:()=>renderClassification(true),reports:renderReports,classification:renderClassification,queue:renderQueue,access:renderAccess,rules:renderRules}[page])();
- $('content').innerHTML=accessWarning()+(appMode==='demo'?renderDemoBanner():'')+(isDeptPage()?renderDepartmentTabs():'')+body;
+ $('content').innerHTML=accessWarning()+(isDeptPage()?renderDepartmentTabs():'')+body;
    accountPicker();applySidebarRights();bindPage();restrictControls();
 }
-function renderDemoBanner(){return `<div class="demo-banner"><span class="demo-tag">THỬ NGHIỆM</span><div><b>Đã mở quyền sửa số trong Ví dụ minh họa.</b> Có thể thử nhập PL2, PL3, PL4–PL7 trực tiếp; số điểm và mức xếp loại sẽ tự đổi. Thao tác chỉ lưu trong dữ liệu mẫu, KHÔNG sửa hồ sơ thật. Quyền xác nhận/phê duyệt vẫn mô phỏng theo tài khoản.</div><button type="button" id="reset-examples">↻ Khôi phục ví dụ</button></div>`}
-function switchMode(next){
- if(next===appMode)return;
- if(!['real','demo'].includes(next))return;
- appMode=next;KEY=appMode==='real'?REAL_KEY:DEMO_KEY;data=loadModeData();
- activeAccountId='adm-local';stage='self';selectedPerson='';page='dashboard';activeRoom=ROOMS[0];personEditing='';taskEditing='';searchTerm='';demoLabPerson='sample-hcth-staff';demoLabTask='';
- $('period').value=appMode==='demo'?'2026-10':todayMonth();
- $('data-mode').value=appMode;render();toast(appMode==='demo'?'Đã chuyển sang dữ liệu minh họa':'Đã chuyển sang dữ liệu nhân sự thực (tách riêng)');
-}
-function filterScores(){return allowedPeople().filter(p=>p.name.toLowerCase().includes(searchTerm.toLowerCase())||p.room.toLowerCase().includes(searchTerm.toLowerCase()))}
+
+function filterScores(){return allowedPeople().filter(p=>p.name.toLowerCase().includes(searchTerm.toLowerCase())||p.room.toLowerCase().includes(searchTerm.toLowerCase()));}
 function selectedControls(includeStage=true){
  const possible=isDeptPage()?allowedPeople().filter(p=>p.room===activeRoom):allowedPeople();
  if(!possible.length)return `<div class="notice warn">Phòng hiện chưa có nhân sự. Vào <b>Quản lý nhân sự</b> để bổ sung.</div>`;
@@ -607,62 +460,15 @@ function selectedControls(includeStage=true){
  return `<div class="choose"><div class="field"><label>Chọn nhân sự trong phòng</label><select id="selected-person">${possible.map(p=>`<option value="${h(p.id)}" ${p.id===selectedPerson?'selected':''}>${h(p.name)}</option>`).join('')}</select></div>${includeStage?`<div class="field"><label>Giai đoạn chấm</label><select id="selected-stage">${STAGES.map(([k,s])=>`<option value="${k}" ${stage===k?'selected':''}>${h(s)}</option>`).join('')}</select></div>`:''}</div>`;
 }
 
-function renderDemoLab(){
- const per=currentPeriod(),people=data.persons.filter(p=>p.example&&canSee(p));
- if(!people.length)return '';
- const p=people.find(p=>p.id===demoLabPerson)||people[0];demoLabPerson=p.id;
- const rec=record(p.id,per,false),tasks=rec.tasks||[],t=tasks.find(t=>t.id===demoLabTask)||tasks[0];demoLabTask=t?.id||'';
- const max=t?taskMax(t,rec,p):0,auto=t?autoScoreStaff(t,max):null;
- const c=CRITERIA.flatMap(s=>s.items).find(c=>c.id===demoLabCriterion)||CRITERIA[0].items[0];demoLabCriterion=c.id;
- const sc=scorePerson(p,per,'self'),self=classBasis(p,per),pl3v=v(rec.pl3?.[c.id]?.self);
- const grade=sc.complete?gradeLabel(sc.total):'Chưa đủ dữ liệu để xếp loại';
- return `<section class="demo-lab" id="demo-lab" aria-label="Khu vực thử nhập số ví dụ">
- <div class="section-row"><div><h3>🧮 Thử thay số trực tiếp</h3><div class="lab-sub">Sửa số lượng, ngày hoàn thành, lỗi hoặc điểm PL3 rồi xem kết quả thay đổi. Không ảnh hưởng dữ liệu thật.</div></div><span class="pill blue">MẪU · CÓ THỂ NHẬP</span></div>
- <div class="lab-fields"><div class="field"><label>Chọn người minh họa</label><select id="demo-lab-person">${people.map(x=>`<option value="${h(x.id)}" ${x.id===p.id?'selected':''}>${h(x.name)}</option>`).join('')}</select></div>
- <div class="field"><label>Chọn nhiệm vụ PL2 để thử</label><select id="demo-lab-task">${tasks.map(x=>`<option value="${h(x.id)}" ${x.id===t?.id?'selected':''}>${h(x.name)}</option>`).join('')||'<option>Chưa có nhiệm vụ ở tháng này</option>'}</select></div>
- <div class="field"><label>Điểm tối đa của nhiệm vụ</label><input value="${fmt(max)} điểm" readonly></div>
- </div>
- ${t?`<div class="lab-fields" style="margin-top:12px">
- <div class="field"><label>Số lượng hoàn thành</label><input data-demo-field="actualQty" type="number" min="0" step="any" value="${h(t.actualQty??'')}"></div>
- <div class="field"><label>Ngày hoàn thành thực tế</label><input data-demo-field="actualDate" type="date" value="${h(t.actualDate||'')}"></div>
- <div class="field"><label>Hạn đăng ký ở PL2</label><input value="${h(t.due||'Chưa đăng ký')}" readonly></div>
- <div class="field"><label>Số lỗi cơ bản (10% điểm chất lượng/lỗi)</label><input data-demo-field="basicErrors" type="number" min="0" step="1" value="${h(t.basicErrors??'')}"></div>
- <div class="field"><label>Số lỗi về số liệu/nội dung (25%/lỗi)</label><input data-demo-field="majorErrors" type="number" min="0" step="1" value="${h(t.majorErrors??'')}"></div>
- <div class="field"><label>Chọn tiêu chí PL3 để thử sửa điểm</label><select id="demo-lab-criterion">${CRITERIA.flatMap(s=>s.items).map(x=>`<option value="${h(x.id)}" ${x.id===c.id?'selected':''}>${h(x.ref)} · ${h(x.text.slice(0,62))}</option>`).join('')}</select></div>
- <div class="field"><label>Điểm PL3 đang chọn (tối đa ${fmt(c.max)})</label><input id="demo-lab-pl3-score" type="number" min="0" max="${c.max}" step="any" value="${pl3v??''}"></div>
- <div class="field"><label>Điểm PL3 tổng (tự cộng từ 22 tiêu chí)</label><input id="demo-lab-pl3-total" readonly value="${sc.n3===22?fmt(sc.pl3)+'/30':'Chưa đủ 22 tiêu chí'}"></div>
- <div class="field"><label>Nhắc nhở</label><div class="muted sm" style="padding-top:8px">PL4–PL7 tự cập nhật điểm Nhóm 1–2 khi thay kết quả và số lỗi, không cần bấm Tính.</div></div>
- </div>`:'<div class="notice warn" style="margin-top:12px">Chưa có nhiệm vụ trong kỳ này. Hãy vào PL2 thêm công việc mẫu.</div>'}
- <div class="lab-stats"><div class="lab-stat"><span>Số ngày chậm</span><strong id="demo-lab-late">${t?(daysLate(t.due,t.actualDate)===null?'—':daysLate(t.due,t.actualDate)+' ngày'):'—'}</strong></div>
- <div class="lab-stat"><span>Điểm chất lượng (một quỹ chung)</span><strong id="demo-lab-quality">${t?(auto&&auto.ready?fmt(auto.quality)+'/'+fmt(max*.4):'—/'+fmt(max*.4)):'—'}</strong></div><div class="lab-stat"><span>Điểm nhiệm vụ (tự chấm)</span><strong id="demo-lab-taskscore">${t?fmt(appendixStageScore(t,'self',max,p))+'/'+fmt(max):'—'}</strong></div>
- <div class="lab-stat"><span>Tổng PL3 + Nhiệm vụ</span><strong id="demo-lab-total">${sc.complete?fmt(sc.total)+'/100':'Chưa đủ'}</strong></div>
- <div class="lab-stat"><span>Xếp loại theo ngưỡng điểm</span><strong id="demo-lab-grade" style="font-size:13px">${h(grade)}</strong></div></div>
- <div class="lab-actions"><button class="btn primary" id="demo-lab-go-score">Mở PL${p.role==='manager'?(p.room===ROOMS[0]?'4':'5'):(p.room===ROOMS[0]?'6':'7')} đầy đủ</button><button class="btn" id="demo-lab-go-pl3">Mở đủ 22 tiêu chí PL3</button><button class="btn" id="demo-lab-go-plan">Sửa kế hoạch PL2</button></div>
- <div class="lab-note"><b>Ca thử gợi ý:</b> Đổi lỗi cơ bản lần lượt <b>0 → 5 → 6</b> và lỗi số liệu/nội dung <b>0 → 1 → 4</b>. 5 lỗi cơ bản trừ 50% quỹ chất lượng; 6 lỗi cơ bản = 0 điểm chất lượng; 4 lỗi nội dung cũng = 0. Hai loại lỗi không có quỹ điểm riêng. <b>Đây là quy tắc ngưỡng thêm để thử theo yêu cầu, không phải điều khoản được ghi trong Quy chế gốc.</b></div><div class="lab-note">Dữ liệu thử tự lưu trên trình duyệt và có thể khôi phục bằng nút «Khôi phục ví dụ» ở trên. Chỉ khi <b>đủ các tiêu chí và nhiệm vụ</b> mới xác định ngưỡng xếp loại; nếu kết quả chưa đủ, không mặc định 0 điểm. Không có quyền phê duyệt chính thức trong chế độ thử.</div>
- </section>`;
-}
-function updateDemoLabStats(){
- if(appMode!=='demo')return;
- const p=data.persons.find(x=>x.id===demoLabPerson),t=record(p?.id,currentPeriod(),false).tasks?.find(x=>x.id===demoLabTask);
- if(!p)return;const r=record(p.id,currentPeriod(),false),s=scorePerson(p,currentPeriod(),'self'),mx=t?taskMax(t,r,p):0;
- if($('demo-lab-late'))$('demo-lab-late').textContent=!t||daysLate(t.due,t.actualDate)===null?'—':daysLate(t.due,t.actualDate)+' ngày';
- if($('demo-lab-quality'))$('demo-lab-quality').textContent=t?fmt(autoScoreStaff(t,mx).quality)+'/'+fmt(mx*.4):'—';
- if($('demo-lab-taskscore'))$('demo-lab-taskscore').textContent=t?fmt(appendixStageScore(t,'self',mx,p))+'/'+fmt(mx):'—';
- if($('demo-lab-total'))$('demo-lab-total').textContent=s.complete?fmt(s.total)+'/100':'Chưa đủ';
- if($('demo-lab-grade'))$('demo-lab-grade').textContent=s.complete?gradeLabel(s.total):'Chưa đủ dữ liệu để xếp loại';
- if($('demo-lab-pl3-total'))$('demo-lab-pl3-total').value=s.n3===22?fmt(s.pl3)+'/30':'Chưa đủ 22 tiêu chí';
-}
 function renderDashboard(){
  const per=currentPeriod(),stats=allowedPeople().map(p=>({...p,sc:scorePerson(p,per,stage)})),finished=stats.filter(p=>p.sc.complete);
  const avg=finished.length?finished.reduce((a,x)=>a+x.sc.total,0)/finished.length:null;
  return `<div class="hero"><div class="hero-copy"><div class="hero-kicker">TRUNG TÂM DỊCH VỤ TÀI CHÍNH CÔNG · HÀ TĨNH</div><h2>Hệ thống đánh giá và xếp loại</h2><p>Quản lý kế hoạch công tác, đánh giá nhiệm vụ và tổng hợp kết quả theo từng phòng chuyên môn.</p><div class="hero-cta"><button class="btn hero-primary" data-jump="reports">Xem báo cáo tổng hợp</button><button class="btn hero-outline" data-jump="people">Danh sách nhân sự</button></div></div><div class="hero-side"><span>KỲ ĐÁNH GIÁ</span><strong>${h(currentPeriod().split('-').reverse().join('/'))}</strong><small>03 phòng chuyên môn</small></div></div>`+
- (appMode==='demo'?`<div class="demo-help"><h3>Cách xem quy trình minh họa tháng 10/2026</h3><div class="demo-steps"><div class="demo-step"><strong>1 · Vào một phòng</strong>Chọn nhân viên mẫu hoặc quản lý mẫu</div><div class="demo-step"><strong>2 · PL2</strong>Sửa nhiệm vụ, số lượng, hạn đăng ký</div><div class="demo-step"><strong>3 · PL3 và PL4–PL7</strong>Thử nhập điểm, ngày trễ và số lỗi</div><div class="demo-step"><strong>4 · Tổng hợp báo cáo</strong>Xem điểm và mức xếp loại tự nhảy</div></div></div>`:'')+
- (appMode==='demo'?renderDemoLab():'')+
  `<div class="notice">Mỗi phòng có một không gian riêng cho <b>PL2 (kế hoạch tháng)</b>, <b>PL3 (30 điểm)</b> và phụ lục kết quả nhiệm vụ <b>PL4–PL7 (70 điểm)</b> tùy đối tượng. Dữ liệu được tổng hợp chung tại mục <b>Tổng hợp báo cáo</b>.</div>`+
  `<h3 style="margin:22px 0 10px">Chọn phòng làm việc</h3><div class="dept-grid">${ROOMS.map((room,i)=>{
   const pp=stats.filter(p=>p.room===room),done=pp.filter(p=>p.sc.complete);
   const desc=room===ROOMS[0]?'Quản lý PL4 · Không quản lý PL6':'Quản lý PL5 · Không quản lý PL7';
-  return !allowedPeople().some(p=>p.room===room)?'':`<button class="dept-card" data-open-room="${i}" aria-label="Mở ${h(room)}"><div class="dept-heading"><div class="dept-number">0${i+1}</div><h3>${h(room)}</h3></div><div class="dept-summary">${desc}<br>PL2 · Kế hoạch tháng | PL3 · Tiêu chí chung</div><div class="dept-kpis"><div><b>${pp.length}</b><small>Nhân sự</small></div><div><b>${done.length}/${pp.length}</b><small>Đủ dữ liệu</small></div></div><div class="dept-arrow">Mở phòng →</div></button>`;
+  return `<button class="dept-card" data-open-room="${i}" aria-label="Mở ${h(room)}"><div class="dept-heading"><div class="dept-number">0${i+1}</div><h3>${h(room)}</h3></div><div class="dept-summary">${desc}<br>PL2 · Kế hoạch tháng | PL3 · Tiêu chí chung</div><div class="dept-kpis"><div><b>${pp.length}</b><small>Nhân sự</small></div><div><b>${done.length}/${pp.length}</b><small>Đủ dữ liệu</small></div></div><div class="dept-arrow">Mở phòng →</div></button>`;
  }).join('')}</div>`+
  `<div class="metric-grid"><div class="card metric"><div class="caption">Tổng nhân sự</div><div class="num">${stats.length}</div><div class="foot">3 phòng chuyên môn</div></div><div class="card metric"><div class="caption">Hồ sơ đủ dữ liệu</div><div class="num">${finished.length}<span class="muted" style="font-size:17px">/${stats.length}</span></div><div class="foot">Đã đủ PL3 và nhiệm vụ</div></div><div class="card metric"><div class="caption">Điểm trung bình</div><div class="num">${fmt(avg)}</div><div class="foot">Chỉ tính hồ sơ đủ dữ liệu</div></div><div class="card metric"><div class="caption">Chưa đủ dữ liệu</div><div class="num">${stats.length-finished.length}</div><div class="foot">Cần bổ sung để tính kết quả</div></div></div>`+
    `<div class="card card-pad" style="margin-top:18px"><div class="section-row"><h3>Tiến độ nhập điểm của ba phòng</h3><button class="btn tiny" data-jump="reports">Xem báo cáo toàn Trung tâm →</button></div><div class="rooms">${ROOMS.map(r=>{const pp=stats.filter(p=>p.room===r),done=pp.filter(p=>p.sc.complete).length,pct=pp.length?100*done/pp.length:0;return `<div><div class="room-line"><div class="bold sm">${h(r)}</div><div class="muted sm t-right">${done}/${pp.length}</div></div><div class="meter"><i style="width:${pct}%"></i></div></div>`}).join('')}</div></div>`;
@@ -697,15 +503,16 @@ function renderTaskEditor(person,planning){const rec=record(person.id,currentPer
 }
 function renderTaskCards(person,rec,g){const items=rec.tasks.filter(t=>t.group===g),w=weights(person,rec),groupMax=g===1?w.g1:w.g2;return `<div class="card card-pad" style="margin-bottom:15px"><div class="section-row"><h3>Nhóm ${g} · ${g===1?'Nhiệm vụ chuyên môn':'Nhiệm vụ khác'}</h3><span class="pill blue">Tối đa ${fmt(groupMax)} điểm · ${items.length} nhiệm vụ</span></div>${items.length?`<div class="tasks">${items.map((t,i)=>taskCard(t,rec,person,i)).join('')}</div>`:`<div class="empty" style="padding:22px 0"><strong>Chưa có nhiệm vụ Nhóm ${g}</strong><p>Đăng ký nhiệm vụ tại PL2. Nếu nhóm này không có nhiệm vụ, cần xác nhận việc chuyển điểm sang nhóm còn lại.</p><button class="btn tiny" data-jump="plan">Mở PL2</button></div>`}</div>`;}
 function taskCard(t,rec,person,i){
- const max=taskMax(t,rec,person),a=manualTaskParts(t,max),late=daysLate(t.due,t.actualDate);
- const reviewed=v(t.finalScores?.[stage]),isSelf=stage==='self',current=isSelf?a.total:(reviewed===null?null:a.ready?Math.min(a.total,reviewed):null);
+ const max=taskMax(t,rec,person),a=autoScoreStaff(t,max),late=daysLate(t.due,t.actualDate);
+ const reviewed=v(t.finalScores?.[stage]),isSelf=stage==='self';
+ const current=isSelf?a.total:(reviewed!==null&&a.ready&&reviewed>=0&&reviewed<=a.total+1e-6?reviewed:null);
  const canEdit=stage!=='self'&&(permittedStage(stage,person)||demoCanEdit(person));
- return `<div class="task-card"><div class="task-head"><span class="pill">${i+1}</span><div style="flex:1"><h4>${h(t.name)}</h4><div class="muted sm">${h(t.product||'Chưa có tên sản phẩm đầu ra')}</div></div><span class="pill ${a.ready?'ok':'warn'}">${a.ready?(a.source==='legacy'?'Điểm V5.0 cũ':'✓ Đã nhập đủ điểm'):'Chưa đủ điểm'}</span></div>
- <div class="task-body"><div class="task-info"><span>SL giao: <b>${h(t.qty||'—')}</b></span><span>Hạn: <b>${h(t.due||'—')}</b></span><span>Tối đa: <b>${fmt(max)} điểm</b></span><span>Chậm: <b>${late===null?'Chưa xác định':late+' ngày'}</b></span></div>
- <div class="scoreinputrow">${[['q','Số lượng · 30%'],['quality','Chất lượng · 40%'],['time','Tiến độ · 30%']].map(([k,label])=>{const saved=t.scores?.self?.[k];const value=saved!==undefined&&saved!==null&&saved!==''?saved:a.source==='legacy'&&a.ready?a[k]:'';return `<div class="field"><label>${label}</label><input type="number" data-pl-self="${k}" data-task="${h(t.id)}" min="0" max="${taskPartCeiling(t,max,k).toFixed(8)}" step="any" value="${value===''?'':h(value)}" placeholder="Nhập điểm"><span class="maxlabel">Tối đa hiện tại ${fmt(taskPartCeiling(t,max,k))}</span></div>`}).join('')}</div>
- <div class="quality-breakdown">${qualityBreakdown(t,max)}</div><div class="task-footer"><div class="task-total"><span data-card-task-total="${h(t.id)}">${fmt(current)}</span> <span class="muted sm">/ ${fmt(max)} điểm</span></div><div class="actions"><span class="auto-chip ${a.ready?'':'needs'}">${h(a.source==='legacy'?'Điểm cũ được giữ để tương thích; sửa ô điểm để chuyển sang nhập tay':a.reason)}</span><button class="btn tiny" data-more="${h(t.id)}">${openTask===t.id?'Ẩn':'Chi tiết kết quả'} ▾</button></div></div>
- ${isSelf?'':`<div class="field" style="margin:10px 0"><label>Điểm ${stage==='review'?'rà soát':'phê duyệt'} (không quá điểm tự chấm ${fmt(a.total)})</label><input data-card-final="${stage}" data-task="${h(t.id)}" type="number" min="0" max="${a.total??0}" step="any" value="${current??''}" ${a.ready&&canEdit?'':'disabled'}></div>`}
- <div class="task-meta" style="${openTask===t.id?'':'display:none'}">${[['actualQty','Số lượng hoàn thành','number'],['actualDate','Ngày hoàn thành','date'],['basicErrors','Số lỗi cơ bản (10%/lỗi)','number'],['majorErrors','Số lỗi nội dung/số liệu (25%)','number']].map(([k,label,type])=>`<div class="field"><label>${label}</label><input data-detail="${k}" data-task="${h(t.id)}" type="${type}" ${type==='number'?'min="0" step="1"':''} value="${h(t[k]??'')}"></div>`).join('')}<div class="field"><label>Giải trình (nếu có)</label><input data-detail="reason" data-task="${h(t.id)}" value="${h(t.reason||'')}"></div></div></div></div>`;
+ return `<div class="task-card"><div class="task-head"><span class="pill">${i+1}</span><div style="flex:1"><h4>${h(t.name)}</h4><div class="muted sm">${h(t.product||'Chưa có tên sản phẩm đầu ra')}</div></div><span class="pill ${a.ready?'ok':'warn'}">${a.ready?'✓ Đã tự tính':'Chưa đủ dữ liệu'}</span></div>
+ <div class="task-body"><div class="task-info"><span>SL giao: <b>${h(t.qty||'—')}</b></span><span>Hạn: <b>${h(t.due||'—')}</b></span><span>Tối đa: <b>${fmt(max)} điểm</b></span><span>Trễ: <b>${late===null?'Chưa xác định':late+' ngày'}</b></span></div>
+ <div class="scoreinputrow">${[['q','Số lượng · 30%'],['quality','Chất lượng · 40%'],['time','Tiến độ · 30%']].map(([k,label])=>`<div class="field"><label>${label} (máy tính)</label><input type="text" class="auto-value" readonly tabindex="-1" value="${a.ready?fmt(a[k]):'—'}"><span class="maxlabel">Tối đa ${fmt(max*(k==='quality'?.4:.3))}</span></div>`).join('')}</div>
+ <div class="quality-breakdown">${qualityBreakdown(t,max)}</div><div class="task-footer"><div class="task-total"><span data-card-task-total="${h(t.id)}">${fmt(current)}</span> <span class="muted sm">/ ${fmt(max)} điểm</span></div><div class="actions"><span class="auto-chip ${a.ready?'':'needs'}">${h(a.ready?'✓ Tự tính từ kết quả thực tế':a.reason)}</span><button class="btn tiny" data-more="${h(t.id)}">${openTask===t.id?'Ẩn':'Chi tiết kết quả'} ▾</button></div></div>
+ ${isSelf?'':`<div class="field" style="margin:10px 0"><label>Điểm ${stage==='review'?'rà soát':'phê duyệt'} (không quá ${fmt(a.total)} điểm tự tính)</label><input data-card-final="${stage}" data-task="${h(t.id)}" type="number" min="0" max="${a.total??0}" step="0.01" value="${reviewed??''}" ${a.ready&&canEdit?'':'disabled'}></div>`}
+ <div class="task-meta" style="${openTask===t.id?'':'display:none'}">${[['actualQty','Số lượng hoàn thành thực tế','number'],['actualDate','Ngày hoàn thành thực tế','date'],['basicErrors','Số lỗi cơ bản (10%/lỗi)','number'],['majorErrors','Số lỗi nội dung/số liệu (25%/lỗi)','number']].map(([k,label,type])=>`<div class="field"><label>${label}</label><input data-detail="${k}" data-task="${h(t.id)}" type="${type}" ${type==='number'?`min="0" step="${k==='actualQty'?'any':'1'}"`:''} value="${h(t[k]??'')}"></div>`).join('')}<div class="field"><label>Giải trình (nếu có)</label><input data-detail="reason" data-task="${h(t.id)}" value="${h(t.reason||'')}"></div></div></div></div>`;
 }
 function renderGroup3(rec){const s=rec.group3?.[stage]||{},items=[['outcome','Kết quả hoạt động của phòng / lĩnh vực',10],['execute','Tổ chức triển khai thực hiện nhiệm vụ',6],['unity','Tập hợp, đoàn kết nội bộ',4]];return `<div class="card card-pad"><div class="section-row"><h3>Nhóm 3 · Kết quả thực hiện nhiệm vụ quản lý</h3><span class="pill blue">Tối đa 20 điểm</span></div><div class="form-grid">${items.map(([k,label,max])=>`<div class="field"><label>${label} (/${max})</label><input data-g3="${k}" type="number" step="any" min="0" max="${max}" value="${v(s[k])??''}" placeholder="Nhập điểm"></div>`).join('')}</div><p class="footnote">Áp dụng cho viên chức quản lý. Người có thẩm quyền chấm theo kết quả thực tế, không tự động cho đủ điểm.</p></div>`}
 function pl3StageSummary(rec,st){
@@ -726,26 +533,23 @@ function updatePL3LiveTotals(){
 function renderPL3(){const person=getPerson();if(!person)return heading('PL3 · Danh mục tiêu chí chung','22 tiêu chí chi tiết, tối đa 30 điểm, dùng chung cho tất cả nhân sự.')+selectedControls(false);
  const rec=record(person.id,currentPeriod()),stats={};for(const st of ['self','review','approved'])stats[st]=pl3StageSummary(rec,st);
  const row=sec=>{const cap=autoRound(sec.items.reduce((s,c)=>s+c.max,0));return `<tr class="criterion-section"><td>${sec.id}</td><td>${h(sec.title)}</td><td>${fmt(cap)}</td>${['self','review','approved'].map(st=>{const g=stats[st].groups[sec.id];return `<td data-pl3-section-total="${sec.id}" data-stage-col="${st}">${g.count?fmt(g.sum)+' / '+fmt(cap)+(g.count===g.length?'':' · '+g.count+'/'+g.length):'—'}</td>`}).join('')}<td></td></tr>`+
- sec.items.map(c=>`<tr><td>${h(c.ref)}</td><td class="crit-name">${h(c.text)}</td><td class="crit-max">${fmt(c.max)}</td>${['self','review','approved'].map(st=>`<td><input class="crit-input" data-pl3-all="${c.id}" data-stage-col="${st}" type="number" min="0" max="${c.max}" step="any" value="${v(rec.pl3?.[c.id]?.[st])??''}" aria-label="${h(c.ref+' '+STAGES.find(x=>x[0]===st)[1])}"></td>`).join('')}<td><input class="crit-notes" data-pl3-note="${c.id}" value="${h(rec.pl3Notes?.[c.id]||'')}" placeholder="Minh chứng / ghi chú" aria-label="Ghi chú ${h(c.ref)}"></td></tr>`).join('')};
+ sec.items.map(c=>`<tr><td>${h(c.ref)}</td><td class="crit-name">${h(c.text)}</td><td class="crit-max"><b>${fmt(c.max)}</b></td>${['self','review','approved'].map(st=>`<td><input class="crit-input" data-pl3-all="${c.id}" data-stage-col="${st}" type="number" min="0" max="${c.max}" step="0.25" inputmode="decimal" title="Điểm tối đa ${fmt(c.max)}; mỗi lần bấm tăng/giảm 0,25" value="${v(rec.pl3?.[c.id]?.[st])??''}" aria-label="${h(c.ref+' '+STAGES.find(x=>x[0]===st)[1])}"></td>`).join('')}<td><input class="crit-notes" data-pl3-note="${c.id}" value="${h(rec.pl3Notes?.[c.id]||'')}" placeholder="Minh chứng / ghi chú" aria-label="Ghi chú ${h(c.ref)}"></td></tr>`).join('')};
  const header=heading('PL3 · DANH MỤC TIÊU CHÍ CHUNG','Nhập từng điểm thủ công theo đúng trần của mỗi tiêu chí; phần mềm cộng điểm ngay khi nhập.');
- return header+selectedControls(false)+flowPanel(person)+`<div class="notice"><b>Nhập tay – tự cộng:</b> 3 nhóm, mỗi nhóm tối đa <b>10 điểm</b> (I: 10 tiêu chí; II: 9 tiêu chí; III: 3 tiêu chí). Tổng <b>22 tiêu chí = 30 điểm</b>. Hãy nhập <b>0</b> nếu tiêu chí được chấm 0; ô để trống có nghĩa <b>chưa chấm</b>. Tổng tạm tính được hiển thị ngay, chỉ công nhận đủ dữ liệu khi điền đủ 22 tiêu chí ở từng cột.</div>`+
+ return header+selectedControls(false)+flowPanel(person)+`<div class="notice"><b>Nhập tay – tự cộng:</b> 3 nhóm, mỗi nhóm tối đa <b>10 điểm</b> (I: 10 tiêu chí; II: 9 tiêu chí; III: 3 tiêu chí). Tổng <b>22 tiêu chí = 30 điểm</b>. Bấm mũi tên <b>tăng/giảm 0,25 điểm</b> (ví dụ 1 → 1,25); có thể gõ trực tiếp điểm lẻ. Hãy nhập <b>0</b> nếu tiêu chí được chấm 0; ô để trống có nghĩa <b>chưa chấm</b>. Tổng tạm tính được hiển thị ngay, chỉ công nhận đủ dữ liệu khi điền đủ 22 tiêu chí ở từng cột.</div>`+
  `<div class="score-strip">${[['self','Cá nhân tự chấm'],['review','Người có thẩm quyền đánh giá'],['approved','Người có thẩm quyền phê duyệt']].map(([st,label])=>`<div><label>${label}</label><strong data-pl3-all-total="${st}">${stats[st].filled?fmt(stats[st].total)+'/30'+(stats[st].complete?'':' · tạm tính'):'—'}</strong><span class="footnote" data-pl3-progress="${st}">${stats[st].filled}/22 tiêu chí</span></div>`).join('')}<div><label>Mẫu chung</label><strong>PL3 / 30</strong><span class="footnote">Tổng tự cộng không thể sửa</span></div></div>`+
  `<div class="card xlsx-wrap"><div class="xlsx-scroller"><table class="pl3-table"><thead><tr><th>TT</th><th>TIÊU CHÍ ĐÁNH GIÁ CHUNG</th><th>ĐIỂM TỐI ĐA</th><th>ĐIỂM TỰ ĐÁNH GIÁ</th><th>NGƯỜI CÓ THẨM QUYỀN ĐÁNH GIÁ</th><th>NGƯỜI CÓ THẨM QUYỀN PHÊ DUYỆT</th><th>GHI CHÚ</th></tr></thead><tbody><tr class="xlsx-grand"><td colspan="2">TỔNG CỘNG (PHẦN ĐÃ NHẬP)</td><td>30</td>${['self','review','approved'].map(st=>`<td data-pl3-all-total="${st}">${stats[st].filled?fmt(stats[st].total)+'/30'+(stats[st].complete?'':' · tạm tính'):'—'}</td>`).join('')}<td></td></tr>${CRITERIA.map(row).join('')}</tbody></table></div></div>`+
  `<div class="notice warn"><b>Kiểm soát điểm:</b> không cho nhập âm hoặc vượt điểm tối đa từng dòng. Không tự cho điểm khi chưa đánh giá; không tự gộp điểm giữa các cấp. Báo cáo xếp loại chỉ hiển thị tổng đầy đủ khi đủ 22 tiêu chí và kết quả nhiệm vụ.</div>`;
 }
 function excelNumInput(val, attrs, caption){return `<input ${attrs} type="number" min="0" step="any" value="${v(val)===null?'':h(val)}" placeholder="—" aria-label="${h(caption)}" title="${h(caption)}">`}
-function appendixStageScore(t,st,max,person=null){const auto=manualTaskParts(t,max);if(!auto.ready)return null;if(st==='self')return auto.total;const direct=v(t.finalScores?.[st]);return direct===null||direct<0||direct>auto.total+1e-6?null:direct;}
+function appendixStageScore(t,st,max,person=null){const auto=autoScoreStaff(t,max);if(!auto.ready)return null;if(st==='self')return auto.total;const direct=v(t.finalScores?.[st]);return direct===null||direct<0||direct>auto.total+1e-6?null:direct;}
 function appendixCellInput(t,key,type='text',tooltip=''){
   return `<input class="cell-input" data-pl-info="${key}" data-task="${h(t.id)}" type="${type}" ${type==='number'?'min="0" step="any"':''} value="${h(t[key]??'')}" placeholder="—" aria-label="${h(tooltip||key)}" title="${h(tooltip||key)}">`;
 }
-function appendixSelfInput(t,key,max,person){
- const fullMax=max/(key==='quality'?.4:.3),score=manualTaskParts(t,fullMax);
- const saved=t.scores?.self?.[key];
- const value=saved!==undefined&&saved!==null&&saved!==''?saved:(score.source==='legacy'&&score.ready?score[key]:'');
- const ceiling=taskPartCeiling(t,fullMax,key);
- return `<input class="cell-input" data-pl-self="${key}" data-task="${h(t.id)}" type="number" min="0" max="${ceiling.toFixed(8)}" step="any" value="${value===''?'':h(value)}" placeholder="Nhập điểm" title="Nhập điểm ${h(key)}; trần theo dữ liệu hiện có ${fmt(ceiling)}" aria-label="Nhập điểm ${h(key)} thủ công, máy tự tính tổng">`;
+function appendixSelfInput(t,key,partMax,person){
+ const fullMax=partMax/(key==='quality'?.4:.3),a=autoScoreStaff(t,fullMax);
+ return `<input class="cell-input auto-value" data-auto-part="${key}" type="text" readonly tabindex="-1" value="${a.ready?fmt(a[key]):'—'}" title="${h(a.reason)} · Điểm được máy tính, không nhập tay" aria-label="Điểm ${key} tự động">`;
 }
-function appendixFinalInput(t,st,max){const auto=manualTaskParts(t,max),raw=v(t.finalScores?.[st]);const cap=auto.ready?auto.total:0;
+function appendixFinalInput(t,st,max){const auto=autoScoreStaff(t,max),raw=v(t.finalScores?.[st]);const cap=auto.ready?auto.total:0;
  return excelNumInput(raw!==null?raw:null,`class="cell-input" data-pl-final="${st}" data-task="${h(t.id)}" max="${cap.toFixed(8)}" ${auto.ready?'':'disabled'}`, `${STAGES.find(a=>a[0]===st)?.[1]||st}, điểm được duyệt không vượt mức tự tính ${fmt(cap)}`);
 }
 function qualityBreakdown(t,max){
@@ -766,16 +570,16 @@ function updateAutoScoreOnScreen(){
  const rec=record(p.id,currentPeriod(),false);
  for(const row of document.querySelectorAll('[data-auto-task-row]')){
   const t=rec.tasks.find(x=>x.id===row.dataset.autoTaskRow);if(!t)continue;
-  const max=taskMax(t,rec,p),a=manualTaskParts(t,max);
-  row.querySelectorAll('[data-pl-self]').forEach(el=>{const raw=t.scores?.self?.[el.dataset.plSelf];if(a.source==='legacy')el.value=a.ready?a[el.dataset.plSelf]:'';else if(document.activeElement!==el)el.value=raw??'';el.max=taskPartCeiling(t,max,el.dataset.plSelf).toFixed(8);});
+  const max=taskMax(t,rec,p),a=autoScoreStaff(t,max);
+  row.querySelectorAll('[data-auto-part]').forEach(el=>{el.value=a.ready?fmt(a[el.dataset.autoPart]):'—';el.title=a.reason;});
   const late=row.querySelector('[data-auto-late]');if(late)late.textContent=a.late===null?'—':String(a.late);
   const total=row.querySelector('[data-auto-task-total]');if(total)total.textContent=fmt(a.total);
   const breakdown=row.querySelector('[data-quality-breakdown]');if(breakdown)breakdown.innerHTML=qualityBreakdown(t,max);
-  const status=row.querySelector('[data-auto-state]');if(status){status.textContent=a.source==='legacy'?'Điểm V5.0 cũ · sửa ô để chuyển sang nhập tay':a.ready?'✓ Đã cộng 3 điểm thành phần':'! '+a.reason;status.title=a.reason;status.classList.toggle('needs',!a.ready)}
-  for(const st of ['review','approved']){const el=row.querySelector('[data-pl-final="'+st+'"]');if(el){el.disabled=!a.ready||!(permittedStage(st,p)||demoCanEdit(p));el.max=a.ready?String(a.total):'0';const raw=v(t.finalScores?.[st]);if(raw!==null)el.value=String(Math.min(a.total||0,raw));}}
+  const status=row.querySelector('[data-auto-state]');if(status){status.textContent=a.ready?'✓ Tự động tính điểm':'! '+a.reason;status.title=a.reason;status.classList.toggle('needs',!a.ready)}
+  for(const st of ['review','approved']){const el=row.querySelector('[data-pl-final="'+st+'"]');if(el){el.disabled=!a.ready||!(permittedStage(st,p)||demoCanEdit(p));el.max=a.ready?String(a.total):'0';const raw=v(t.finalScores?.[st]);if(raw!==null){el.value=String(raw);el.setCustomValidity(raw>a.total+1e-6?'Điểm đã nhập vượt điểm tự tính mới; cần rà soát lại':'');}}}
  }
  for(const g of [1,2]){
-  const tasks=rec.tasks.filter(t=>t.group===g),pts=tasks.map(t=>manualTaskParts(t,taskMax(t,rec,p)).total);
+  const tasks=rec.tasks.filter(t=>t.group===g),pts=tasks.map(t=>autoScoreStaff(t,taskMax(t,rec,p)).total);
   const self=document.querySelector('[data-auto-group="'+g+'"]');if(self)self.textContent=pts.length&&pts.every(x=>x!==null)?fmt(pts.reduce((a,b)=>a+b,0)):'—';
  }
  for(const st of ['self','review','approved']){
@@ -809,14 +613,14 @@ function renderAppendixTable(rows,person){return `<div class="card xlsx-wrap"><d
 function renderAppendix(key){const meta=TEMPLATE_META[key],eligible=allowedPeople().filter(p=>p.room===activeRoom&&matchingAppendix(p,key));let person=eligible.find(p=>p.id===selectedPerson)||eligible[0];if(person)selectedPerson=person.id;
  const controls=eligible.length?`<div class="choose"><div class="field"><label>Chọn viên chức theo đúng mẫu PL${meta.num}</label><select id="appendix-person">${eligible.map(p=>`<option value="${h(p.id)}" ${p.id===person.id?'selected':''}>${h(p.name)} · ${h(p.room)}</option>`).join('')}</select></div><div class="field"><label>Bảng tổng hợp</label><select id="appendix-stage">${STAGES.map(([st,title])=>`<option value="${st}" ${stage===st?'selected':''}>${h(title)}</option>`).join('')}</select></div></div>`:'';
  const head=heading(`${meta.title} · ${meta.num===4?'35–15–20':meta.num===5?'40–10–20':meta.num===6?'55–15':'60–10'} điểm`,`${meta.brief}. Nội dung cột theo Phụ lục ${meta.num} của biểu chấm điểm ngày 19/10/2026.`,`<button class="btn" data-jump="plan">Mở PL2</button><button class="btn" data-jump="pl3">Mở PL3</button>`);
- const info=`<div class="notice"><b>Mẫu áp dụng:</b> ${h(meta.brief)}. Số lượng 30%, tiến độ 30%, chất lượng 40%; mỗi nhiệm vụ được phân điểm tối đa theo số việc trong nhóm. ${meta.manager?'<b>PL4/PL5: Điểm thành phần được nhập tay, máy kiểm tra giới hạn theo số lỗi và ngày chậm; Nhóm 3 (20 điểm) nhập tay.</b>':'<b>PL6/PL7 nhận nhiệm vụ từ PL2, tự phân bổ điểm tối đa và tự cộng điểm người đánh giá nhập.</b>'} Các điểm số lượng (30%), chất lượng (40%), tiến độ (30%) do người có quyền nhập thủ công; máy chỉ tự cộng và kiểm tra trần điểm. Các ô tổng không nhập tay.</div>`;
+ const info=`<div class="notice"><b>Mẫu áp dụng:</b> ${h(meta.brief)}. Số lượng 30%, tiến độ 30%, chất lượng 40%; mỗi nhiệm vụ được phân điểm tối đa theo số việc trong nhóm. ${meta.manager?'<b>PL4/PL5: Nhóm 1–2 tự tính từ kết quả thực tế; Nhóm 3 (20 điểm) nhập thủ công.</b>':'<b>PL6/PL7 nhận nhiệm vụ từ PL2, tự chia điểm và tự tính theo kết quả thực tế.</b>'} Chỉ nhập <b>số lượng hoàn thành, ngày hoàn thành, hai loại lỗi</b> và ghi chú. Máy tự tính điểm <b>số lượng 30%, chất lượng 40%, tiến độ 30%</b> cùng các ô tổng; điểm Nhóm 3 của người quản lý và điểm cấp đánh giá/phê duyệt nhập riêng.</div>`;
  if(!person)return head+info+`<div class="score-strip"><div><label>Nhóm 1</label><strong>${meta.max[0]} điểm</strong></div><div><label>Nhóm 2</label><strong>${meta.max[1]} điểm</strong></div><div><label>Nhóm 3</label><strong>${meta.manager?'20 điểm':'Không áp dụng'}</strong></div><div><label>Nhân sự đủ phân loại</label><strong>0 người</strong></div></div>`+appendixPreview(key);
  const rec=record(person.id,currentPeriod()),w=weights(person,rec),sc=scorePerson(person,currentPeriod(),stage),realloc=(w.n1===0)!==(w.n2===0),total={};for(const st of ['self','review','approved']){let values=rec.tasks.map(t=>appendixStageScore(t,st,taskMax(t,rec,person),person)),group=person.role==='manager'?G3_ITEMS.map(([k])=>v(rec.group3?.[st]?.[k])):[];total[st]=values.length&&[...values,...group].every(x=>x!==null)?values.concat(group).reduce((a,b)=>a+b,0):null;}
  const first=`<div class="score-strip"><div><label>Nhóm 1 (tối đa)</label><strong>${fmt(w.g1)}/${meta.max[0]} điểm</strong></div><div><label>Nhóm 2 (tối đa)</label><strong>${fmt(w.g2)}/${meta.max[1]} điểm</strong></div><div><label>${meta.manager?'Nhóm 3 (tối đa)':'Số nhiệm vụ'}</label><strong>${meta.manager?'20 điểm':rec.tasks.length+' nhiệm vụ'}</strong></div><div><label>Điểm nhiệm vụ / 70 · ${STAGES.find(x=>x[0]===stage)[1]}</label><strong data-auto-summary="task">${total[stage]===null?'Chưa đủ dữ liệu':fmt(total[stage])+' / 70'}</strong></div></div>`;
  const confirm=realloc?`<label class="confirm-label"><input id="confirm-realloc" type="checkbox" ${rec.reallocationConfirmed?'checked':''}> Việc phân bổ lại điểm giữa Nhóm 1 và Nhóm 2 đã được người có thẩm quyền xác nhận</label>`:'';
  const row=appendixGroupRows(person,rec,1,key)+appendixGroupRows(person,rec,2,key)+(meta.manager?group3TableRows(rec):'')+`<tr class="xlsx-grand"><td colspan="5">TỔNG CỘNG</td><td>70</td><td colspan="7"></td><td data-auto-grand="self">${fmt(total.self)}</td><td colspan="3"></td><td data-auto-grand="review">${fmt(total.review)}</td><td data-auto-grand="approved">${fmt(total.approved)}</td><td></td></tr>`;
  return head+controls+flowPanel(person)+info+first+(realloc?`<div class="notice warn">Một nhóm không có nhiệm vụ: phần mềm tạm phân bổ 70 điểm theo Quy chế, nhưng <b>cần xác nhận của người có thẩm quyền</b>. ${confirm}</div>`:'')+
- `<div class="${meta.manager?'notice warn':'auto-intro'}" style="margin-bottom:12px"><b>NHẬP TAY ĐIỂM – TỰ CỘNG TỔNG PL4–PL7:</b> Nhập kết quả, số lỗi, ngày hoàn thành và điểm 3 thành phần từng nhiệm vụ; hệ thống tự cộng điểm nhiệm vụ, tổng nhóm, tổng 70 điểm và tổng PL3 + PL nhiệm vụ. <b>Cả hai loại lỗi cùng trừ trên một quỹ điểm chất lượng 40%</b>. ${data.qualityPolicy==='custom5'?'<b>Đang bật quy tắc tùy chọn: trên 5 lỗi cơ bản = 0 điểm chất lượng.</b>':'<b>Đang dùng mức trừ theo tỷ lệ, không áp dụng ngưỡng 5 lỗi bổ sung.</b>'} Nhóm 3 của người quản lý vẫn chấm theo kết quả thực tế và người có thẩm quyền rà soát.</div>`+
+ `<div class="${meta.manager?'notice warn':'auto-intro'}" style="margin-bottom:12px"><b>NHẬP THỰC TẾ – TỰ ĐỘNG TÍNH ĐIỂM PL4–PL7:</b> Nhập số lượng hoàn thành, ngày thực tế và hai loại lỗi tại từng nhiệm vụ. Máy tự tính 3 thành phần 30%–40%–30%, điểm nhiệm vụ, tổng nhóm, tổng 70 điểm và tổng PL3 + PL nhiệm vụ. Không cần nhập tay các ô điểm tự chấm Nhóm 1–2. <b>Cả hai loại lỗi cùng trừ trên một quỹ điểm chất lượng 40%</b>. ${data.qualityPolicy==='custom5'?'<b>Đang bật quy tắc tùy chọn: trên 5 lỗi cơ bản = 0 điểm chất lượng.</b>':'<b>Đang dùng mức trừ theo tỷ lệ, không áp dụng ngưỡng 5 lỗi bổ sung.</b>'} Nhóm 3 của người quản lý vẫn chấm theo kết quả thực tế và người có thẩm quyền rà soát.</div>`+
  renderAppendixTable(row,person)+`<div class="card card-pad" style="margin-top:12px"><div class="section-row"><h3>Đối chiếu tổng PL3 + PL${meta.num}</h3><span class="pill blue">${h(currentPeriod())}</span></div><div class="score-strip"><div><label>PL3 (30)</label><strong>${sc.n3===22?fmt(sc.pl3):'Chưa đủ tiêu chí'}</strong></div><div><label>PL${meta.num} (70)</label><strong data-auto-summary="appendix">${total[stage]===null?'Chưa đủ nhiệm vụ':fmt(total[stage])}</strong></div><div><label>Tổng (100)</label><strong data-auto-summary="total">${sc.complete?fmt(sc.total):'Chưa đủ dữ liệu'}</strong></div><div><label>Đã nhập PL3</label><strong>${sc.n3}/22 tiêu chí</strong></div></div></div>`;
 }
 
@@ -842,7 +646,7 @@ function renderClassification(inRoom=false){
   return `<tr><td>${i+1}</td><td><div class="name">${h(p.name)}</div><div class="name-sub">${h(p.role==='manager'?'Viên chức quản lý':p.role==='staff'?'Không quản lý':'Chưa xác định chức vụ')}</div></td><td class="sm">${h(p.room)}</td><td class="t-right">${c.b.complete?'<strong>'+fmt(c.b.score)+'/100</strong>':'—'}</td><td><div class="class-grade">${h(c.b.label)}</div><small class="muted">${c.b.stage==='review'?'Điểm đã rà soát':'Điểm tự chấm (chưa rà soát)'}</small></td><td>${roomLabel}</td><td>${hcthLabel}</td><td><span class="status-pill ${h(f.state||'draft')}">${h(STATUS_LABELS[f.state]||STATUS_LABELS.draft)}</span>${finalNote}</td><td><div class="class-buttons">${actions}</div></td></tr>`;
  }).join('');
  return heading(title,'Tự xác định ngưỡng điểm khi đủ dữ liệu; chỉ người được giao quyền mới xác nhận. Kỳ: '+per,`<button class="btn" id="class-export-xlsx">↓ Xuất Excel</button><button class="btn" id="class-print">⎙ In bảng</button>`)+
- `<div class="notice"><b>Quy trình riêng của bảng xếp loại:</b> Điểm PL3 + PL4/5/6/7 → lãnh đạo phòng/cấp phụ trách xác nhận mức điểm → một tài khoản Hành chính – Tổng hợp khác kiểm tra, xác nhận tổng hợp. Kết quả này <b>chỉ là mức tương ứng theo ngưỡng điểm</b>; xếp loại chất lượng năm vẫn do cấp có thẩm quyền quyết định theo Quy chế, tỷ lệ xuất sắc và trường hợp đặc biệt.</div>`+
+ `<div class="notice"><b>Quy trình riêng của bảng xếp loại:</b> Điểm PL3 + PL4/5/6/7 → lãnh đạo phòng/cấp phụ trách xác nhận mức điểm → một tài khoản Admin hoặc Trưởng phòng khác kiểm tra, xác nhận tổng hợp. Kết quả này <b>chỉ là mức tương ứng theo ngưỡng điểm</b>; xếp loại chất lượng năm vẫn do cấp có thẩm quyền quyết định theo Quy chế, tỷ lệ xuất sắc và trường hợp đặc biệt.</div>`+
  `<div class="score-strip"><div><label>Tổng hồ sơ được hiển thị</label><strong>${people.length}</strong></div><div><label>Đã đủ điểm tự chấm</label><strong>${people.filter(p=>classStatus(p,per).b.complete).length}</strong></div><div><label>Lãnh đạo phòng đã xác nhận</label><strong>${people.filter(p=>classStatus(p,per).roomOK).length}</strong></div><div><label>HCTH đã đối chiếu</label><strong>${confirmed}</strong></div></div>`+
  `<div class="card"><div class="table-wrap"><table class="classification-table"><thead><tr><th>STT</th><th>Họ và tên</th><th>Phòng</th><th>Điểm làm căn cứ</th><th>Mức xếp loại theo điểm</th><th>Xác nhận lãnh đạo phòng</th><th>Đối chiếu HCTH</th><th>Trạng thái hồ sơ</th><th>Thao tác</th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Chưa có nhân sự trong phạm vi được xem.</td></tr>'}</tbody></table></div></div>`+
  `<div class="footnote">Trường hợp từ 90 điểm chỉ là ngưỡng có thể xem xét “Hoàn thành xuất sắc”; không tự chốt xếp loại xuất sắc. Hồ sơ người quản lý cần lãnh đạo phụ trách rà soát theo PL4/PL5, không tự xác nhận cho chính mình. Các quyền ở bản HTML này chỉ có tính mô phỏng; muốn áp dụng chính thức cần xác thực và phân quyền phía máy chủ.</div>`;
@@ -850,86 +654,44 @@ function renderClassification(inRoom=false){
 function renderRules(){
  const rows=snapshots().map((s,i)=>`<div class="snapshot-row"><div><b>${h(s.reason||'Bản khôi phục')} · ${h(s.at||'')}</b><small>Lưu trước thao tác cập nhật. Phục hồi sẽ thay thế toàn bộ dữ liệu hiện tại.</small></div><button class="btn tiny" data-restore-snapshot="${i}">Khôi phục</button></div>`).join('');
  return heading('Quy chế, sao lưu & vận hành','Theo dõi quy tắc đánh giá, khôi phục dữ liệu và các điều kiện trước khi dùng hệ thống.',`<button class="btn" id="backup">Sao lưu JSON</button><button class="btn primary" id="load-json">Nhập bản sao JSON</button><input type="file" id="json-file" accept=".json,application/json" style="display:none">`)+
- `<div class="notice warn"><b>Lưu ý về triển khai:</b> Bản V5 là ứng dụng một tệp HTML hoạt động cục bộ, dữ liệu tự lưu trong trình duyệt. Tài khoản, phân quyền và lịch sử phê duyệt là <b>mô phỏng trên máy này</b>, chưa phải đăng nhập an toàn, chữ ký số hoặc kho dữ liệu chung. <b>Không dùng để phê duyệt chính thức cho nhiều người</b> cho đến khi có máy chủ, xác thực, cơ sở dữ liệu và sao lưu tập trung.</div>`+
+ `<div class="notice"><b>Dữ liệu tập trung:</b> Google Drive qua Apps Script. Không lưu hồ sơ hoặc mật khẩu trên trình duyệt. Xuất JSON chỉ để sao lưu dữ liệu nghiệp vụ.</div>`+
  `<div class="mini-help"><div><b>01 · Khởi tạo dữ liệu</b><p>Kiểm tra danh sách nhân sự 3 phòng, xác nhận ai là quản lý hoặc không quản lý và tạo tài khoản cho từng người.</p></div><div><b>02 · Nhập liệu theo tháng</b><p>Nhập PL2, chấm từng tiêu chí PL3, nhập kết quả và điểm thành phần tại PL4–PL7. Phần mềm tự cộng tổng, kiểm tra giới hạn điểm.</p></div><div><b>03 · Duyệt và báo cáo</b><p>Chuyển hồ sơ qua các bước, xác nhận từng cấp, tổng hợp xếp loại và xuất Excel, CSV hoặc in PDF.</p></div></div>`+
  `<div class="rule-grid"><div class="card card-pad"><h3>Thang điểm đánh giá (100 điểm)</h3><p><b>PL3 – 30 điểm:</b> 22 tiêu chí chung, gồm phẩm chất và kỷ luật 10; năng lực/trách nhiệm 10; đổi mới, sáng tạo 10.</p><p><b>PL4–PL7 – 70 điểm:</b> nhiệm vụ chuyên môn và nhiệm vụ khác, cộng 20 điểm quản lý khi có chức vụ quản lý.</p><div class="table-wrap"><table><thead><tr><th>Đối tượng</th><th>Nhóm 1</th><th>Nhóm 2</th><th>Nhóm 3</th></tr></thead><tbody><tr><td>Quản lý HCTH · PL4</td><td>35</td><td>15</td><td>20</td></tr><tr><td>Quản lý dịch vụ · PL5</td><td>40</td><td>10</td><td>20</td></tr><tr><td>Không QL HCTH · PL6</td><td>55</td><td>15</td><td>—</td></tr><tr><td>Không QL dịch vụ · PL7</td><td>60</td><td>10</td><td>—</td></tr></tbody></table></div></div>`+
- `<div class="card card-pad"><h3>Cơ chế tính kết quả nhiệm vụ</h3><p>Điểm tối đa của từng nhiệm vụ = quỹ điểm nhóm chia số nhiệm vụ. Mỗi nhiệm vụ nhập điểm <b>số lượng 30%</b>, <b>chất lượng 40%</b>, <b>tiến độ 30%</b>; <b>máy tự cộng tổng</b>.</p><p>Chất lượng trừ <b>10% quỹ chất lượng/lỗi cơ bản</b> và <b>25%/lỗi nội dung, số liệu</b>. Mỗi ngày chậm trừ 20% điểm tiến độ. Chậm từ 10 ngày: ba thành phần bằng 0.</p><p>Hoàn thành một phần không có công thức tự quy đổi trong mẫu nguồn: hệ thống đánh dấu cần người có thẩm quyền xử lý, không tự cho điểm.</p><div class="divider"></div><div class="field"><label>Quy tắc bổ sung vượt 5 lỗi cơ bản (chỉ quản trị viên thay đổi)</label><select id="quality-policy" ${account().role==='admin'?'':'disabled'}><option value="standard" ${data.qualityPolicy!=='custom5'?'selected':''}>Không áp dụng ngưỡng 5 lỗi bổ sung (chỉ trừ theo tỷ lệ)</option><option value="custom5" ${data.qualityPolicy==='custom5'?'selected':''}>Áp dụng ngưỡng nội bộ: từ 6 lỗi cơ bản = 0 điểm chất lượng</option></select><span class="field-tip">Ngưỡng trên 5 lỗi là cơ chế thử thêm của bản cũ, không thấy trong quy chế gốc được mô tả trong file. Chỉ bật khi đã được phê duyệt bằng văn bản.</span></div></div>`+
- `<div class="card card-pad"><h3>Ngưỡng điểm & quy trình duyệt</h3><p><b>≥90:</b> ngưỡng xem xét xuất sắc; <b>70–dưới 90:</b> hoàn thành tốt; <b>50–dưới 70:</b> hoàn thành; <b>dưới 50:</b> không hoàn thành.</p><p>Cá nhân tự chấm → người được phân quyền rà soát → lãnh đạo phê duyệt → đối chiếu tổng hợp. Mức theo ngưỡng điểm không tự thay thế quyết định xếp loại hằng năm.</p><p>Quy trình có nhật ký thao tác; chỉ bảo đảm tính tham khảo trong file cục bộ, không có chữ ký điện tử.</p></div>`+
- `<div class="card card-pad"><h3>Quản lý dữ liệu & khôi phục</h3><p class="role-note">Hãy xuất JSON trước khi thay file HTML, đổi máy hoặc xóa dữ liệu trình duyệt. File Excel / CSV là báo cáo, <b>không thay thế bản sao JSON</b>. Tránh sử dụng trên máy công cộng.</p><div class="actions"><button class="btn primary" id="backup2">Tải bản sao JSON</button><button class="btn danger" id="clear">Tạo lại dữ liệu mặc định</button></div><div class="divider"></div><h3 style="margin:0 0 6px">Các phiên bản khôi phục gần đây</h3>${rows||'<p class="muted sm">Chưa có bản khôi phục trên trình duyệt này. Hệ thống tự lưu tối đa 5 phiên bản trước khi thay đổi, và giữ bản trước thao tác quan trọng.</p>'}</div></div>`;
+ `<div class="card card-pad"><h3>Cơ chế tính kết quả nhiệm vụ</h3><p>Điểm tối đa của từng nhiệm vụ = quỹ điểm nhóm chia số nhiệm vụ. Mỗi nhiệm vụ nhập <b>kết quả thực tế, ngày hoàn thành, số lỗi</b>; máy tự tính <b>số lượng 30%</b>, <b>chất lượng 40%</b>, <b>tiến độ 30%</b> và tự cộng tổng.</p><p>Chất lượng trừ <b>10% quỹ chất lượng/lỗi cơ bản</b> và <b>25%/lỗi nội dung, số liệu</b>. Mỗi ngày chậm trừ 20% điểm tiến độ. Chậm từ 10 ngày: ba thành phần bằng 0.</p><p>Hoàn thành một phần không có công thức tự quy đổi trong mẫu nguồn: hệ thống đánh dấu cần người có thẩm quyền xử lý, không tự cho điểm.</p><div class="divider"></div><div class="field"><label>Quy tắc bổ sung vượt 5 lỗi cơ bản (Admin hoặc Trưởng phòng thay đổi)</label><select id="quality-policy" ${privileged()?'':'disabled'}><option value="standard" ${data.qualityPolicy!=='custom5'?'selected':''}>Không áp dụng ngưỡng 5 lỗi bổ sung (chỉ trừ theo tỷ lệ)</option><option value="custom5" ${data.qualityPolicy==='custom5'?'selected':''}>Áp dụng ngưỡng nội bộ: từ 6 lỗi cơ bản = 0 điểm chất lượng</option></select><span class="field-tip">Ngưỡng trên 5 lỗi là cơ chế thử thêm của bản cũ, không thấy trong quy chế gốc được mô tả trong file. Chỉ bật khi đã được phê duyệt bằng văn bản.</span></div></div>`+
+ `<div class="card card-pad"><h3>Ngưỡng điểm & quy trình duyệt</h3><p><b>≥90:</b> ngưỡng xem xét xuất sắc; <b>70–dưới 90:</b> hoàn thành tốt; <b>50–dưới 70:</b> hoàn thành; <b>dưới 50:</b> không hoàn thành.</p><p>Cá nhân tự chấm → người được phân quyền rà soát → lãnh đạo phê duyệt → đối chiếu tổng hợp. Mức theo ngưỡng điểm không tự thay thế quyết định xếp loại hằng năm.</p><p>Quy trình có nhật ký thao tác; không thay thế chữ ký điện tử.</p></div>`+
+ `<div class="card card-pad"><h3>Quản lý dữ liệu</h3><p>Xuất JSON để sao lưu nghiệp vụ. Không chứa mật khẩu hay phiên đăng nhập. Phục hồi từ bản sao cần Admin hoặc Trưởng phòng kiểm tra trước.</p></div></div>`;
 }
-function restoreSnapshot(index){
- if(account().role!=='admin'){toast('Chỉ quản trị viên được phục hồi');return}
- const item=snapshots()[index];if(!item)return;
- if(!confirm('KHÔI PHỤC DỮ LIỆU LÚC '+item.at+'? Mọi thay đổi sau thời điểm này sẽ bị thay thế. Hệ thống giữ bản trước khi phục hồi.'))return;
- try{const parsed=JSON.parse(item.json);if(!Array.isArray(parsed.persons)||typeof parsed.records!=='object'||!parsed.records)throw Error('Bản sao không hợp lệ');
-  saveSnapshot('Trước khi khôi phục phiên bản cũ',true);data=parsed;if(!Array.isArray(data.accounts))data.accounts=startingAccounts('real');if(!['standard','custom5'].includes(data.qualityPolicy))data.qualityPolicy='custom5';activeAccountId='adm-local';selectedPerson='';save();render();toast('Đã khôi phục dữ liệu thời điểm '+item.at);
- }catch(err){toast('Không thể khôi phục: '+err.message)}
-}
-function bulkCreateAccounts(){
- if(account().role!=='admin'){toast('Chỉ quản trị viên được cấp tài khoản');return}
- let added=0;
- for(const p of data.persons){
-  if((data.accounts||[]).some(a=>a.personId===p.id))continue;
-  const manager=p.role==='manager';
-  data.accounts.push({id:id(),name:p.name,role:manager?'manager':'staff',room:p.room,personId:p.id,active:true,rights:{review:false,approve:false,classifyRoom:false,classifyHcth:false}});added++;
- }
- save();render();toast(added?'Đã tạo '+added+' tài khoản mô phỏng; cần cấp quyền rà soát, phê duyệt theo chức trách.':'Tất cả nhân sự đã có tài khoản gắn hồ sơ');
-}
-
 function refreshPreserve(){const x=document.querySelector('.xlsx-scroller')?.scrollLeft||0,y=window.scrollY;render();const el=document.querySelector('.xlsx-scroller');if(el)el.scrollLeft=x;window.scrollTo(0,y)}
 function bindPage(){
  $('quick-backup')?.addEventListener('click',exportBackup);
  $('quick-help')?.addEventListener('click',()=>setPage('rules'));
- $('bulk-accounts')?.addEventListener('click',bulkCreateAccounts);
- $('quality-policy')?.addEventListener('change',e=>{
-  if(account().role!=='admin')return;
-  if(!confirm('Thay đổi quy tắc trừ lỗi sẽ tính lại tất cả điểm nhiệm vụ đã nhập trong các kỳ đánh giá. Chỉ thực hiện khi cơ quan đã xác nhận cơ chế áp dụng. Tiếp tục?')){e.target.value=data.qualityPolicy||'standard';return}
-  saveSnapshot('Trước khi thay đổi quy tắc tính lỗi',true);data.qualityPolicy=e.target.value;save();render();toast('Đã cập nhật cơ chế tính điểm');
- });
- document.querySelectorAll('[data-restore-snapshot]').forEach(el=>el.addEventListener('click',()=>restoreSnapshot(Number(el.dataset.restoreSnapshot))));
- if(appMode==='demo'){
-  $('demo-lab-person')?.addEventListener('change',e=>{demoLabPerson=e.target.value;demoLabTask='';render()});
-  $('demo-lab-task')?.addEventListener('change',e=>{demoLabTask=e.target.value;render()});
-  $('demo-lab-criterion')?.addEventListener('change',e=>{demoLabCriterion=e.target.value;render()});
-  document.querySelectorAll('[data-demo-field]').forEach(el=>el.addEventListener('input',()=>{
-    const p=data.persons.find(x=>x.id===demoLabPerson),r=record(p.id,currentPeriod()),t=r.tasks.find(x=>x.id===demoLabTask),k=el.dataset.demoField;
-    if(!t||!demoCanEdit(p))return;
-    if(['basicErrors','majorErrors'].includes(k)&&el.value!==''&&(!Number.isInteger(Number(el.value))||Number(el.value)<0)){el.setCustomValidity('Số lỗi phải là số nguyên không âm');el.reportValidity();return}
-    if(k==='actualQty'&&el.value!==''&&Number(el.value)<0){el.setCustomValidity('Không nhập số lượng âm');el.reportValidity();return}
-    el.setCustomValidity('');t[k]=el.value;save();updateDemoLabStats();
-  }));
-  $('demo-lab-pl3-score')?.addEventListener('input',e=>{
-   const p=data.persons.find(x=>x.id===demoLabPerson),c=CRITERIA.flatMap(s=>s.items).find(x=>x.id===demoLabCriterion);
-   if(!p||!c||!demoCanEdit(p))return;const str=e.target.value,num=v(str);
-   if(num!==null&&(num<0||num>c.max)){e.target.setCustomValidity('Điểm phải nằm trong khoảng 0–'+c.max);e.target.reportValidity();return}
-   e.target.setCustomValidity('');const r=record(p.id,currentPeriod());r.pl3[c.id]??={};if(str==='')delete r.pl3[c.id].self;else r.pl3[c.id].self=num;save();updateDemoLabStats();
-  });
-  $('demo-lab-go-score')?.addEventListener('click',()=>{selectedPerson=demoLabPerson;activeRoom=getPerson()?.room||ROOMS[0];stage='self';setPage(appendixFor(getPerson())||'plan')});
-  $('demo-lab-go-pl3')?.addEventListener('click',()=>{selectedPerson=demoLabPerson;activeRoom=getPerson()?.room||ROOMS[0];stage='self';setPage('pl3')});
-  $('demo-lab-go-plan')?.addEventListener('click',()=>{selectedPerson=demoLabPerson;activeRoom=getPerson()?.room||ROOMS[0];stage='self';setPage('plan')});
- }
-
+ $('quality-policy')?.addEventListener('change',e=>{if(privileged()){data.qualityPolicy=e.target.value;save();render();}});
+ $('sync-now')?.addEventListener('click',()=>syncNow(true));
  document.querySelectorAll('[data-class-action]').forEach(el=>el.onclick=()=>classificationAction(el.dataset.classPerson,el.dataset.classAction));
  $('class-export-xlsx')?.addEventListener('click',exportXLSX);$('class-print')?.addEventListener('click',printCurrent);
  document.querySelectorAll('[data-flow-action]').forEach(el=>el.onclick=()=>flowAction(el.dataset.flowPerson,el.dataset.flowAction));
  document.querySelectorAll('[data-flow-open]').forEach(el=>el.onclick=()=>{const p=data.persons.find(p=>p.id===el.dataset.flowOpen);if(!canSee(p))return;selectedPerson=p.id;activeRoom=p.room;setPage(appendixFor(p)||'plan');});
  document.querySelectorAll('[data-edit-account]').forEach(el=>el.onclick=()=>{if(account().role!=='admin')return;editingAccountId=el.dataset.editAccount;render();});
- document.querySelectorAll('[data-delete-account]').forEach(el=>el.onclick=()=>{if(account().role!=='admin')return;const item=data.accounts.find(x=>x.id===el.dataset.deleteAccount);if(!item)return;if(item.id===account().id){toast('Không thể xóa tài khoản đang dùng');return}if(item.role==='admin'&&!data.accounts.some(x=>x.id!==item.id&&x.role==='admin'&&x.active!==false)){toast('Không thể xóa quản trị viên cuối cùng');return}if(!confirm('Xóa tài khoản '+item.name+'?'))return;data.accounts=data.accounts.filter(x=>x.id!==item.id);save();render();});
  $('account-save')?.addEventListener('click',saveAccount);$('account-cancel')?.addEventListener('click',()=>{editingAccountId='';render()});
- $('reset-examples')?.addEventListener('click',()=>{
-  if(!confirm('Khôi phục sáu hồ sơ minh họa ban đầu? Các chỉnh sửa riêng trong chế độ mẫu sẽ bị xóa; dữ liệu thật không ảnh hưởng.'))return;
-  data=defaultDemoData();data.accounts=startingAccounts('demo');activeAccountId='adm-local';save();selectedPerson='';stage='self';page='dashboard';$('period').value='2026-10';render();toast('Đã khôi phục sáu ví dụ minh họa');
- });
  document.querySelectorAll('[data-open-room]').forEach(e=>e.onclick=()=>selectRoom(ROOMS[Number(e.dataset.openRoom)]));
  document.querySelectorAll('[data-dept-tab]').forEach(e=>e.onclick=()=>setPage(e.dataset.deptTab));
  document.querySelectorAll('[data-person-open]').forEach(e=>e.onclick=()=>{selectedPerson=e.dataset.personOpen;activeRoom=getPerson()?.room||activeRoom;setPage(e.dataset.target)});
- document.querySelectorAll('[data-person-role]').forEach(e=>e.onclick=()=>{if(account().role!=='admin')return;personEditing=e.dataset.personRole;setPage('people');personEditing=e.dataset.personRole;render();$('person-role')?.focus()});
- document.querySelectorAll('[data-pl3-all]').forEach(el=>{el.addEventListener('input',updatePL3LiveTotals);el.onchange=()=>{const p=getPerson();if(!p)return;const rec=record(p.id,currentPeriod()),c=CRITERIA.flatMap(g=>g.items).find(c=>c.id===el.dataset.pl3All);if(!c)return;const val=validated(el,c.max);if(val===undefined)return;rec.pl3[c.id]??={};if(val===null)delete rec.pl3[c.id][el.dataset.stageCol];else rec.pl3[c.id][el.dataset.stageCol]=val;save();refreshPreserve()};});
+ document.querySelectorAll('[data-person-role]').forEach(e=>e.onclick=()=>{if(!privileged())return;personEditing=e.dataset.personRole;setPage('people');personEditing=e.dataset.personRole;render();$('person-role')?.focus()});
+ document.querySelectorAll('[data-pl3-all]').forEach(el=>{el.addEventListener('input',()=>{
+  updatePL3LiveTotals();
+  const p=getPerson(),c=CRITERIA.flatMap(g=>g.items).find(x=>x.id===el.dataset.pl3All);
+  if(!p||!c||!(permittedStage(el.dataset.stageCol,p)||demoCanEdit(p)))return;
+  const raw=el.value.trim(),n=raw===''?null:Number(raw);
+  if(n!==null&&(!Number.isFinite(n)||n<0||n>c.max+1e-6))return;
+  const rec=record(p.id,currentPeriod());rec.pl3[c.id]??={};
+  if(n===null)delete rec.pl3[c.id][el.dataset.stageCol];else rec.pl3[c.id][el.dataset.stageCol]=autoRound(n);
+  save();
+ });el.onchange=()=>{const p=getPerson();if(!p)return;const rec=record(p.id,currentPeriod()),c=CRITERIA.flatMap(g=>g.items).find(c=>c.id===el.dataset.pl3All);if(!c)return;const val=validated(el,c.max);if(val===undefined)return;rec.pl3[c.id]??={};if(val===null)delete rec.pl3[c.id][el.dataset.stageCol];else rec.pl3[c.id][el.dataset.stageCol]=val;save();refreshPreserve()};});
  document.querySelectorAll('[data-pl3-note]').forEach(el=>el.onchange=()=>{const p=getPerson();if(!p)return;const rec=record(p.id,currentPeriod());rec.pl3Notes??={};rec.pl3Notes[el.dataset.pl3Note]=el.value;save();refreshPreserve()});
 
  $('appendix-person')?.addEventListener('change',e=>{selectedPerson=e.target.value;render()});
  $('appendix-stage')?.addEventListener('change',e=>{stage=e.target.value;render()});
- $('plan-notes')?.addEventListener('change',e=>{const p=getPerson();if(!p)return;record(p.id,currentPeriod()).notes=e.target.value;save();toast('Đã lưu ghi chú PL2')});
+ $('plan-notes')?.addEventListener('change',e=>{const p=getPerson();if(!p)return;record(p.id,currentPeriod()).notes=e.target.value;save();toast('Đang lưu ghi chú PL2…')});
  $('confirm-realloc')?.addEventListener('change',e=>{const p=getPerson();if(!p)return;record(p.id,currentPeriod()).reallocationConfirmed=e.target.checked;save();refreshPreserve()});
  document.querySelectorAll('[data-pl-info]').forEach(el=>{
   if(['actualQty','actualDate','basicErrors','majorErrors'].includes(el.dataset.plInfo))el.oninput=()=>{
@@ -940,28 +702,7 @@ function bindPage(){
   };
  });
  document.querySelectorAll('[data-pl-info]').forEach(el=>el.onchange=()=>{const t=record(selectedPerson,currentPeriod()).tasks.find(x=>x.id===el.dataset.task);if(!t)return;const k=el.dataset.plInfo,val=el.value;if(['actualQty','basicErrors','majorErrors'].includes(k)&&val!==''&&(!Number.isFinite(Number(val))||Number(val)<0||(['basicErrors','majorErrors'].includes(k)&&!Number.isInteger(Number(val))))){toast('Giá trị nhập không hợp lệ');return;}t[k]=val;save();if(['actualQty','actualDate','basicErrors','majorErrors'].includes(k))updateAutoScoreOnScreen();else refreshPreserve()});
- document.querySelectorAll('[data-pl-self]').forEach(el=>{
-  const commit=()=>{const p=getPerson();if(!p||!(permittedStage('self',p)||demoCanEdit(p)))return;
-   const rec=record(p.id,currentPeriod()),t=rec.tasks.find(x=>x.id===el.dataset.task);if(!t)return;
-   const max=taskMax(t,rec,p),cap=taskPartCeiling(t,max,el.dataset.plSelf);
-   if(el.value.trim()!==''&&(!Number.isFinite(Number(el.value))||Number(el.value)<0||Number(el.value)>cap+1e-6)){el.setCustomValidity('Điểm từ 0 đến '+fmt(cap));return;}
-   el.setCustomValidity('');
-   // Người dùng sửa điểm V5.0 cũ: chuyển cả ba giá trị hiện có sang chế độ nhập tay,
-   // tránh xóa âm thầm các giá trị đã có khi sửa một ô.
-   const previous=manualTaskParts(t,max);
-   t.scores??={};t.scores.self??={};
-   if(t.entryMode!=='manual'&&previous.source==='legacy'&&previous.ready&&TASK_PARTS.every(([k])=>v(t.scores?.self?.[k])===null)){
-    for(const [k] of TASK_PARTS)t.scores.self[k]=previous[k];
-   }
-   t.entryMode='manual';
-   if(el.value==='')delete t.scores.self[el.dataset.plSelf];else t.scores.self[el.dataset.plSelf]=autoRound(Number(el.value));
-   save();if(['pl4','pl5','pl6','pl7'].includes(page))updateAutoScoreOnScreen();
-   else {const label=document.querySelector('[data-card-task-total="'+t.id+'"]');if(label)label.textContent=fmt(manualTaskParts(t,max).total);}
-  };
-  el.addEventListener('input',commit);
-  el.addEventListener('change',()=>{commit();if(!el.validationMessage)refreshPreserve();else {toast(el.validationMessage);el.reportValidity();}});
- });
- document.querySelectorAll('[data-pl-final],[data-card-final]').forEach(el=>el.onchange=()=>{const t=record(selectedPerson,currentPeriod()).tasks.find(x=>x.id===el.dataset.task),p=getPerson();if(!t||!p)return;const rawMax=taskMax(t,record(p.id,currentPeriod()),p),auto=manualTaskParts(t,rawMax);if(!auto.ready){toast('Chưa đủ thông tin tự chấm để rà soát');return}const n=validated(el,auto.total);if(n===undefined)return;const st=el.dataset.plFinal||el.dataset.cardFinal;t.finalScores??={};if(n===null)delete t.finalScores[st];else t.finalScores[st]=n;save();refreshPreserve()});
+ document.querySelectorAll('[data-pl-final],[data-card-final]').forEach(el=>el.onchange=()=>{const t=record(selectedPerson,currentPeriod()).tasks.find(x=>x.id===el.dataset.task),p=getPerson();if(!t||!p)return;const rawMax=taskMax(t,record(p.id,currentPeriod()),p),auto=autoScoreStaff(t,rawMax);if(!auto.ready){toast('Chưa đủ thông tin tự chấm để rà soát');return}const n=validated(el,auto.total);if(n===undefined)return;const st=el.dataset.plFinal||el.dataset.cardFinal;t.finalScores??={};if(n===null)delete t.finalScores[st];else t.finalScores[st]=n;save();refreshPreserve()});
  document.querySelectorAll('[data-pl-g3]').forEach(el=>el.onchange=()=>{const rec=record(selectedPerson,currentPeriod()),cap={outcome:10,execute:6,unity:4}[el.dataset.plG3],n=validated(el,cap);if(n===undefined)return;rec.group3??={};rec.group3[el.dataset.stageRow]??={};if(n===null)delete rec.group3[el.dataset.stageRow][el.dataset.plG3];else rec.group3[el.dataset.stageRow][el.dataset.plG3]=n;save();refreshPreserve()});
  document.querySelectorAll('[data-pl-suggest]').forEach(el=>el.onclick=()=>suggestTask(el.dataset.plSuggest,'self'));
 document.querySelectorAll('[data-jump]').forEach(e=>e.onclick=()=>setPage(e.dataset.jump));document.querySelectorAll('[data-stage]').forEach(e=>e.onclick=()=>{stage=e.dataset.stage;render()});
@@ -969,32 +710,29 @@ document.querySelectorAll('[data-jump]').forEach(e=>e.onclick=()=>setPage(e.data
  $('selected-person')?.addEventListener('change',e=>{selectedPerson=e.target.value;render()});$('selected-stage')?.addEventListener('change',e=>{stage=e.target.value;render()});
  $('bulk-add')?.addEventListener('click',importBulkRoster);$('new-person')?.addEventListener('click',()=>{personEditing='add';render()});$('person-save')?.addEventListener('click',savePerson);$('person-cancel')?.addEventListener('click',()=>{personEditing='';render()});
  $('people-search')?.addEventListener('input',e=>{searchTerm=e.target.value;const pos=e.target.selectionStart;render();$('people-search')?.focus();$('people-search')?.setSelectionRange(pos,pos)});
- document.querySelectorAll('[data-edit-person]').forEach(e=>e.onclick=()=>{personEditing=e.dataset.editPerson;render()});document.querySelectorAll('[data-del-person]').forEach(e=>e.onclick=()=>{let p=data.persons.find(x=>x.id===e.dataset.delPerson);if(!p)return;if(Object.keys(data.records).some(k=>k.startsWith(p.id+'|')&&data.records[k]?.workflow?.state==='approved')){toast('Nhân sự có hồ sơ đã chốt: chỉ lãnh đạo được mở khóa trước khi sửa');return}if(!confirm(`Xóa ${p.name} và toàn bộ dữ liệu kỳ đánh giá của người này?`))return;saveSnapshot('Trước khi xóa nhân sự '+p.name,true);data.persons=data.persons.filter(x=>x.id!==p.id);Object.keys(data.records).forEach(k=>{if(k.startsWith(p.id+'|'))delete data.records[k]});if(selectedPerson===p.id)selectedPerson=data.persons[0]?.id||'';for(const a of data.accounts||[])if(a.personId===p.id){a.personId='';a.active=false}save();render();toast('Đã xóa nhân sự; tài khoản liên kết được vô hiệu hóa')});
+ document.querySelectorAll('[data-edit-person]').forEach(e=>e.onclick=()=>{personEditing=e.dataset.editPerson;render()});document.querySelectorAll('[data-del-person]').forEach(e=>e.onclick=()=>{let p=data.persons.find(x=>x.id===e.dataset.delPerson);if(!p)return;if(Object.keys(data.records).some(k=>k.startsWith(p.id+'|')&&data.records[k]?.workflow?.state==='approved')){toast('Nhân sự có hồ sơ đã chốt: chỉ lãnh đạo được mở khóa trước khi sửa');return}if(!confirm(`Xóa ${p.name} và toàn bộ dữ liệu kỳ đánh giá của người này?`))return;saveSnapshot('Trước khi xóa nhân sự '+p.name,true);data.persons=data.persons.filter(x=>x.id!==p.id);Object.keys(data.records).forEach(k=>{if(k.startsWith(p.id+'|'))delete data.records[k]});if(selectedPerson===p.id)selectedPerson=data.persons[0]?.id||'';save();render();toast('Đã xóa nhân sự; tài khoản liên kết được vô hiệu hóa')});
  $('task-save')?.addEventListener('click',saveTask);$('task-cancel')?.addEventListener('click',()=>{taskEditing='';render()});document.querySelectorAll('[data-edit-task]').forEach(e=>e.onclick=()=>{taskEditing=e.dataset.editTask;render();const t=record(selectedPerson,currentPeriod()).tasks.find(t=>t.id===taskEditing);if(!t)return;$('task-group').value=t.group;$('task-name').value=t.name;$('task-qty').value=t.qty;$('task-due').value=t.due;$('task-product').value=t.product;$('task-name').focus()});
  document.querySelectorAll('[data-del-task]').forEach(e=>e.onclick=()=>{const rec=record(selectedPerson,currentPeriod()),t=rec.tasks.find(x=>x.id===e.dataset.delTask);if(!t||!confirm(`Xóa nhiệm vụ “${t.name}” cùng điểm đã chấm ở tháng này?`))return;saveSnapshot('Trước khi xóa nhiệm vụ '+t.name,true);rec.tasks=rec.tasks.filter(x=>x.id!==t.id);save();render();toast('Đã xóa nhiệm vụ')});
  document.querySelectorAll('[data-criterion]').forEach(e=>e.onchange=()=>{const per=currentPeriod(),rec=record(selectedPerson,per),c=CRITERIA.flatMap(s=>s.items).find(c=>c.id===e.dataset.criterion),n=validated(e,c.max);if(n===undefined)return;rec.pl3[c.id]??={};rec.pl3[c.id][stage]=n;save();render()});
- document.querySelectorAll('[data-tscore]').forEach(e=>e.onchange=()=>{const rec=record(selectedPerson,currentPeriod()),t=rec.tasks.find(x=>x.id===e.dataset.task),person=getPerson();if(!t)return;const max=taskMax(t,rec,person),cap=max*({q:.3,quality:.4,time:.3}[e.dataset.tscore]);const n=validated(e,cap);if(n===undefined)return;t.scores??={};t.scores[stage]??={};t.scores[stage][e.dataset.tscore]=n;save();render()});
  document.querySelectorAll('[data-g3]').forEach(e=>e.onchange=()=>{const rec=record(selectedPerson,currentPeriod()),max={outcome:10,execute:6,unity:4}[e.dataset.g3],n=validated(e,max);if(n===undefined)return;rec.group3??={};rec.group3[stage]??={};rec.group3[stage][e.dataset.g3]=n;save();render()});
  document.querySelectorAll('[data-more]').forEach(e=>e.onclick=()=>{openTask=openTask===e.dataset.more?'':e.dataset.more;render()});
  document.querySelectorAll('[data-detail]').forEach(e=>e.onchange=()=>{const t=record(selectedPerson,currentPeriod()).tasks.find(x=>x.id===e.dataset.task);if(!t)return;let k=e.dataset.detail,newval=e.value;if(['actualQty','basicErrors','majorErrors'].includes(k)&&newval!==''&&(!Number.isFinite(Number(newval))||Number(newval)<0||(['basicErrors','majorErrors'].includes(k)&&!Number.isInteger(Number(newval))))){toast('Giá trị không hợp lệ');return}t[k]=newval;save();render()});
  document.querySelectorAll('[data-suggest]').forEach(e=>e.onclick=()=>suggestTask(e.dataset.suggest));
- $('export-csv')?.addEventListener('click',exportCSV);$('do-print')?.addEventListener('click',printCurrent);$('backup')?.addEventListener('click',exportBackup);$('backup2')?.addEventListener('click',exportBackup);$('load-json')?.addEventListener('click',()=>{if(account().role==='admin')$('json-file').click();else toast('Chỉ Admin được phục hồi dữ liệu')});$('json-file')?.addEventListener('change',importBackup);$('clear')?.addEventListener('click',()=>{if(account().role!=='admin'){toast('Chỉ Admin được làm mới dữ liệu');return}if(Object.values(data.records).some(r=>r?.workflow?.state==='approved')){toast('Có hồ sơ đã được phê duyệt: không thể xóa tất cả dữ liệu trong giao diện này');return}if(!confirm(appMode==='demo'?'Khôi phục lại sáu ví dụ minh họa ban đầu?':'XÓA TẤT CẢ dữ liệu đã nhập trên trình duyệt này? Hãy sao lưu JSON trước khi xóa.'))return;saveSnapshot('Trước khi khôi phục dữ liệu mặc định',true);data=defaultData();data.accounts=startingAccounts(appMode);activeAccountId='adm-local';save();selectedPerson='';render();toast(appMode==='demo'?'Đã khôi phục dữ liệu minh họa':'Đã tạo lại dữ liệu mặc định trên máy này')});
+ $('export-csv')?.addEventListener('click',exportCSV);$('do-print')?.addEventListener('click',printCurrent);$('backup')?.addEventListener('click',exportBackup);$('backup2')?.addEventListener('click',exportBackup);$('load-json')?.addEventListener('click',()=>{if(privileged())$('json-file').click();else toast('Không có quyền phục hồi dữ liệu')});$('json-file')?.addEventListener('change',importBackup);
 }
 function validated(el,max){if(el.value==='')return null;let n=Number(el.value);if(!Number.isFinite(n)||n<0||n>max+1e-6){toast(`Điểm phải nằm trong khoảng 0 đến ${fmt(max)}`);el.focus();return undefined}return Math.round(n*10000)/10000}
-function importBulkRoster(){if(account().role!=='admin')return;let added=0,duplicates=0;for(let i=0;i<ROOMS.length;i++){const src=$('bulk-room-'+i)?.value||'';for(const raw of src.split(/\r?\n/)){const name=raw.trim();if(!name)continue;if(data.persons.some(p=>p.room===ROOMS[i]&&p.name.trim().toLocaleLowerCase('vi')===name.toLocaleLowerCase('vi'))){duplicates++;continue}data.persons.push({id:id(),name,room:ROOMS[i],role:'unknown'});added++}}if(!added){toast(duplicates?'Tất cả họ tên đã có trong danh sách':'Hãy dán danh sách thành viên theo từng phòng');return}save();render();toast('Đã thêm '+added+' người; bỏ qua '+duplicates+' dòng trùng. Chức vụ quản lý vẫn để chưa xác định.')}
-function savePerson(){if(account().role!=='admin'){toast('Chỉ Admin được sửa danh sách nhân sự');return;}const name=$('person-name').value.trim(),room=$('person-room').value,role=$('person-role').value;if(personEditing!=='add'&&Object.keys(data.records).some(k=>k.startsWith(personEditing+'|')&&data.records[k]?.workflow?.state==='approved')){toast('Hồ sơ đã chốt: Không được đổi thông tin nhân sự trước khi lãnh đạo mở khóa');return;}if(!name){toast('Vui lòng nhập họ tên');return}if(data.persons.some(x=>x.id!==personEditing&&x.name.trim().toLocaleLowerCase('vi')===name.toLocaleLowerCase('vi')&&x.room===room)){toast('Họ tên này đã có trong phòng');return}if(personEditing!=='add'){const p=data.persons.find(x=>x.id===personEditing);if(p){p.name=name;p.room=room;p.role=role}}else{const p={id:id(),name,room,role};data.persons.push(p);selectedPerson=p.id}personEditing='';save();render();toast('Đã lưu nhân sự')}
-function saveTask(){const person=getPerson();if(!person||!canPlan(person)){toast('Không có quyền sửa PL2');return;}const rec=record(person.id,currentPeriod()),name=$('task-name').value.trim(),group=Number($('task-group').value),qty=$('task-qty').value,due=$('task-due').value,product=$('task-product').value.trim();if(!name){toast('Vui lòng nhập tên nhiệm vụ');return}if(!(Number(qty)>0)){toast('Số lượng được giao phải lớn hơn 0');return}if(!due){toast('Cần chọn thời hạn hoàn thành nhiệm vụ');return}if(due.slice(0,7)!==currentPeriod()){toast('Thời hạn nhiệm vụ phải thuộc kỳ '+currentPeriod());return}if(taskEditing){const t=rec.tasks.find(x=>x.id===taskEditing);if(t){Object.assign(t,{name,group,qty,due,product})}}else{rec.tasks.push({id:id(),name,group,qty,due,product,scores:{self:{}},entryMode:'manual',actualQty:'',actualDate:'',basicErrors:'',majorErrors:'',reason:''})}taskEditing='';save();render();toast('Đã lưu nhiệm vụ')}
-function suggestTask(tid,scoreStage=stage){const person=getPerson();if(['staff','manager'].includes(person?.role)){toast('PL4–PL7: nhập điểm thành phần thủ công, bảng sẽ tự cộng tổng; không cần tính điểm gợi ý.');return;}if(!permittedStage('self',person)&&!demoCanEdit(person)){toast('Chỉ cá nhân được sửa điểm tự chấm ở giai đoạn này');return;}const rec=record(person.id,currentPeriod()),t=rec.tasks.find(x=>x.id===tid);if(!t)return;const max=taskMax(t,rec,person),qty=v(t.qty),actual=v(t.actualQty),basic=v(t.basicErrors),major=v(t.majorErrors),late=daysLate(t.due,t.actualDate);if(qty===null||qty<=0||actual===null||basic===null||major===null||late===null){openTask=tid;render();toast('Hãy nhập đủ số lượng giao, số lượng hoàn thành, ngày hoàn thành và 2 loại lỗi (nhập 0 nếu không có)');return}if(actual<qty&&actual>0){openTask=tid;render();toast('Khối lượng hoàn thành một phần: cần người có thẩm quyền xác định điểm số lượng; không tự quy đổi ngoài Quy chế');return}
+function importBulkRoster(){if(!privileged())return;let added=0,duplicates=0;for(let i=0;i<ROOMS.length;i++){const src=$('bulk-room-'+i)?.value||'';for(const raw of src.split(/\r?\n/)){const name=raw.trim();if(!name)continue;if(data.persons.some(p=>p.room===ROOMS[i]&&p.name.trim().toLocaleLowerCase('vi')===name.toLocaleLowerCase('vi'))){duplicates++;continue}data.persons.push({id:id(),name,room:ROOMS[i],role:'unknown'});added++}}if(!added){toast(duplicates?'Tất cả họ tên đã có trong danh sách':'Hãy dán danh sách thành viên theo từng phòng');return}save();render();toast('Đã thêm '+added+' người; bỏ qua '+duplicates+' dòng trùng. Chức vụ quản lý vẫn để chưa xác định.')}
+function savePerson(){if(!privileged()){toast('Chỉ Admin hoặc Trưởng phòng được sửa danh sách nhân sự');return;}const name=$('person-name').value.trim(),room=$('person-room').value,role=$('person-role').value;if(personEditing!=='add'&&Object.keys(data.records).some(k=>k.startsWith(personEditing+'|')&&data.records[k]?.workflow?.state==='approved')){toast('Hồ sơ đã chốt: Không được đổi thông tin nhân sự trước khi lãnh đạo mở khóa');return;}if(!name){toast('Vui lòng nhập họ tên');return}if(data.persons.some(x=>x.id!==personEditing&&x.name.trim().toLocaleLowerCase('vi')===name.toLocaleLowerCase('vi')&&x.room===room)){toast('Họ tên này đã có trong phòng');return}if(personEditing!=='add'){const p=data.persons.find(x=>x.id===personEditing);if(p){p.name=name;p.room=room;p.role=role}}else{const p={id:id(),name,room,role};data.persons.push(p);selectedPerson=p.id}personEditing='';save();render();toast('Đang lưu nhân sự…')}
+function saveTask(){const person=getPerson();if(!person||!canPlan(person)){toast('Không có quyền sửa PL2');return;}const rec=record(person.id,currentPeriod()),name=$('task-name').value.trim(),group=Number($('task-group').value),qty=$('task-qty').value,due=$('task-due').value,product=$('task-product').value.trim();if(!name){toast('Vui lòng nhập tên nhiệm vụ');return}if(!(Number(qty)>0)){toast('Số lượng được giao phải lớn hơn 0');return}if(!due){toast('Cần chọn thời hạn hoàn thành nhiệm vụ');return}if(due.slice(0,7)!==currentPeriod()){toast('Thời hạn nhiệm vụ phải thuộc kỳ '+currentPeriod());return}if(taskEditing){const t=rec.tasks.find(x=>x.id===taskEditing);if(t){Object.assign(t,{name,group,qty,due,product})}}else{rec.tasks.push({id:id(),name,group,qty,due,product,scores:{self:{}},actualQty:'',actualDate:'',basicErrors:'',majorErrors:'',reason:''})}taskEditing='';save();render();toast('Đang lưu nhiệm vụ…')}
+function suggestTask(tid,scoreStage=stage){const person=getPerson();if(['staff','manager'].includes(person?.role)){toast('PL4–PL7 tự tính ngay khi nhập kết quả, ngày hoàn thành và số lỗi; không cần nhập điểm tự chấm.');return;}if(!permittedStage('self',person)&&!demoCanEdit(person)){toast('Chỉ cá nhân được sửa điểm tự chấm ở giai đoạn này');return;}const rec=record(person.id,currentPeriod()),t=rec.tasks.find(x=>x.id===tid);if(!t)return;const max=taskMax(t,rec,person),qty=v(t.qty),actual=v(t.actualQty),basic=v(t.basicErrors),major=v(t.majorErrors),late=daysLate(t.due,t.actualDate);if(qty===null||qty<=0||actual===null||basic===null||major===null||late===null){openTask=tid;render();toast('Hãy nhập đủ số lượng giao, số lượng hoàn thành, ngày hoàn thành và 2 loại lỗi (nhập 0 nếu không có)');return}if(actual<qty&&actual>0){openTask=tid;render();toast('Khối lượng hoàn thành một phần: cần người có thẩm quyền xác định điểm số lượng; không tự quy đổi ngoài Quy chế');return}
  let q=actual>=qty?max*.3:0,quality=actual>0?qualityFromErrors(max,basic,major).score:0,time=actual>0?max*.3*Math.max(0,1-.2*late):0;if(late>=10){q=0;quality=0;time=0}const r=n=>Math.round(n*10000)/10000;t.scores??={};t.scores[scoreStage]={q:r(q),quality:r(quality),time:r(time)};save();render();toast('Đã tính điểm gợi ý theo dữ liệu; vui lòng kiểm tra và xác nhận kết quả')}
 function csvRow(fields){return fields.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')}
 function download(name,content,mime){const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function exportCSV(){const per=currentPeriod(),lines=[csvRow(['Kỳ','Họ tên','Phòng','Đối tượng','Giai đoạn','PL3/30','Điểm NV/70','Tổng/100','Đủ dữ liệu','Ngưỡng điểm','Trạng thái duyệt','Xác nhận phòng','Xác nhận HCTH','Mức xếp loại tương ứng'])];for(const p of allowedPeople()){const s=scorePerson(p,per,stage),r=rank(s.total,s.complete);lines.push(csvRow([per,p.name,p.room,p.role==='manager'?'Quản lý':p.role==='staff'?'Không quản lý':'Chưa xác định',STAGES.find(x=>x[0]===stage)[1],fmt(s.pl3),fmt(s.pl6),s.complete?fmt(s.total):'',s.complete?'Có':'Không',r.label,STATUS_LABELS[flowState(p)],classStatus(p,per).roomOK?'Đã xác nhận':'Chưa',classStatus(p,per).hcthOK?'Đã đối chiếu':'Chưa',classStatus(p,per).b.label]))}download('bao-cao-danh-gia-'+per+'-'+stage+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');toast('Đã xuất báo cáo CSV')}
-function exportBackup(){if(account().role!=='admin'){toast('Chỉ Admin được sao lưu toàn bộ dữ liệu nhân sự');return;}download('sao-luu-'+(appMode==='demo'?'MINH_HOA_':'')+'danh-gia-'+currentPeriod()+'.json',JSON.stringify({...data,backupMode:appMode,backupPeriod:currentPeriod()},null,2),'application/json;charset=utf-8');toast('Đã xuất bản sao dữ liệu')}
-async function importBackup(e){if(account().role!=='admin'){toast('Chỉ Admin được nhập dữ liệu sao lưu');return;}const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed.persons)||!parsed.records||typeof parsed.records!=='object')throw Error('Định dạng không hợp lệ');if(parsed.isDemo&&appMode==='real'){toast('Không thể nhập dữ liệu ví dụ vào hồ sơ thật. Hãy chuyển sang chế độ minh họa.');return}if(parsed.backupMode==='real'&&appMode==='demo'){toast('Không thể nhập hồ sơ thật vào chế độ minh họa. Hãy chuyển sang chế độ dữ liệu thật.');return}if(!confirm('NHẬP BẢN SAO SẼ THAY THẾ dữ liệu hiện tại. Hệ thống sẽ giữ một bản khôi phục trước khi nhập. Tiếp tục?'))return;saveSnapshot('Trước khi nhập tệp JSON',true);data=parsed;if(!['standard','custom5'].includes(data.qualityPolicy))data.qualityPolicy='custom5';if(!Array.isArray(data.accounts))data.accounts=startingAccounts(appMode);if(!data.accounts.some(a=>a.role==='admin'))data.accounts.unshift(startingAccounts(appMode)[0]);activeAccountId='adm-local';selectedPerson=allowedPeople()[0]?.id||'';save();render();toast('Đã nhập dữ liệu sao lưu')}catch(err){toast('Không đọc được tệp dữ liệu JSON: '+err.message)}finally{e.target.value=''}}
-function loadDemo(){if(data.persons.length&&!confirm('Thêm dữ liệu minh họa vào dữ liệu hiện tại? (Sẽ có 3 nhân sự giả định.)'))return;const per=currentPeriod(),groups=[['Nguyễn Văn A',ROOMS[0],'staff'],['Trần Thị B',ROOMS[1],'staff'],['Lê Văn C',ROOMS[2],'manager']];for(let j=0;j<groups.length;j++){const [name,room,role]=groups[j],p={id:id(),name:name+' (Minh họa)',room,role};data.persons.push(p);const rec=record(p.id,per);for(const sec of CRITERIA)for(const c of sec.items){rec.pl3[c.id]={self:sec.id==='III'&&c.max===4?0:Math.max(0,Math.round(c.max*(j===2?.85:.8)*4)/4)}}rec.tasks=[{id:id(),group:1,name:'Nhiệm vụ chuyên môn minh họa',product:'Báo cáo tổng hợp',qty:'1',due:per+'-20',actualQty:'1',actualDate:per+'-20',basicErrors:'0',majorErrors:'0',scores:{self:{}},reason:''},{id:id(),group:2,name:'Nhiệm vụ phối hợp minh họa',product:'Văn bản phối hợp',qty:'1',due:per+'-22',actualQty:'1',actualDate:per+'-22',basicErrors:'0',majorErrors:'0',scores:{self:{}},reason:''}];for(const t of rec.tasks){const max=taskMax(t,rec,p);t.scores.self={q:max*.3,quality:max*.4,time:max*.3}}if(role==='manager')rec.group3={self:{outcome:8,execute:5,unity:3}};}
- selectedPerson=data.persons[0]?.id||'';stage='self';save();render();toast('Đã thêm 3 hồ sơ dữ liệu GIẢ ĐỊNH để xem thử')}
+function exportCSV(){if(!privileged())return;const per=currentPeriod(),lines=[csvRow(['Kỳ','Họ tên','Phòng','Đối tượng','Giai đoạn','PL3/30','Điểm NV/70','Tổng/100','Đủ dữ liệu','Ngưỡng điểm','Trạng thái duyệt','Xác nhận phòng','Xác nhận HCTH','Mức xếp loại tương ứng'])];for(const p of allowedPeople()){const s=scorePerson(p,per,stage),r=rank(s.total,s.complete);lines.push(csvRow([per,p.name,p.room,p.role==='manager'?'Quản lý':p.role==='staff'?'Không quản lý':'Chưa xác định',STAGES.find(x=>x[0]===stage)[1],fmt(s.pl3),fmt(s.pl6),s.complete?fmt(s.total):'',s.complete?'Có':'Không',r.label,STATUS_LABELS[flowState(p)],classStatus(p,per).roomOK?'Đã xác nhận':'Chưa',classStatus(p,per).hcthOK?'Đã đối chiếu':'Chưa',classStatus(p,per).b.label]))}download('bao-cao-danh-gia-'+per+'-'+stage+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');toast('Đã xuất báo cáo CSV')}
+function exportBackup(){if(!privileged())return;download('sao-luu-danh-gia-'+currentPeriod()+'.json',JSON.stringify({persons:data.persons,records:data.records,qualityPolicy:data.qualityPolicy},null,2),'application/json;charset=utf-8');}
+async function importBackup(e){if(!privileged())return;try{const file=e.target.files[0];if(!file)return;const p=JSON.parse(await file.text());if(!Array.isArray(p.persons)||!p.records||Array.isArray(p.records))throw Error('Bản sao không hợp lệ');if(!confirm('Thay thế dữ liệu nghiệp vụ bằng bản sao? Tài khoản không bị thay thế.'))return;data.persons=p.persons;data.records=p.records;data.qualityPolicy=p.qualityPolicy||'standard';await flushSave();render();}catch(err){toast(err.message)}finally{e.target.value=''}}
 
-// Xuất Excel .xlsx thật bằng Office Open XML, lưu thành tệp offline (không thư viện ngoài).
+
 const FILE_STAGE_NAMES={self:'Tự chấm',review:'Lãnh đạo phòng',approved:'Lãnh đạo Trung tâm'};
 function infoRow(label,value){return [String(label),value===null||value===undefined?'':value]}
 function excelVal(n){return n===null||n===undefined?'':n}
@@ -1023,7 +761,7 @@ function personSheets(person,per){const rec=record(person.id,per,false),tasks=re
  const appendix=appendixFor(person);const scoreTitle=appendix?'PHỤ LỤC '+appendix.slice(2)+' — KẾT QUẢ THỰC HIỆN NHIỆM VỤ':'CHƯA XÁC ĐỊNH PHỤ LỤC';
  const detailed=[[scoreTitle],['Họ và tên',person.name],['Phòng',person.room],['Kỳ',per],[],['Nhóm','STT','Nội dung công việc','Sản phẩm / Kết quả thực hiện','SL đăng ký','Hạn đăng ký','SL thực hiện','Ngày hoàn thành','Chậm (ngày)','Lỗi cơ bản','Lỗi nội dung','Điểm tối đa','Số lượng (tự chấm)','Chất lượng (tự chấm)','Tiến độ (tự chấm)','Tổng tự chấm','Điểm lãnh đạo phòng','Điểm lãnh đạo Trung tâm','Lý do / Giải trình']];
  for(const group of [1,2]){detailed.push(['NHÓM '+group]);const selected=tasks.filter(t=>t.group===group);for(const [i,t] of selected.entries()){
-  const max=person.role==='unknown'?null:taskMax(t,rec,person);const sc=manualTaskParts(t,max);
+  const max=person.role==='unknown'?null:taskMax(t,rec,person);const sc=autoScoreStaff(t,max);
   detailed.push([group,i+1,t.name,t.product,t.qty,t.due,t.actualQty||'',t.actualDate||'',excelVal(daysLate(t.due,t.actualDate)),t.basicErrors||'',t.majorErrors||'',excelVal(max===null?null:round2(max)),excelVal(v(sc.q)),excelVal(v(sc.quality)),excelVal(v(sc.time)),excelVal(appendixStageScore(t,'self',max||0,person)),excelVal(appendixStageScore(t,'review',max||0,person)),excelVal(appendixStageScore(t,'approved',max||0,person)),t.reason||'']);
  }if(!selected.length)detailed.push([group,'Chưa đăng ký nhiệm vụ'])}
  if(person.role==='manager'){detailed.push(['NHÓM 3 — QUẢN LÝ']);for(const [k,name,max] of G3_ITEMS)detailed.push([3,'',name,'','','','','','','','',max,'','','',excelVal(v(rec.group3?.self?.[k])),excelVal(v(rec.group3?.review?.[k])),excelVal(v(rec.group3?.approved?.[k]))]);}
@@ -1088,7 +826,7 @@ function xlsxBlob(sheets){const types=['<?xml version="1.0" encoding="UTF-8" sta
  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
  return makeZip([['[Content_Types].xml',types],['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],['xl/workbook.xml',workbook],['xl/_rels/workbook.xml.rels',rels],['xl/styles.xml',styles],...sheets.map((sh,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(sh.rows)])]);
 }
-function exportXLSX(){try{save();const per=currentPeriod(),p=getPerson();const chosen=isDeptPage()&&page!=='room'&&page!=='grade'&&p&&(page==='plan'||page==='pl3'||page==='score'||appendixFor(p)===page);const sheets=chosen?personSheets(p,per):reportSheets(per,!['room','grade'].includes(page));const extra=appMode==='demo'?'MINH_HOA_':'';const fname=chosen?'phieu_'+extra+cleanName(p.name)+'_'+per+'.xlsx':'tong_hop_'+extra+(['room','grade'].includes(page)?'phong_'+(ROOMS.indexOf(activeRoom)+1)+'_':'')+per+'.xlsx';
+function exportXLSX(){if(!privileged())return;try{save();const per=currentPeriod(),p=getPerson();const chosen=isDeptPage()&&page!=='room'&&page!=='grade'&&p&&(page==='plan'||page==='pl3'||page==='score'||appendixFor(p)===page);const sheets=chosen?personSheets(p,per):reportSheets(per,!['room','grade'].includes(page));const extra=appMode==='demo'?'MINH_HOA_':'';const fname=chosen?'phieu_'+extra+cleanName(p.name)+'_'+per+'.xlsx':'tong_hop_'+extra+(['room','grade'].includes(page)?'phong_'+(ROOMS.indexOf(activeRoom)+1)+'_':'')+per+'.xlsx';
  const blob=xlsxBlob(sheets),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Đã xuất Excel '+sheets.length+' sheet: '+fname)}catch(err){toast('Lỗi tạo file Excel: '+err.message);throw err;}}
 function printableTable(headers,rows){return `<table><thead><tr>${headers.map(x=>`<th>${h(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${h(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function printPersonBody(person,per){const rec=record(person.id,per,false),sc=scorePerson(person,per,stage),pl=appendixFor(person);
@@ -1116,7 +854,7 @@ function printReportBody(per){const persons=['room','grade'].includes(page)?clas
  const rows=persons.map((p,i)=>{const q=scorePerson(p,per,stage);return [i+1,p.name,p.room,p.role==='manager'?'Quản lý':p.role==='staff'?'Không quản lý':'Chưa phân loại',appendixFor(p)?.toUpperCase()||'—',q.n3===22?fmt(q.pl3):'—',q.nT===q.nTasks&&q.nTasks?fmt(q.pl6):'—',q.complete?fmt(q.total):'—',rank(q.total,q.complete).label,classStatus(p,per).roomOK?'Đã xác nhận':'Chưa',classStatus(p,per).hcthOK?'Đã đối chiếu':'Chưa',classStatus(p,per).b.label]});
  return {title:`BÁO CÁO TỔNG HỢP THÁNG ${per.slice(5)}/${per.slice(0,4)}`,meta:`<b>Phạm vi:</b> ${h(['room','grade'].includes(page)?activeRoom:'Toàn Trung tâm')} &nbsp; <b>Giai đoạn:</b> ${h(FILE_STAGE_NAMES[stage])}`,body:printableTable(head,rows)};
 }
-function printCurrent(){save();const per=currentPeriod(),person=getPerson();const eligible=isDeptPage()&&page!=='room'&&page!=='grade'&&person&&(page==='plan'||page==='pl3'||page==='score'||appendixFor(person)===page);const content=eligible?printPersonBody(person,per):printReportBody(per);
+function printCurrent(){if(!privileged())return;save();const per=currentPeriod(),person=getPerson();const eligible=isDeptPage()&&page!=='room'&&page!=='grade'&&person&&(page==='plan'||page==='pl3'||page==='score'||appendixFor(person)===page);const content=eligible?printPersonBody(person,per):printReportBody(per);
  const root=$('print-root');root.innerHTML=`<div class="print-doc"><header><div class="official"><span>SỞ TÀI CHÍNH HÀ TĨNH<br><b>TRUNG TÂM DỊCH VỤ TÀI CHÍNH CÔNG</b></span><span><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br>Độc lập – Tự do – Hạnh phúc</span></div><h1>${h(content.title)}</h1><p>${content.meta}</p></header>${appMode==='demo'?'<div class="print-demo">DỮ LIỆU MINH HỌA – KHÔNG DÙNG ĐỂ XẾP LOẠI CHÍNH THỨC</div>':''}${content.body}<div class="print-note">Tổng điểm, mức điểm và phiếu in chỉ hỗ trợ tổng hợp; kết quả chính thức do cấp có thẩm quyền xác nhận.</div><div class="print-signatures"><span><strong>NGƯỜI TỰ ĐÁNH GIÁ</strong>(Ký và ghi rõ họ tên)</span><span><strong>NGƯỜI CÓ THẨM QUYỀN ĐÁNH GIÁ</strong>(Ký và ghi rõ họ tên)</span></div></div>`;
  root.removeAttribute('aria-hidden');window.print();setTimeout(()=>root.setAttribute('aria-hidden','true'),1000);
 }
@@ -1133,17 +871,43 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const t=e.target.closest?.('[data-edit-task],[data-del-task],[data-pl-suggest],[data-suggest],[data-pl-suggest],[data-edit-person],[data-del-person],#new-person,#bulk-add,#person-save,#task-save');if(!t)return;
  let valid=true;
- if(t.hasAttribute('data-edit-person')||t.hasAttribute('data-del-person')||t.id==='new-person'||t.id==='bulk-add'||t.id==='person-save')valid=account().role==='admin';
+ if(t.hasAttribute('data-edit-person')||t.hasAttribute('data-del-person')||t.id==='new-person'||t.id==='bulk-add'||t.id==='person-save')valid=privileged();
  else if(t.hasAttribute('data-pl-suggest')||t.hasAttribute('data-suggest'))valid=permittedStage('self',getPerson())||demoCanEdit(getPerson());
  else valid=canPlan(getPerson());
  if(!valid){e.stopImmediatePropagation();e.preventDefault();toast('Tài khoản không có quyền sửa mục này')}
 },true);
 
 $('nav').addEventListener('click',e=>{const r=e.target.closest('[data-room-nav]');if(r){selectRoom(ROOMS[Number(r.dataset.roomNav)]);return;}const b=e.target.closest('[data-page]');if(b)setPage(b.dataset.page)});
-$('save-file').addEventListener('click',()=>{save();exportBackup()});
+$('save-file').addEventListener('click',()=>{flushSave().then(exportBackup).catch(e=>toast(e.message))});
 $('save-xlsx').addEventListener('click',exportXLSX);
 $('print-form').addEventListener('click',printCurrent);
-$('account-picker').addEventListener('change',e=>{activeAccountId=e.target.value;stage=account().role==='manager'?'review':account().role==='leadership'?'approved':'self';selectedPerson=allowedPeople()[0]?.id||'';activeRoom=getPerson()?.room||ROOMS[0];page='dashboard';render();toast('Đã chuyển vai trò mô phỏng: '+roleTitle(account()))});
-$('data-mode').value=appMode;$('data-mode').addEventListener('change',e=>switchMode(e.target.value));$('period').value=appMode==='demo'?'2026-10':todayMonth();$('period').addEventListener('change',()=>render());$('today').addEventListener('click',()=>{$('period').value=appMode==='demo'?'2026-10':todayMonth();render()});
-render();
+$('period').value=todayMonth();$('period').addEventListener('change',()=>render());$('today').addEventListener('click',()=>{$('period').value=todayMonth();render()});
+
+// Authenticated, in-memory client. No localStorage or browser database.
+let baseline=null, syncLabel='Chưa đồng bộ', saveTimer=null, saving=null, polling=false, syncFailed=false;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+const same=(a,b)=>canonical(a??null)===canonical(b??null);
+const emptyRecord={pl3:{},tasks:[],group3:{},notes:''};
+function business(d){return {persons:d.persons,records:Object.fromEntries(Object.entries(d.records).filter(([k,r])=>!same(r,emptyRecord))),qualityPolicy:d.qualityPolicy};}
+function delta(a,b){const changes=[];for(const k of new Set([...Object.keys(a.records),...Object.keys(b.records)])){const old=a.records[k]??null,value=b.records[k]??null;if(!same(old,value))changes.push({key:k,old,value});}return {changes,persons:same(a.persons,b.persons)?null:{old:a.persons,value:b.persons},policy:a.qualityPolicy===b.qualityPolicy?null:{old:a.qualityPolicy,value:b.qualityPolicy}};}
+function dirty(p){return !!(p.changes.length||p.persons||p.policy);}
+function applyDelta(d,p){for(const c of p.changes){if(c.value===null)delete d.records[c.key];else d.records[c.key]=c.value;}if(p.persons)d.persons=p.persons.value;if(p.policy)d.qualityPolicy=p.policy.value;}
+async function api(action,payload={}){let response;try{response=await fetch('/api/gateway',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...payload})});}catch(_){throw Error('Không kết nối được máy chủ. Dữ liệu chưa lưu vẫn ở bộ nhớ của trang.');}let r;try{r=await response.json();}catch(_){throw Error('API chưa được cấu hình hoặc không phản hồi hợp lệ.');}if(!r.ok){if(r.code==='AUTH'&&signedUser){closeSession();}const e=Error(r.error||'Không thể thực hiện yêu cầu');e.code=r.code;throw e;}return r;}
+function status(s){syncLabel=s;updateSaveIndicator();}
+function accept(r){signedUser=r.user;data=r.data;baseline=clone(business(data));syncFailed=false;status('Đã đồng bộ · '+new Date().toLocaleTimeString('vi-VN'));}
+function scheduleSave(){if(!signedUser||!baseline)return;clearTimeout(saveTimer);status('Đang chờ lưu lên Google Drive…');saveTimer=setTimeout(()=>flushSave().catch(e=>toast(e.message)),500);}
+async function flushSave(){clearTimeout(saveTimer);if(saving){await saving;return flushSave();}if(!signedUser||!baseline)return;const sent=clone(business(data)),patch=delta(baseline,sent);if(!dirty(patch))return;status('Đang lưu lên Google Drive…');const sessionId=signedUser.id; saving=(async()=>{try{const r=await api('save',{patch});if(!signedUser||signedUser.id!==sessionId)return;const later=delta(sent,business(data));accept(r);applyDelta(data,later);if(dirty(later))scheduleSave();else if(!document.activeElement?.matches('#content input,#content textarea,#content select'))refreshPreserve();}catch(e){syncFailed=true;status('CHƯA LƯU · '+e.message);throw e;}finally{saving=null;}})();await saving;}
+async function syncNow(manual=false){if(!signedUser||polling||saving||!baseline||!$('login-screen').hidden)return; if(!manual&&(page==='access'||syncFailed||dirty(delta(baseline,business(data)))||document.activeElement?.matches('#content input,#content textarea,#content select')))return;polling=true;try{if(dirty(delta(baseline,business(data)))){if(!manual)return;await flushSave();}const before=clone(business(data));const r=await api('state');if(!signedUser)return;if(r.user.mustChange){showPassword(true);return;}if(dirty(delta(before,business(data)))||saving)return;const changed=!same(business(r.data),before)||!same(r.data.accounts,data.accounts)||!same(r.user,signedUser);accept(r);if(changed)refreshPreserve();}catch(e){status('Chưa đồng bộ · '+e.message);if(manual){toast(e.message);if(e.code==='CONFLICT'&&confirm('Có thay đổi từ thiết bị khác. Tải bản mới từ máy chủ và bỏ các thay đổi chưa lưu của bạn?')){try{accept(await api('state'));render();}catch(err){toast(err.message);}}}}finally{polling=false;}}
+function showPassword(required){document.querySelector('.app').hidden=true;$('login-screen').hidden=false;$('login-form').hidden=true;$('password-form').hidden=false;$('password-info').textContent=required?'Mật khẩu khởi tạo cần được đổi trước khi sử dụng hệ thống.':'Đặt mật khẩu mới tối thiểu 10 ký tự.';$('password-error').textContent='';$('password-form').reset();}
+function openSession(r){accept(r);if(r.user.mustChange){showPassword(true);return;}$('login-screen').hidden=true;$('password-form').hidden=true;document.querySelector('.app').hidden=false;activeRoom=privileged()?ROOMS[0]:account().room;selectedPerson=privileged()?'':account().personId;page=privileged()?'dashboard':'plan';stage='self';render();}
+function closeSession(){clearTimeout(saveTimer);signedUser=null;baseline=null;syncFailed=false;data={persons:[],records:{},accounts:[],qualityPolicy:'standard'};$('content').innerHTML='';$('print-root').innerHTML='';$('account-label').textContent='';document.querySelector('.app').hidden=true;$('login-screen').hidden=false;$('login-form').hidden=false;$('password-form').hidden=true;$('login-form').reset();}
+$('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{openSession(await api('login',{login:$('login-name').value,password:$('login-pass').value}));$('login-form').reset();}catch(err){$('login-error').textContent=err.message;}finally{$('login-button').disabled=false;}};
+$('password-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{openSession(await api('password',{oldPassword:$('old-password').value,newPassword:$('new-password').value}));$('password-form').reset();}catch(err){$('password-error').textContent=err.message;}finally{btn.disabled=false;}};
+async function logout(){try{await flushSave();await api('logout');closeSession();}catch(e){toast(e.message);if(confirm('Đăng xuất sẽ bỏ dữ liệu chưa lưu. Tiếp tục?')){try{await api('logout');closeSession();}catch(err){toast(err.message);}}}}
+$('logout').onclick=logout;$('password-cancel').onclick=logout;$('change-password').onclick=async()=>{try{await flushSave();showPassword(false);}catch(e){toast(e.message);}};
+window.addEventListener('beforeunload',e=>{if(signedUser&&baseline&&(saving||dirty(delta(baseline,business(data))))){e.preventDefault();e.returnValue='';}});
+setInterval(()=>{if(document.visibilityState==='visible')syncNow();},8000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+api('state').then(openSession).catch(e=>{if(e.code!=='AUTH')$('login-error').textContent=e.message;});
+
 </script></body></html>
