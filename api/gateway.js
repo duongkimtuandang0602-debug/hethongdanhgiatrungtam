@@ -12,8 +12,15 @@ export default async function handler(req,res){
     if(!body||!['login','state','save','userSave','password','logout'].includes(body.action))return send(400,{ok:false,error:'Thao tác không hợp lệ'});
     const token=String(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('tt_session='))?.slice(11)||'';
     if(body.action!=='login'&&!token)return send(401,{ok:false,code:'AUTH',error:'Vui lòng đăng nhập'});
+    // Refuse business mutations until the deployed Apps Script supports workflow 6.1.
+    if(['save','userSave','password'].includes(body.action)){
+      const vr=await fetch(url,{method:'GET',redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(12000)});
+      const ver=vr.ok?await vr.json():null;
+      if(ver?.workflowVersion!==61)return send(503,{ok:false,code:'CONFIG',error:'Cần cập nhật Google Apps Script V6.1 trước khi lưu hồ sơ hoặc đổi tài khoản.'});
+    }
     const response=await fetch(url,{method:'POST',redirect:'follow',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,secret,token}),signal:AbortSignal.timeout(45000)});
     if(!response.ok)throw Error('Upstream');const result=await response.json();
+    if(result.ok&&body.action!=='logout'&&result.user?.workflowVersion!==61)return send(503,{ok:false,code:'CONFIG',error:'Backend chưa được cập nhật V6.1. Quản trị viên cần triển khai lại Apps Script trên URL hiện tại.'});
     const secure=process.env.NODE_ENV==='production'?'; Secure':'';
     if(result.ok&&result.token){res.setHeader('Set-Cookie',`tt_session=${result.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${secure}`);delete result.token;}
     if(body.action==='logout'&&result.ok||result.code==='AUTH'&&body.action!=='login')res.setHeader('Set-Cookie',`tt_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${secure}`);

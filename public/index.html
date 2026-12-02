@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hệ thống đánh giá & xếp loại | Trung tâm Dịch vụ tài chính công Hà Tĩnh · V6.0</title>
+<title>Hệ thống đánh giá & xếp loại | Trung tâm Dịch vụ tài chính công Hà Tĩnh · V6.1</title>
 <style>
 .demo-lab{border:1px solid #b8d9f2;border-radius:14px;background:linear-gradient(160deg,#ffffff,#f0f8ff);padding:18px 21px;margin:0 0 21px;box-shadow:0 5px 18px rgba(23,92,149,.06)}
 .demo-lab h3{font-size:17px;margin:0 0 3px;color:#205b8c}.demo-lab .lab-sub{font-size:12px;color:#647f98;margin:0 0 15px}
@@ -292,7 +292,7 @@ function scorePerson(person,per,st){const rec=record(person.id,per,false),tasks=
 function daysLate(due,done){if(!due||!done)return null;const a=Date.parse(due+'T00:00:00Z'),b=Date.parse(done+'T00:00:00Z');return Number.isFinite(a)&&Number.isFinite(b)?Math.max(0,Math.round((b-a)/86400000)):null}
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._toastTimeout);window._toastTimeout=setTimeout(()=>el.classList.remove('show'),3500)}
 
-const STATUS_LABELS={draft:'Đang soạn / nhập điểm',submitted:'Đã gửi, chờ người đánh giá',reviewed:'Trưởng phòng đã xác nhận',approved:'Lãnh đạo đã phê duyệt',returned:'Trả lại để chỉnh sửa'};
+const STATUS_LABELS={draft:'Đang soạn / nhập điểm',submitted:'Đã gửi, chờ xét duyệt',reviewed:'Trưởng phòng đã chuyển Admin',approved:'Admin đã phê duyệt',returned:'Trả lại để chỉnh sửa'};
 const STATUS_ORDER=['draft','submitted','reviewed','approved'];
 function account(){return signedUser||{id:'',role:'none',name:'',room:'',rights:{}};}
 const privileged=()=>['admin','manager'].includes(account().role);
@@ -302,58 +302,50 @@ function canSee(p){return !!p&&allowedPeople().some(x=>x.id===p.id)}
 // quyền này KHÔNG mở quyền xem/sửa PL2–PL7 của phòng khác.
 function isHcthReviewer(){return privileged();}
 function classificationPeople(){return allowedPeople();}
-function canClassifyRoom(p,per=currentPeriod()){return privileged()&&!!p&&['reviewed','approved'].includes(flow(p,per).state);}
-function canClassifyHcth(p,per=currentPeriod()){return privileged()&&!!p&&classifyRecord(p,per).room?.by!==account().id&&['reviewed','approved'].includes(flow(p,per).state);}
+function canClassifyRoom(){return false;}
+function canClassifyHcth(){return false;}
 function classifyRecord(p,per=currentPeriod()){return record(p.id,per,false).classification||{history:[]}}
 function classBasis(p,per=currentPeriod()){
- const f=flow(p,per),st=['reviewed','approved'].includes(f.state)?'review':'self',s=scorePerson(p,per,st);
- return {stage:st,score:s.complete?Math.round(s.total*10000)/10000:null,label:s.complete?gradeLabel(s.total):'Chưa đủ dữ liệu',complete:s.complete};
+ const f=flow(p,per),st=f.state==='approved'?'approved':f.state==='reviewed'?'review':'self',s=scorePerson(p,per,st);
+ return {stage:st,score:s.complete?Math.round(s.total*10000)/10000:null,label:s.complete?(st==='approved'&&f.finalGrade?f.finalGrade:st==='review'&&s.total>=90?'Ngưỡng xem xét hoàn thành xuất sắc nhiệm vụ':gradeLabel(s.total)):'Chưa đủ dữ liệu',complete:s.complete};
 }
 function gradeLabel(score){if(score>=90)return 'Hoàn thành xuất sắc nhiệm vụ';if(score>=70)return 'Hoàn thành tốt nhiệm vụ';if(score>=50)return 'Hoàn thành nhiệm vụ';return 'Không hoàn thành nhiệm vụ'}
 function classMatches(entry,b){return !!(entry&&b.complete&&Math.abs(entry.score-b.score)<.00001&&entry.label===b.label)}
 function classStatus(p,per=currentPeriod()){
- const c=classifyRecord(p,per),b=classBasis(p,per),roomOK=classMatches(c.room,b),hcthOK=roomOK&&classMatches(c.hcth,b);
- return {b,roomOK,hcthOK,room:c.room,hcth:c.hcth,history:c.history||[]};
+ const c=classifyRecord(p,per),b=classBasis(p,per),f=flow(p,per),rv=scorePerson(p,per,'review'),roomOK=p.role==='staff'&&['reviewed','approved'].includes(f.state)&&!!c.room&&rv.complete&&Math.abs(c.room.score-rv.total)<.00001,hcthOK=f.state==='approved'&&classMatches(c.final||c.hcth,b);
+ return {b,roomOK,hcthOK,room:c.room,hcth:c.final||c.hcth,history:c.history||[]};
 }
-function classificationAction(pid,kind){
- const p=data.persons.find(x=>x.id===pid),per=currentPeriod();if(!p||!classificationPeople().some(x=>x.id===pid)){toast('Không có quyền xem bảng xếp loại');return}
- const state=classStatus(p,per),r=record(pid,per),a=account();
- if(kind==='room'){
-  if(!canClassifyRoom(p,per)){toast('Chỉ lãnh đạo phòng/cấp phụ trách được gán quyền xác nhận hồ sơ đã rà soát');return}
-  if(!state.b.complete||state.b.stage!=='review'){toast('Chưa có kết quả đã rà soát đủ dữ liệu');return}
-  if(!confirm('XÁC NHẬN MỨC ĐIỂM ĐỀ XUẤT của '+p.name+': '+fmt(state.b.score)+'/100 – '+state.b.label+'? Đây không phải quyết định xếp loại năm.'))return;
-  r.classification??={history:[]};r.classification.room={score:state.b.score,label:state.b.label,by:a.id,name:a.name,at:new Date().toLocaleString('vi-VN')};delete r.classification.hcth;
- }else if(kind==='hcth'){
-  if(!canClassifyHcth(p,per)){toast('Chỉ tài khoản được Admin giao quyền tổng hợp HCTH mới được xác nhận');return}
-  if(!state.roomOK){toast('Cần lãnh đạo phòng/cấp phụ trách xác nhận điểm trước');return}
-  if(!confirm('HCTH XÁC NHẬN ĐỐI CHIẾU '+p.name+': '+fmt(state.b.score)+'/100 – '+state.b.label+'? Đây không phải quyết định xếp loại năm.'))return;
-  r.classification??={history:[]};r.classification.hcth={score:state.b.score,label:state.b.label,by:a.id,name:a.name,at:new Date().toLocaleString('vi-VN')};
- }else return;
- r.classification.history??=[];r.classification.history.push({at:new Date().toLocaleString('vi-VN'),by:a.id,name:a.name,action:kind,score:state.b.score,label:state.b.label});
- save();render();toast(kind==='room'?'Đã xác nhận mức điểm tại phòng':'HCTH đã xác nhận đối chiếu kết quả');
-}
-
+function classificationAction(pid,kind){toast('Mức xếp loại được xác nhận trong quy trình xét duyệt của hồ sơ.');}
 function flow(p,per=currentPeriod()){const rec=record(p.id,per,false);return rec.workflow||{state:'draft',history:[]}}
 function flowState(p){return flow(p).state||'draft'}
-function permittedStage(st,p){if(!canSee(p))return false;const state=flowState(p),own=p.id===account().personId;
- if(st==='self')return (privileged()||own)&&['draft','returned'].includes(state);
- if(st==='review')return privileged()&&state==='submitted';
- if(st==='approved')return privileged()&&state==='reviewed'&&flow(p).reviewedBy!==account().id;
- return false;}
+function ownProfile(p){const a=account();return !!p&&a.personId===p.id&&a.role===p.role&&a.room===p.room;}
+function roomReviewer(p){const a=account();return !!p&&a.role==='manager'&&p.role==='staff'&&a.room===p.room&&a.personId!==p.id;}
+function editStage61(p){if(!canSee(p))return '';const a=account(),state=flowState(p);
+ if(['draft','returned'].includes(state)&&(a.role==='admin'||ownProfile(p)||roomReviewer(p)))return 'self';
+ if(state==='submitted'&&roomReviewer(p))return 'review';
+ if(a.role==='admin'&&((p.role==='staff'&&state==='reviewed')||(p.role==='manager'&&['submitted','reviewed'].includes(state))))return 'approved';
+ return '';
+}
+function permittedStage(st,p){return editStage61(p)===st;}
+function canSubmit61(p){return ownProfile(p)&&permittedStage('self',p);}
+function canTaskEdit61(p){return !!editStage61(p);}
+function approvalSource61(p){return p.role==='manager'&&flowState(p)==='submitted'?'self':'review';}
+function gradeChoices61(n){return n>=90?['Hoàn thành xuất sắc nhiệm vụ','Hoàn thành tốt nhiệm vụ']:[gradeLabel(n)];}
+function status61(p){const st=flowState(p);return st==='submitted'?(p.role==='manager'?'Chờ Admin phê duyệt':'Chờ Trưởng phòng xét duyệt'):STATUS_LABELS[st]||STATUS_LABELS.draft;}
 function demoCanEdit(){return false;}
-function canPlan(p){return permittedStage('self',p);}
-function canSetReallocation(p){return canSee(p)&&privileged()&&['draft','returned','submitted'].includes(flowState(p));}
+function canPlan(p){return canTaskEdit61(p);}
+function canSetReallocation(p){return privileged()&&canTaskEdit61(p);}
 function roleTitle(a){return ({admin:'Admin',manager:'Trưởng phòng',staff:'Chuyên viên'})[a.role]||'Chưa đăng nhập';}
 function canAccessPage(p){const a=account();if(!signedUser||!['dashboard','people','reports','classification','queue','access','rules',...DEPT_PAGES].includes(p))return false;if(a.role==='admin')return true;if(a.role==='manager')return p!=='access';return activeRoom===a.room&&['plan','pl3',a.room===ROOMS[0]?'pl6':'pl7'].includes(p);}
 function accountPicker(){ $('account-label').textContent=account().name+' · '+roleTitle(account());}
 
-function restrictControls(){const p=getPerson();for(const code of ['backup','backup2','load-json','json-file','clear']){const el=$(code);if(el)el.disabled=!privileged();}const ok=canSee(p);document.querySelectorAll('[data-pl3-all],[data-pl-final],[data-pl-self],[data-pl-g3],[data-tscore],[data-g3],[data-criterion],[data-detail],[data-pl-info],[data-pl3-note],[data-pl-suggest],[data-suggest],[data-pl3-note]').forEach(el=>{
- let st='self';if(el.dataset.stageCol)st=el.dataset.stageCol;
+function restrictControls(){const p=getPerson();for(const code of ['backup','backup2','load-json','json-file','clear']){const el=$(code);if(el)el.disabled=!privileged();}const ok=canSee(p);document.querySelectorAll('[data-pl3-all],[data-pl-final],[data-card-final],[data-pl-self],[data-pl-g3],[data-tscore],[data-g3],[data-criterion],[data-detail],[data-pl-info],[data-pl3-note],[data-pl-suggest],[data-suggest],[data-pl3-note]').forEach(el=>{
+ let st='self';if(el.dataset.cardFinal)st=el.dataset.cardFinal;else if(el.dataset.stageCol)st=el.dataset.stageCol;
  else if(el.dataset.plFinal)st=el.dataset.plFinal;
  else if(el.dataset.stageRow)st=el.dataset.stageRow;
  else if(el.hasAttribute('data-tscore')||el.hasAttribute('data-g3')||el.hasAttribute('data-criterion'))st=stage;
- else if(el.hasAttribute('data-pl-info')||el.hasAttribute('data-detail'))st='self';
- const allowed=ok&&(permittedStage(st,p)||demoCanEdit(p));el.disabled=!allowed;el.dataset.accessDisabled=String(!allowed);
+ else if(el.hasAttribute('data-pl-info')||el.hasAttribute('data-detail')||el.hasAttribute('data-pl3-note'))st=editStage61(p);
+ const allowed=ok&&!!st&&(permittedStage(st,p)||demoCanEdit(p));el.disabled=!allowed;el.dataset.accessDisabled=String(!allowed);
  });
  document.querySelectorAll('[data-edit-task],[data-del-task],#task-save,#task-group,#task-name,#task-qty,#task-due,#task-product,#plan-notes').forEach(el=>{el.disabled=!canPlan(p)});
  const check=$('confirm-realloc');if(check)check.disabled=!canSetReallocation(p);
@@ -362,16 +354,16 @@ function restrictControls(){const p=getPerson();for(const code of ['backup','bac
 function accessWarning(){return `<div class="operational-strip"><div><b id="save-indicator">${h(syncLabel)}</b><small style="display:block">Google Drive · Đồng bộ tự động</small></div><button class="btn tiny" id="sync-now">Đồng bộ ngay</button></div>`;}
 function flowPanel(p){if(!canSee(p))return '';const f=flow(p),state=f.state||'draft',scs={self:scorePerson(p,currentPeriod(),'self'),review:scorePerson(p,currentPeriod(),'review'),approved:scorePerson(p,currentPeriod(),'approved')};const a=account();
  let controls='';
- if(permittedStage('self',p))controls+=`<button class="btn primary" data-flow-action="submit" data-flow-person="${h(p.id)}">Gửi phiếu tự chấm</button>`;
- if(permittedStage('review',p))controls+=`<button class="btn" data-flow-action="copy-review" data-flow-person="${h(p.id)}">Lấy điểm tự chấm để rà soát</button><button class="btn primary" data-flow-action="review" data-flow-person="${h(p.id)}">Xác nhận điểm phòng</button><button class="btn danger" data-flow-action="return" data-flow-person="${h(p.id)}">Trả lại hồ sơ</button>`;
- if(permittedStage('approved',p))controls+=`<button class="btn" data-flow-action="copy-approved" data-flow-person="${h(p.id)}">Lấy điểm đã rà soát</button><button class="btn primary" data-flow-action="approve" data-flow-person="${h(p.id)}">Phê duyệt & chốt kết quả</button><button class="btn danger" data-flow-action="return" data-flow-person="${h(p.id)}">Trả lại hồ sơ</button>`;
- if(state==='approved'&&privileged())controls+=`<button class="btn danger" data-flow-action="reopen" data-flow-person="${h(p.id)}">Mở khóa (có lý do)</button>`;
- const label=STATUS_LABELS[state]||STATUS_LABELS.draft;const trail=(f.history||[]).slice().reverse().map(ev=>`<li>${h(ev.at||'')} · <b>${h(ev.name||ev.actor||'')}</b>: ${h(ev.label||ev.action||'')}${ev.note?' – '+h(ev.note):''}</li>`).join('');
+ if(canSubmit61(p))controls+=`<button class="btn primary" data-flow-action="submit" data-flow-person="${h(p.id)}">Gửi phiếu tự chấm</button>`;
+ if(permittedStage('review',p))controls+=`<button class="btn" data-flow-action="copy-review" data-flow-person="${h(p.id)}">Lấy điểm tự chấm để rà soát</button><button class="btn primary" data-flow-action="review" data-flow-person="${h(p.id)}">Xét duyệt và chuyển Admin</button><button class="btn danger" data-flow-action="return" data-flow-person="${h(p.id)}">Trả lại hồ sơ</button>`;
+ if(permittedStage('approved',p))controls+=`<button class="btn" data-flow-action="copy-approved" data-flow-person="${h(p.id)}">${approvalSource61(p)==='self'?'Lấy điểm tự chấm PL4/PL5':'Lấy điểm đã rà soát'}</button><button class="btn primary" data-flow-action="approve" data-flow-person="${h(p.id)}">Phê duyệt & chốt kết quả</button><button class="btn danger" data-flow-action="return" data-flow-person="${h(p.id)}">Trả lại hồ sơ</button>`;
+ if(state==='approved'&&a.role==='admin')controls+=`<button class="btn danger" data-flow-action="reopen" data-flow-person="${h(p.id)}">Mở khóa (có lý do)</button>`;
+ const label=status61(p);const trail=(f.history||[]).slice().reverse().map(ev=>`<li>${h(ev.at||'')} · <b>${h(ev.name||ev.actor||'')}</b>: ${h(ev.label||ev.action||'')}${ev.note?' – '+h(ev.note):''}</li>`).join('');
  return `<div class="workflow-card"><div class="workflow-head"><div><h3>Quy trình xét duyệt · ${h(p.name)}</h3><p>Tháng ${h(currentPeriod())} · ${h(p.room)} · ${h(roleTitle(a))} đang xem</p></div><span class="status-pill ${h(state)}">${h(label)}</span></div>`+
- `<div class="workflow-steps">${['draft','submitted','reviewed','approved'].map((k,i)=>`<span class="workflow-step ${state==='returned'?(i===0?'current':''):(STATUS_ORDER.indexOf(state)>i?'done':STATUS_ORDER.indexOf(state)===i?'current':'')}">${i+1}. ${['Tự chấm','Gửi đánh giá','Xác nhận kết quả','Phê duyệt'][i]}</span>`).join('')}</div>`+
+ `<div class="workflow-steps">${(p.role==='manager'?['draft','submitted','approved']:['draft','submitted','reviewed','approved']).map((k,i)=>`<span class="workflow-step ${state==='returned'?(i===0?'current':''):(STATUS_ORDER.indexOf(state)>STATUS_ORDER.indexOf(k)?'done':state===k?'current':'')}">${i+1}. ${({draft:'Tự chấm',submitted:p.role==='manager'?'Gửi Admin':'Gửi Trưởng phòng',reviewed:'Trưởng phòng chuyển Admin',approved:'Admin phê duyệt'})[k]}</span>`).join('')}</div>`+
  `<div class="workflow-controls">${controls||'<span class="role-note">Bạn đang xem hồ sơ hoặc cần chờ bước xét duyệt tiếp theo; không có thao tác phê duyệt tại tài khoản này.</span>'}</div>`+
  `<div class="role-note" style="margin-top:9px">Điểm: Tự chấm <b>${scs.self.complete?fmt(scs.self.total):'Chưa đủ'}</b> · Phòng rà soát <b>${scs.review.complete?fmt(scs.review.total):'Chưa đủ'}</b> · Lãnh đạo <b>${scs.approved.complete?fmt(scs.approved.total):'Chưa đủ'}</b></div>`+
- `<details class="workflow-log"><summary>Lịch sử thao tác (${(f.history||[]).length})</summary>${trail?`<ul>${trail}</ul>`:'<p>Chưa có lần xác nhận nào.</p>'}</details></div>`;
+ (state==='approved'&&f.finalGrade?`<div class="notice"><b>Kết quả Admin phê duyệt:</b> ${fmt(f.finalScore)}/100 · ${h(f.finalGrade)}</div>`:'')+`<details class="workflow-log"><summary>Lịch sử thao tác (${(f.history||[]).length})</summary>${trail?`<ul>${trail}</ul>`:'<p>Chưa có lần xác nhận nào.</p>'}</details></div>`;
 }
 function flowAudit(p,action,label,note=''){const r=record(p.id,currentPeriod());r.workflow??={state:'draft',history:[]};r.workflow.history??=[];r.workflow.history.push({at:new Date().toLocaleString('vi-VN'),actor:account().id,name:account().name,action,label,note});}
 function copyStage(p,source,target){const r=record(p.id,currentPeriod());for(const sec of CRITERIA)for(const c of sec.items){r.pl3[c.id]??={};const x=v(r.pl3[c.id][source]);if(x!==null)r.pl3[c.id][target]=x;}
@@ -379,39 +371,39 @@ function copyStage(p,source,target){const r=record(p.id,currentPeriod());for(con
  if(p.role==='manager'){r.group3??={};r.group3[target]??={};for(const [k] of G3_ITEMS){const x=v(r.group3?.[source]?.[k]);if(x!==null)r.group3[target][k]=x;}}
 }
 function clearPostSelf(r){for(const c of Object.values(r.pl3||{})){delete c.review;delete c.approved;}for(const t of r.tasks||[]){if(t.finalScores){delete t.finalScores.review;delete t.finalScores.approved;}if(t.scores){delete t.scores.review;delete t.scores.approved;}}if(r.group3){delete r.group3.review;delete r.group3.approved;}}
-function flowAction(pid,kind){const p=data.persons.find(x=>x.id===pid);if(!p||!canSee(p)){toast('Không có quyền truy cập hồ sơ');return}const r=record(pid,currentPeriod());r.workflow??={state:'draft',history:[]};let f=r.workflow,state=f.state||'draft';
+async function flowAction(pid,kind){const p=data.persons.find(x=>x.id===pid);if(!p||!canSee(p)){toast('Không có quyền truy cập hồ sơ');return}const r=record(pid,currentPeriod());r.workflow??={state:'draft',history:[]};let f=r.workflow,state=f.state||'draft';
  if(kind==='submit'){
-  if(!permittedStage('self',p)){toast('Bạn không có quyền gửi phiếu này');return}if(!scorePerson(p,currentPeriod(),'self').complete){toast('Chưa đủ 22 tiêu chí PL3 và điểm nhiệm vụ, hoặc chưa xác nhận phân bổ điểm');return}
-  if(!confirm((account().role==='admin'?'QUẢN TRỊ VIÊN CHUYỂN HỒ SƠ HỘ '+p.name+' ĐỂ RÀ SOÁT? Thao tác sẽ được ghi vào lịch sử, không thay chữ ký của cá nhân.':'Gửi phiếu tự đánh giá của '+p.name+'?')+' Sau khi gửi, hồ sơ bị khóa tới khi trả lại.'))return;
+  if(!canSubmit61(p)){toast('Chỉ chủ hồ sơ mới được gửi phiếu tự chấm');return}if(!scorePerson(p,currentPeriod(),'self').complete){toast('Chưa đủ 22 tiêu chí PL3 và điểm nhiệm vụ, hoặc chưa xác nhận phân bổ điểm');return}
+  if(!confirm(('Gửi phiếu tự đánh giá của '+p.name+' cho '+(p.role==='manager'?'Admin':'Trưởng phòng phụ trách')+'?')+' Sau khi gửi, hồ sơ bị khóa tới khi trả lại.'))return;
   f.state='submitted';flowAudit(p,'submit','Cá nhân gửi phiếu tự đánh giá');
  }else if(kind==='copy-review'||kind==='copy-approved'){
-  const to=kind==='copy-review'?'review':'approved',src=to==='review'?'self':'review';if(!permittedStage(to,p)){toast('Tài khoản không có quyền chấm ở bước này');return}if(!scorePerson(p,currentPeriod(),src).complete){toast('Giai đoạn trước chưa đủ dữ liệu');return}
+  const to=kind==='copy-review'?'review':'approved',src=to==='review'?'self':approvalSource61(p);if(!permittedStage(to,p)){toast('Tài khoản không có quyền chấm ở bước này');return}if(!scorePerson(p,currentPeriod(),src).complete){toast('Giai đoạn trước chưa đủ dữ liệu');return}
   if(!confirm('Sao chép điểm '+(src==='self'?'tự chấm':'phòng rà soát')+' sang cột hiện tại để đối chiếu? Có thể thay đổi điểm đang nhập ở cột đó.'))return;
   copyStage(p,src,to);flowAudit(p,'copy','Sao chép điểm để rà soát ('+to+')');stage=to;
  }else if(kind==='review'||kind==='approve'){
   const target=kind==='review'?'review':'approved';if(!permittedStage(target,p)){toast('Không đủ quyền xác nhận ở bước này');return}
   const s=scorePerson(p,currentPeriod(),target);if(!s.complete){toast('Hãy nhập đủ điểm PL3 và kết quả nhiệm vụ trước khi xác nhận');return}
-  if(!confirm((kind==='review'?'Xác nhận điểm đã rà soát':'PHÊ DUYỆT VÀ KHÓA')+' hồ sơ '+p.name+' với tổng '+fmt(s.total)+'/100?'))return;
+  let finalGrade='';if(kind==='approve'){const choices=gradeChoices61(s.total);if(choices.length===2){const answer=prompt('Chọn mức xếp loại (theo thẩm quyền và quy chế): 1. '+choices[0]+'; 2. '+choices[1], '2');if(answer===null)return;if(!['1','2'].includes(answer.trim())){toast('Chọn 1 hoặc 2');return;}finalGrade=choices[Number(answer.trim())-1];}else finalGrade=choices[0];}if(!confirm((kind==='review'?'Xét duyệt và chuyển Admin':'PHÊ DUYỆT VÀ KHÓA')+' hồ sơ '+p.name+' với tổng '+fmt(s.total)+'/100'+(finalGrade?' – '+finalGrade:'')+'?'))return;if(finalGrade)f.finalGrade=finalGrade;
   f.state=kind==='review'?'reviewed':'approved';if(kind==='review')f.reviewedBy=account().id;if(kind==='approve')f.approvedBy=account().id;f.finalScore=kind==='approve'?s.total:null;flowAudit(p,kind,kind==='review'?'Đã xác nhận điểm của phòng':'Lãnh đạo đã phê duyệt và khóa kết quả',fmt(s.total)+'/100');
  }else if(kind==='return'){
   if(!(permittedStage('review',p)||permittedStage('approved',p))){toast('Không có quyền trả lại hồ sơ');return}
   const reason=prompt('Lý do trả lại để cá nhân sửa (bắt buộc):');if(!reason?.trim())return;
-  f.state='returned';clearPostSelf(r);if(r.classification){delete r.classification.room;delete r.classification.hcth;}delete f.reviewedBy;delete f.approvedBy;delete f.finalScore;flowAudit(p,kind,'Trả lại hồ sơ',reason.trim());
+  f.state='returned';clearPostSelf(r);if(r.classification){delete r.classification.room;delete r.classification.hcth;}delete f.reviewedBy;delete f.approvedBy;delete f.finalScore;delete f.finalGrade;flowAudit(p,kind,'Trả lại hồ sơ',reason.trim());
  }else if(kind==='reopen'){
-  if(!(state==='approved'&&privileged())){toast('Chỉ lãnh đạo có quyền phê duyệt mới được mở khóa');return}
+  if(!(state==='approved'&&account().role==='admin')){toast('Chỉ lãnh đạo có quyền phê duyệt mới được mở khóa');return}
   const reason=prompt('Nêu lý do mở khóa kết quả đã phê duyệt (bắt buộc):');if(!reason?.trim())return;
   if(!confirm('Mở khóa hồ sơ đã phê duyệt để cá nhân cập nhật lại? Lịch sử sẽ được giữ.'))return;
-  f.state='returned';clearPostSelf(r);if(r.classification){delete r.classification.room;delete r.classification.hcth;}delete f.reviewedBy;delete f.approvedBy;delete f.finalScore;flowAudit(p,kind,'Mở khóa kết quả đã phê duyệt',reason.trim());
+  f.state='returned';clearPostSelf(r);if(r.classification){delete r.classification.room;delete r.classification.hcth;}delete f.reviewedBy;delete f.approvedBy;delete f.finalScore;delete f.finalGrade;flowAudit(p,kind,'Mở khóa kết quả đã phê duyệt',reason.trim());
  }else return;
- save();render();toast('Đang lưu trạng thái hồ sơ · '+STATUS_LABELS[f.state]);
+ render();try{await flushSave();render();toast('Đã lưu hồ sơ trên máy chủ · '+status61(p));}catch(e){toast('Chưa xác nhận trên máy chủ: '+e.message);}
 }
-function renderQueue(){const a=account(),per=currentPeriod();const people=allowedPeople(),rows=people.filter(p=>a.role==='admin'||permittedStage('review',p)||permittedStage('approved',p)||['submitted','reviewed','approved'].includes(flowState(p)));return heading('Danh sách hồ sơ và trạng thái duyệt','Chỉ hiển thị hồ sơ thuộc phạm vi tài khoản; chọn một người để mở biểu mẫu.')+
- `<div class="card"><div class="table-wrap"><table><thead><tr><th>Họ và tên</th><th>Phòng</th><th>Trạng thái</th><th>Tự chấm</th><th>Rà soát</th><th>Chốt</th><th>Thao tác</th></tr></thead><tbody>${rows.map(p=>{const sc=['self','review','approved'].map(st=>scorePerson(p,per,st));return `<tr><td class="name">${h(p.name)}</td><td>${h(p.room.replace('Phòng ',''))}</td><td><span class="status-pill ${flowState(p)}">${h(STATUS_LABELS[flowState(p)]||'Chưa rõ')}</span></td>${sc.map(s=>`<td>${s.complete?fmt(s.total)+'/100':'—'}</td>`).join('')}<td><button class="btn tiny" data-flow-open="${h(p.id)}">Mở xét duyệt</button></td></tr>`}).join('')||'<tr><td colspan="7">Chưa có hồ sơ ở trạng thái chờ xử lý trong phạm vi tài khoản.</td></tr>'}</tbody></table></div></div>`+
- `<p class="role-note">Luồng: cá nhân gửi → Admin hoặc Trưởng phòng rà soát → Admin hoặc Trưởng phòng khác phê duyệt và chốt kết quả. Kết quả đã duyệt được khóa tại máy chủ.</p>`;
+function renderQueue(){const a=account(),per=currentPeriod();const people=allowedPeople(),rows=people.filter(p=>a.role==='admin'||p.room===a.room||['submitted','reviewed','approved'].includes(flowState(p)));return heading('Danh sách hồ sơ và trạng thái duyệt','Chỉ hiển thị hồ sơ thuộc phạm vi tài khoản; chọn một người để mở biểu mẫu.')+
+ `<div class="card"><div class="table-wrap"><table><thead><tr><th>Họ và tên</th><th>Phòng</th><th>Trạng thái</th><th>Tự chấm</th><th>Rà soát</th><th>Chốt</th><th>Thao tác</th></tr></thead><tbody>${rows.map(p=>{const sc=['self','review','approved'].map(st=>scorePerson(p,per,st));return `<tr><td class="name">${h(p.name)}</td><td>${h(p.room.replace('Phòng ',''))}</td><td><span class="status-pill ${flowState(p)}">${h(status61(p))}</span></td>${sc.map(s=>`<td>${s.complete?fmt(s.total)+'/100':'—'}</td>`).join('')}<td><button class="btn tiny" data-flow-open="${h(p.id)}">Mở xét duyệt</button></td></tr>`}).join('')||'<tr><td colspan="7">Chưa có hồ sơ ở trạng thái chờ xử lý trong phạm vi tài khoản.</td></tr>'}</tbody></table></div></div>`+
+ `<p class="role-note">Chuyên viên gửi → Trưởng phòng phụ trách xét duyệt → Admin phê duyệt. Trưởng phòng tự chấm PL4/PL5 và gửi thẳng Admin. Kết quả đã duyệt được khóa tại máy chủ.</p>`;
 }
 let editingAccountId='';
 function renderAccess(){if(!signedUser||account().role!=='admin')return '';const edit=data.accounts.find(a=>a.id===editingAccountId)||{};
-return heading('Quản lý tài khoản & phân quyền','Chỉ Admin được tạo, chỉnh sửa, khóa tài khoản và phân vai trò.')+`<div class="card card-pad role-form"><h3>${edit.id?'Chỉnh sửa tài khoản':'Tạo tài khoản mới'}</h3><div class="form-grid"><div class="field"><label>Họ tên hiển thị</label><input id="account-name" value="${h(edit.name||'')}"></div><div class="field"><label>Username *</label><input id="account-username" autocomplete="off" value="${h(edit.username||'')}"></div><div class="field"><label>Email (không bắt buộc)</label><input id="account-email" type="email" value="${h(edit.email||'')}"></div><div class="field"><label>Mật khẩu ${edit.id?'mới (bỏ trống để giữ nguyên)':'* (tối thiểu 10 ký tự)'}</label><input type="password" id="account-password" autocomplete="new-password"></div><div class="field"><label>Vai trò</label><select id="account-role">${['staff','manager','admin'].map(r=>`<option value="${r}" ${edit.role===r?'selected':''}>${roleTitle({role:r})}</option>`).join('')}</select></div><div class="field"><label>Nhân sự liên kết (bắt buộc với chuyên viên)</label><select id="account-person"><option value="">Không liên kết</option>${data.persons.map(p=>`<option value="${h(p.id)}" ${edit.personId===p.id?'selected':''}>${h(p.name)} · ${h(p.room)}</option>`).join('')}</select></div><label><input id="account-active" type="checkbox" ${edit.active!==false?'checked':''}> Tài khoản hoạt động</label></div><div class="form-actions"><button class="btn primary" id="account-save">Lưu tài khoản</button><button class="btn" id="account-cancel">Hủy</button></div></div><div class="space12"></div><div class="card card-pad table-wrap"><table><thead><tr><th>Tên</th><th>Username / email</th><th>Vai trò</th><th>Phòng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${data.accounts.map(a=>`<tr><td>${h(a.name)}</td><td>${h(a.username)}<br>${h(a.email||'')}</td><td>${roleTitle(a)}</td><td>${h(a.room)}</td><td>${a.active?'Hoạt động':'Đã khóa'}</td><td><button class="btn tiny" data-edit-account="${h(a.id)}">Sửa</button></td></tr>`).join('')}</tbody></table></div>`;}
+return heading('Quản lý tài khoản & phân quyền','Chỉ Admin được tạo, chỉnh sửa, khóa tài khoản và phân vai trò.')+`<div class="card card-pad role-form"><h3>${edit.id?'Chỉnh sửa tài khoản':'Tạo tài khoản mới'}</h3><div class="form-grid"><div class="field"><label>Họ tên hiển thị</label><input id="account-name" value="${h(edit.name||'')}"></div><div class="field"><label>Username *</label><input id="account-username" autocomplete="off" value="${h(edit.username||'')}"></div><div class="field"><label>Email (không bắt buộc)</label><input id="account-email" type="email" value="${h(edit.email||'')}"></div><div class="field"><label>Mật khẩu ${edit.id?'mới (bỏ trống để giữ nguyên)':'* (tối thiểu 10 ký tự)'}</label><input type="password" id="account-password" autocomplete="new-password"></div><div class="field"><label>Vai trò</label><select id="account-role">${['staff','manager','admin'].map(r=>`<option value="${r}" ${edit.role===r?'selected':''}>${roleTitle({role:r})}</option>`).join('')}</select></div><div class="field"><label>Nhân sự liên kết (bắt buộc với chuyên viên và trưởng phòng)</label><select id="account-person"><option value="">Không liên kết</option>${data.persons.map(p=>`<option value="${h(p.id)}" ${edit.personId===p.id?'selected':''}>${h(p.name)} · ${h(p.room)}</option>`).join('')}</select></div><label><input id="account-active" type="checkbox" ${edit.active!==false?'checked':''}> Tài khoản hoạt động</label></div><div class="form-actions"><button class="btn primary" id="account-save">Lưu tài khoản</button><button class="btn" id="account-cancel">Hủy</button></div></div><div class="space12"></div><div class="card card-pad table-wrap"><table><thead><tr><th>Tên</th><th>Username / email</th><th>Vai trò</th><th>Phòng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${data.accounts.map(a=>`<tr><td>${h(a.name)}</td><td>${h(a.username)}<br>${h(a.email||'')}</td><td>${roleTitle(a)}</td><td>${h(a.room)}</td><td>${a.active?'Hoạt động':'Đã khóa'}</td><td><button class="btn tiny" data-edit-account="${h(a.id)}">Sửa</button></td></tr>`).join('')}</tbody></table></div>`;}
 async function saveAccount(){if(account().role!=='admin')return;const btn=$('account-save');btn.disabled=true;const payload={id:editingAccountId,name:$('account-name').value,username:$('account-username').value,email:$('account-email').value,password:$('account-password').value,role:$('account-role').value,personId:$('account-person').value,active:$('account-active').checked};try{await flushSave();const r=await api('userSave',payload);accept(r);editingAccountId='';render();toast('Đã lưu tài khoản trên máy chủ');}catch(e){toast(e.message);btn.disabled=false;}}
 function applySidebarRights(){document.querySelectorAll('.nav-button[data-page]').forEach(el=>el.hidden=!canAccessPage(el.dataset.page));document.querySelectorAll('[data-room-nav]').forEach(el=>el.hidden=!privileged()&&account().room!==ROOMS[Number(el.dataset.roomNav)]);$('save-file').hidden=!privileged();$('save-xlsx').hidden=!privileged();$('print-form').hidden=!privileged();}
 
@@ -641,15 +633,15 @@ function renderClassification(inRoom=false){
   const hcthLabel=c.hcthOK?`<span class="classification-status yes">✓ ${h(c.hcth.name)}</span><div class="class-note">${h(c.hcth.at)}</div>`:c.hcth?'<span class="classification-status stale">Cần đối chiếu lại</span>':'<span class="classification-status">Chưa đối chiếu</span>';
   const leader=canClassifyRoom(p,per)&&c.b.stage==='review'&&c.b.complete?`<button class="btn tiny primary" data-class-person="${h(p.id)}" data-class-action="room">Xác nhận phòng</button>`:'';
   const hcth=canClassifyHcth(p,per)&&c.roomOK?`<button class="btn tiny" data-class-person="${h(p.id)}" data-class-action="hcth">HCTH đối chiếu</button>`:'';
-  const finalNote=z.complete&&f.state==='approved'&&c.b.complete&&Math.abs(z.total-c.b.score)>.00001?'<div class="class-note">Điểm chốt khác điểm phòng; cần kiểm tra lại</div>':'';
-  const actions=leader+hcth||'<span class="muted sm">Chỉ xem</span>';
-  return `<tr><td>${i+1}</td><td><div class="name">${h(p.name)}</div><div class="name-sub">${h(p.role==='manager'?'Viên chức quản lý':p.role==='staff'?'Không quản lý':'Chưa xác định chức vụ')}</div></td><td class="sm">${h(p.room)}</td><td class="t-right">${c.b.complete?'<strong>'+fmt(c.b.score)+'/100</strong>':'—'}</td><td><div class="class-grade">${h(c.b.label)}</div><small class="muted">${c.b.stage==='review'?'Điểm đã rà soát':'Điểm tự chấm (chưa rà soát)'}</small></td><td>${roomLabel}</td><td>${hcthLabel}</td><td><span class="status-pill ${h(f.state||'draft')}">${h(STATUS_LABELS[f.state]||STATUS_LABELS.draft)}</span>${finalNote}</td><td><div class="class-buttons">${actions}</div></td></tr>`;
+  const finalNote=z.complete&&f.state==='approved'&&c.b.complete&&Math.abs(z.total-c.b.score)>.00001?'<div class="class-note">Điểm Admin chốt</div>':'';
+  const actions=`<button class="btn tiny" data-flow-open="${h(p.id)}">Mở hồ sơ</button>`;
+  return `<tr><td>${i+1}</td><td><div class="name">${h(p.name)}</div><div class="name-sub">${h(p.role==='manager'?'Viên chức quản lý':p.role==='staff'?'Không quản lý':'Chưa xác định chức vụ')}</div></td><td class="sm">${h(p.room)}</td><td class="t-right">${c.b.complete?'<strong>'+fmt(c.b.score)+'/100</strong>':'—'}</td><td><div class="class-grade">${h(c.b.label)}</div><small class="muted">${c.b.stage==='approved'?'Điểm Admin phê duyệt':c.b.stage==='review'?'Điểm đã rà soát':'Điểm tự chấm (chưa rà soát)'}</small></td><td>${roomLabel}</td><td>${hcthLabel}</td><td><span class="status-pill ${h(f.state||'draft')}">${h(STATUS_LABELS[f.state]||STATUS_LABELS.draft)}</span>${finalNote}</td><td><div class="class-buttons">${actions}</div></td></tr>`;
  }).join('');
  return heading(title,'Tự xác định ngưỡng điểm khi đủ dữ liệu; chỉ người được giao quyền mới xác nhận. Kỳ: '+per,`<button class="btn" id="class-export-xlsx">↓ Xuất Excel</button><button class="btn" id="class-print">⎙ In bảng</button>`)+
- `<div class="notice"><b>Quy trình riêng của bảng xếp loại:</b> Điểm PL3 + PL4/5/6/7 → lãnh đạo phòng/cấp phụ trách xác nhận mức điểm → một tài khoản Admin hoặc Trưởng phòng khác kiểm tra, xác nhận tổng hợp. Kết quả này <b>chỉ là mức tương ứng theo ngưỡng điểm</b>; xếp loại chất lượng năm vẫn do cấp có thẩm quyền quyết định theo Quy chế, tỷ lệ xuất sắc và trường hợp đặc biệt.</div>`+
- `<div class="score-strip"><div><label>Tổng hồ sơ được hiển thị</label><strong>${people.length}</strong></div><div><label>Đã đủ điểm tự chấm</label><strong>${people.filter(p=>classStatus(p,per).b.complete).length}</strong></div><div><label>Lãnh đạo phòng đã xác nhận</label><strong>${people.filter(p=>classStatus(p,per).roomOK).length}</strong></div><div><label>HCTH đã đối chiếu</label><strong>${confirmed}</strong></div></div>`+
- `<div class="card"><div class="table-wrap"><table class="classification-table"><thead><tr><th>STT</th><th>Họ và tên</th><th>Phòng</th><th>Điểm làm căn cứ</th><th>Mức xếp loại theo điểm</th><th>Xác nhận lãnh đạo phòng</th><th>Đối chiếu HCTH</th><th>Trạng thái hồ sơ</th><th>Thao tác</th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Chưa có nhân sự trong phạm vi được xem.</td></tr>'}</tbody></table></div></div>`+
- `<div class="footnote">Trường hợp từ 90 điểm chỉ là ngưỡng có thể xem xét “Hoàn thành xuất sắc”; không tự chốt xếp loại xuất sắc. Hồ sơ người quản lý cần lãnh đạo phụ trách rà soát theo PL4/PL5, không tự xác nhận cho chính mình. Các quyền ở bản HTML này chỉ có tính mô phỏng; muốn áp dụng chính thức cần xác thực và phân quyền phía máy chủ.</div>`;
+ `<div class="notice"><b>Quy trình riêng của bảng xếp loại:</b> Chuyên viên: PL3 + PL6/PL7 → Trưởng phòng xét duyệt → Admin phê duyệt. Trưởng phòng: PL3 + PL4/PL5 → Admin phê duyệt trực tiếp. Kết quả này <b>chỉ là mức tương ứng theo ngưỡng điểm</b>; xếp loại chất lượng năm vẫn do cấp có thẩm quyền quyết định theo Quy chế, tỷ lệ xuất sắc và trường hợp đặc biệt.</div>`+
+ `<div class="score-strip"><div><label>Tổng hồ sơ được hiển thị</label><strong>${people.length}</strong></div><div><label>Đã đủ điểm tự chấm</label><strong>${people.filter(p=>classStatus(p,per).b.complete).length}</strong></div><div><label>Lãnh đạo phòng đã xác nhận</label><strong>${people.filter(p=>classStatus(p,per).roomOK).length}</strong></div><div><label>Admin đã phê duyệt</label><strong>${confirmed}</strong></div></div>`+
+ `<div class="card"><div class="table-wrap"><table class="classification-table"><thead><tr><th>STT</th><th>Họ và tên</th><th>Phòng</th><th>Điểm làm căn cứ</th><th>Mức xếp loại theo điểm</th><th>Xác nhận lãnh đạo phòng</th><th>Admin phê duyệt</th><th>Trạng thái hồ sơ</th><th>Thao tác</th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Chưa có nhân sự trong phạm vi được xem.</td></tr>'}</tbody></table></div></div>`+
+ `<div class="footnote">Trường hợp từ 90 điểm chỉ là ngưỡng có thể xem xét “Hoàn thành xuất sắc”; không tự chốt xếp loại xuất sắc. Hồ sơ người quản lý tự chấm PL4/PL5 và gửi thẳng Admin, không tự phê duyệt. Quyền xét duyệt và khóa kết quả được kiểm tra tại máy chủ.</div>`;
 }
 function renderRules(){
  const rows=snapshots().map((s,i)=>`<div class="snapshot-row"><div><b>${h(s.reason||'Bản khôi phục')} · ${h(s.at||'')}</b><small>Lưu trước thao tác cập nhật. Phục hồi sẽ thay thế toàn bộ dữ liệu hiện tại.</small></div><button class="btn tiny" data-restore-snapshot="${i}">Khôi phục</button></div>`).join('');
@@ -695,7 +687,7 @@ function bindPage(){
  $('confirm-realloc')?.addEventListener('change',e=>{const p=getPerson();if(!p)return;record(p.id,currentPeriod()).reallocationConfirmed=e.target.checked;save();refreshPreserve()});
  document.querySelectorAll('[data-pl-info]').forEach(el=>{
   if(['actualQty','actualDate','basicErrors','majorErrors'].includes(el.dataset.plInfo))el.oninput=()=>{
-   const p=getPerson();if(!p||!['staff','manager'].includes(p.role)||!(permittedStage('self',p)||demoCanEdit(p)))return;
+   const p=getPerson();if(!p||!['staff','manager'].includes(p.role)||!canTaskEdit61(p))return;
    const t=record(p.id,currentPeriod()).tasks.find(x=>x.id===el.dataset.task);if(!t)return;
    if(['actualQty','basicErrors','majorErrors'].includes(el.dataset.plInfo)&&el.value!==''&&(!Number.isFinite(Number(el.value))||Number(el.value)<0||(['basicErrors','majorErrors'].includes(el.dataset.plInfo)&&!Number.isInteger(Number(el.value)))))return;
    t[el.dataset.plInfo]=el.value;save();updateAutoScoreOnScreen();
@@ -862,10 +854,10 @@ function printCurrent(){if(!privileged())return;save();const per=currentPeriod()
 
 // Chặn chỉnh sửa và ký xác nhận ngoài phạm vi ngay tại giao diện.
 document.addEventListener('change',e=>{
- const el=e.target;let t=el.closest?.('[data-pl3-all],[data-pl3-note],[data-pl-final],[data-pl-self],[data-pl-g3],[data-tscore],[data-g3],[data-criterion],[data-detail],[data-pl-info],[data-pl-suggest],[data-suggest],#confirm-realloc,#plan-notes');if(!t)return;
+ const el=e.target;let t=el.closest?.('[data-pl3-all],[data-pl3-note],[data-pl-final],[data-card-final],[data-pl-self],[data-pl-g3],[data-tscore],[data-g3],[data-criterion],[data-detail],[data-pl-info],[data-pl-suggest],[data-suggest],#confirm-realloc,#plan-notes');if(!t)return;
  const p=getPerson();if(!p||!canSee(p)){e.stopImmediatePropagation();e.preventDefault();toast('Không có quyền xem / sửa hồ sơ này');render();return}
- let st='self';if(t.dataset.stageCol)st=t.dataset.stageCol;else if(t.dataset.plFinal)st=t.dataset.plFinal;else if(t.dataset.stageRow)st=t.dataset.stageRow;else if(t.hasAttribute('data-tscore')||t.hasAttribute('data-g3')||t.hasAttribute('data-criterion'))st=stage;
- const allowed=demoCanEdit(p)||(t.id==='confirm-realloc'?canSetReallocation(p):t.id==='plan-notes'?canPlan(p):permittedStage(st,p));
+ let st='self';if(t.dataset.cardFinal)st=t.dataset.cardFinal;else if(t.hasAttribute('data-pl-info')||t.hasAttribute('data-detail')||t.hasAttribute('data-pl3-note'))st=editStage61(p);else if(t.dataset.stageCol)st=t.dataset.stageCol;else if(t.dataset.plFinal)st=t.dataset.plFinal;else if(t.dataset.stageRow)st=t.dataset.stageRow;else if(t.hasAttribute('data-tscore')||t.hasAttribute('data-g3')||t.hasAttribute('data-criterion'))st=stage;
+ const allowed=demoCanEdit(p)||(t.id==='confirm-realloc'?canSetReallocation(p):t.id==='plan-notes'?canPlan(p):!!st&&permittedStage(st,p));
  if(!allowed){e.stopImmediatePropagation();e.preventDefault();toast('Bước này chỉ người được phân quyền mới có thể sửa');render()}
 },true);
 document.addEventListener('click',e=>{
@@ -900,7 +892,7 @@ function scheduleSave(){if(!signedUser||!baseline)return;clearTimeout(saveTimer)
 async function flushSave(){clearTimeout(saveTimer);if(saving){await saving;return flushSave();}if(!signedUser||!baseline)return;const sent=clone(business(data)),patch=delta(baseline,sent);if(!dirty(patch))return;status('Đang lưu lên Google Drive…');const sessionId=signedUser.id; saving=(async()=>{try{const r=await api('save',{patch});if(!signedUser||signedUser.id!==sessionId)return;const later=delta(sent,business(data));accept(r);applyDelta(data,later);if(dirty(later))scheduleSave();else if(!document.activeElement?.matches('#content input,#content textarea,#content select'))refreshPreserve();}catch(e){syncFailed=true;status('CHƯA LƯU · '+e.message);throw e;}finally{saving=null;}})();await saving;}
 async function syncNow(manual=false){if(!signedUser||polling||saving||!baseline||!$('login-screen').hidden)return; if(!manual&&(page==='access'||syncFailed||dirty(delta(baseline,business(data)))||document.activeElement?.matches('#content input,#content textarea,#content select')))return;polling=true;try{if(dirty(delta(baseline,business(data)))){if(!manual)return;await flushSave();}const before=clone(business(data));const r=await api('state');if(!signedUser)return;if(r.user.mustChange){showPassword(true);return;}if(dirty(delta(before,business(data)))||saving)return;const changed=!same(business(r.data),before)||!same(r.data.accounts,data.accounts)||!same(r.user,signedUser);accept(r);if(changed)refreshPreserve();}catch(e){status('Chưa đồng bộ · '+e.message);if(manual){toast(e.message);if(e.code==='CONFLICT'&&confirm('Có thay đổi từ thiết bị khác. Tải bản mới từ máy chủ và bỏ các thay đổi chưa lưu của bạn?')){try{accept(await api('state'));render();}catch(err){toast(err.message);}}}}finally{polling=false;}}
 function showPassword(required){document.querySelector('.app').hidden=true;$('login-screen').hidden=false;$('login-form').hidden=true;$('password-form').hidden=false;$('password-info').textContent=required?'Mật khẩu khởi tạo cần được đổi trước khi sử dụng hệ thống.':'Đặt mật khẩu mới tối thiểu 10 ký tự.';$('password-error').textContent='';$('password-form').reset();}
-function openSession(r){accept(r);if(r.user.mustChange){showPassword(true);return;}$('login-screen').hidden=true;$('password-form').hidden=true;document.querySelector('.app').hidden=false;activeRoom=privileged()?ROOMS[0]:account().room;selectedPerson=privileged()?'':account().personId;page=privileged()?'dashboard':'plan';stage='self';render();}
+function openSession(r){accept(r);if(r.user.mustChange){showPassword(true);return;}$('login-screen').hidden=true;$('password-form').hidden=true;document.querySelector('.app').hidden=false;activeRoom=account().role==='admin'?ROOMS[0]:(account().room||ROOMS[0]);selectedPerson=account().personId||'';page=account().role==='manager'?(appendixFor(getPerson())||'dashboard'):privileged()?'dashboard':'plan';stage='self';render();}
 function closeSession(){clearTimeout(saveTimer);signedUser=null;baseline=null;syncFailed=false;data={persons:[],records:{},accounts:[],qualityPolicy:'standard'};$('content').innerHTML='';$('print-root').innerHTML='';$('account-label').textContent='';document.querySelector('.app').hidden=true;$('login-screen').hidden=false;$('login-form').hidden=false;$('password-form').hidden=true;$('login-form').reset();}
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{openSession(await api('login',{login:$('login-name').value,password:$('login-pass').value}));$('login-form').reset();}catch(err){$('login-error').textContent=err.message;}finally{$('login-button').disabled=false;}};
 $('password-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{openSession(await api('password',{oldPassword:$('old-password').value,newPassword:$('new-password').value}));$('password-form').reset();}catch(err){$('password-error').textContent=err.message;}finally{btn.disabled=false;}};
