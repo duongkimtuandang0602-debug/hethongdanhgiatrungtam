@@ -6,3 +6,6 @@ Cấu hình Vercel Production: `GAS_URL` (Web App /exec) và `GAS_API_SECRET` (k
 
 ## V6.1 – Xét duyệt theo cấp
 Chuyên viên gửi trưởng phòng phụ trách; trưởng phòng xét duyệt và chuyển Admin. Người quản lý tự chấm PL4/PL5 và gửi thẳng Admin. Chỉ Admin phê duyệt cuối. Cần thay mã Apps Script V6.1 trong deployment hiện có, giữ nguyên DB_FILE_ID, API_SECRET, PASSWORD_PEPPER và GAS_URL. Không chạy lại khởi tạo database. Gateway chặn ghi khi backend chưa cập nhật.
+
+## V6.2 – Phân phòng và tự mở phụ lục
+Admin chọn vai trò, phòng ban, nhân sự liên kết. Backend V6.1 hiện có xác định phòng theo hồ sơ nhân sự; không thay đổi DB hoặc ENV. Trưởng phòng mở PL4/PL5; chuyên viên mở PL6/PL7; Admin mở tổng quan. Chỉ triển khai giao diện, giữ nguyên quy trình xét duyệt V6.1.
